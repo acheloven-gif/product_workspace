@@ -28,10 +28,10 @@ APPS=[
 ('inspoy','Inspoy','масштабируют: много показов, растут',
  '4 094 объявления за 30 дней, 6,2 млн показов в ЕС, самое долгое — 22 дня. Главная воронка — «причёски» (4,4 млн показов), дальше «цветотип» (1,1 млн) и «уход за кожей» (0,3 млн).',
  'Первый экран — лендинг с кнопкой Start, возраст на 3-м экране текстовыми кнопками в столбик.',
- ('inspoy','https://sub.stylix.app/quiz-pp?mode=hairstyle&amp;creative_topic=hairstyle','режим «причёски». Реклама обещает примерку причёсок по фото (креативы ниже), но в воронке о причёсках ничего нет: 17 вопросов про одежду, цвет и фигуру, потом фото лица для анализа цвета и почта. Пройдено до почты',None),'ADS',
- [('inspoy-colortype','Inspoy — цветотип','https://sub.stylix.app/quiz-pp?mode=colortype','95 объявлений, 1,1 млн показов. Не проходили',None),
-  ('inspoy-skincare','Inspoy — уход за кожей','https://sub.stylix.app/quiz-pp?mode=skincare','96 объявлений, 0,3 млн показов. Не проходили',None),
-  ('inspoy-other','Inspoy — гардероб, лукбук, маникюр','https://sub.stylix.app/quiz-pp?mode=wardrobe','по 4–14 объявлений, до 50 тыс. показов. Не проходили',None)]),
+ ('inspoy','https://sub.stylix.app/quiz-pp?mode=hairstyle&amp;creative_topic=hairstyle','режим «причёски»; остальные режимы ведут в ту же самую воронку. Реклама обещает примерку причёсок по фото (креативы ниже), но в воронке о причёсках ничего нет: 17 вопросов про одежду, цвет и фигуру, потом фото лица для анализа цвета и почта. Пройдено до почты',None),'ADS',
+ [('inspoy-colortype','Inspoy — цветотип','https://sub.stylix.app/quiz-pp?mode=colortype','95 объявлений, 1,1 млн показов. Точь-в-точь как «причёски»: те же 25 экранов, отличается только реклама',None),
+  ('inspoy-skincare','Inspoy — уход за кожей','https://sub.stylix.app/quiz-pp?mode=skincare','96 объявлений, 0,3 млн показов. Точь-в-точь как «причёски»: те же 25 экранов, отличается только реклама',None),
+  ('inspoy-other','Inspoy — гардероб, лукбук, маникюр','https://sub.stylix.app/quiz-pp?mode=wardrobe','по 4–14 объявлений, до 50 тыс. показов. Тоже точь-в-точь как «причёски»: одна и та же воронка, параметр mode в ссылке меняет только метку рекламы',None)]),
 ('mosso','Mosso','стабильно: самые долгие объявления',
  '3 868 объявлений за 30 дней, 2,0 млн показов в ЕС, самое долгое — 30 дней (весь период). Главная воронка — основная v3-4w (1,25 млн показов).',
  'Оплата — план на 4/8/16 недель со скидкой и таймером, у нас триал $1, потом $39.90 в месяц.',
@@ -71,6 +71,10 @@ _rk=open(SP+'rank.html').read()
 TAGS={m.group(1):m.group(2) for m in _re.finditer(r'href="#(\w[\w-]*)">[^<]+</a></td><td>(.*?)</td>',_rk)}
 HAIR=['hairio','refix']
 APPS=[x for x in APPS if x[0] not in HAIR]+[x for x in APPS if x[0] in HAIR]
+def ADX(aid):
+    fs=sorted(glob.glob(D+aid+'-ad-*.jpg'))
+    if not fs: return ''
+    return '<h3>Реклама, которая ведёт на эту воронку</h3><p class="sub">Meta Ad Library, активные объявления на 30.11.2026.</p><div class="strip">'+''.join(f'<figure style="flex:0 0 280px"><img loading="lazy" style="width:280px" src="data:image/jpeg;base64,{b64(f,432)}" alt="Реклама {aid} {i}"><figcaption>{i}</figcaption></figure>' for i,f in enumerate(fs,1))+'</div>'
 sec=''
 _c=0
 for _i,(aid,name,verdict,ty,diff,main,extra,kids) in enumerate(APPS):
@@ -85,7 +89,7 @@ for _i,(aid,name,verdict,ty,diff,main,extra,kids) in enumerate(APPS):
         kl+=f'<li id="{k}"><b>{t}</b> · {link(u)}<br><span class="sub">{d}</span>'+(f'<div class="strip" style="margin-top:8px">{f}</div>' if f else '')+'</li>'
     sec+=(f'<section id="{aid}"><h2>{n}. {name}</h2><p>{TAGS.get(aid,"")}</p>'
           f'<p><b>Реклама (Tyver):</b> {ty}</p><p><b>Отличие от нашей воронки:</b> {diff}</p>'
-          f'<h3>Главная воронка · {link(mu)}</h3><p class="sub">{md} · экранов: {len(files(mk))}</p>'+strip(figs(mk,None,name))+(ADS if extra=='ADS' else '')
+          f'<h3>Главная воронка · {link(mu)}</h3><p class="sub">{md} · экранов: {len(files(mk))}</p>'+strip(figs(mk,None,name))+(ADS if extra=='ADS' else ADX(aid))
           +(f'<h3>Другие воронки</h3><ul>{kl}</ul>' if kl else '')+'</section>')
 rank=open(SP+'rank.html').read()
 html=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

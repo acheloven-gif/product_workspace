@@ -69,8 +69,15 @@ APPS=[
 import re as _re
 _rk=open(SP+'rank.html').read()
 TAGS={m.group(1):m.group(2) for m in _re.finditer(r'href="#(\w[\w-]*)">[^<]+</a></td><td>(.*?)</td>',_rk)}
+HAIR=['hairio','refix']
+APPS=[x for x in APPS if x[0] not in HAIR]+[x for x in APPS if x[0] in HAIR]
 sec=''
-for n,(aid,name,verdict,ty,diff,main,extra,kids) in enumerate(APPS,1):
+_c=0
+for _i,(aid,name,verdict,ty,diff,main,extra,kids) in enumerate(APPS):
+    if aid==HAIR[0]:
+        sec+='<section id="hair" style="background:transparent;border:none;padding:8px 0 0"><h2>Новая ниша: причёски</h2><p class="sub">Подбор стрижки по форме лица и селфи — не одежда. Inspoy тоже рекламирует свою воронку причёсками, но сама воронка у него про одежду, поэтому он выше.</p></section>'
+        _c=0
+    _c+=1; n=_c
     mk,mu,md,_=main
     kl=''
     for k,t,u,d,idx in kids:

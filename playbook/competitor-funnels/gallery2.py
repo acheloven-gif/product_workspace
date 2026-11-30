@@ -66,6 +66,9 @@ APPS=[
  ('kstyler','https://quiz.mykstyler.com/quizv1-sgo','основная; автопроход до бюджета',None),'',
  [('kstyler-mvp','K-Styler — MVP','https://quiz.mykstyler.com/quizv1-mvp-final','полная копия основной: прошли обе до почты, все 30 экранов совпадают слово в слово. Чем отличается, по экранам не видно',None)]),
 ]
+import re as _re
+_rk=open(SP+'rank.html').read()
+TAGS={m.group(1):m.group(2) for m in _re.finditer(r'href="#(\w[\w-]*)">[^<]+</a></td><td>(.*?)</td>',_rk)}
 sec=''
 for n,(aid,name,verdict,ty,diff,main,extra,kids) in enumerate(APPS,1):
     mk,mu,md,_=main
@@ -73,7 +76,7 @@ for n,(aid,name,verdict,ty,diff,main,extra,kids) in enumerate(APPS,1):
     for k,t,u,d,idx in kids:
         f=figs(k,None if idx=='all' else idx,t) if idx else ''
         kl+=f'<li id="{k}"><b>{t}</b> · {link(u)}<br><span class="sub">{d}</span>'+(f'<div class="strip" style="margin-top:8px">{f}</div>' if f else '')+'</li>'
-    sec+=(f'<section id="{aid}"><h2>{n}. {name}</h2><p class="sub">Вывод по рекламе: <b>{verdict}</b></p>'
+    sec+=(f'<section id="{aid}"><h2>{n}. {name}</h2><p>{TAGS.get(aid,"")}</p>'
           f'<p><b>Реклама (Tyver):</b> {ty}</p><p><b>Отличие от нашей воронки:</b> {diff}</p>'
           f'<h3>Главная воронка · {link(mu)}</h3><p class="sub">{md} · экранов: {len(files(mk))}</p>'+strip(figs(mk,None,name))+(ADS if extra=='ADS' else '')
           +(f'<h3>Другие воронки</h3><ul>{kl}</ul>' if kl else '')+'</section>')
@@ -93,6 +96,8 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 figure{{margin:0;flex:0 0 200px;scroll-snap-align:start}} figure img{{width:200px;display:block;border-radius:10px;border:1px solid var(--line)}}
 table{{border-collapse:collapse;font-size:14px;min-width:560px}} th,td{{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}} th{{color:var(--text-2);font-weight:600}}
 .top{{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:10}}
+.tag{{display:inline-block;font-size:12px;line-height:1.4;padding:2px 8px;border-radius:999px;margin:2px 4px 2px 0;background:var(--line);color:var(--text);white-space:nowrap}} .tag.g{{background:#dff3e4;color:#1b5e2b}} .tag.n{{background:#e3edfb;color:#1d4f91}} .tag.u{{background:#eeeeea;color:#6b6b6b}}
+@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]) .tag.g{{background:#1f3a27;color:#9fd9ae}} :root:not([data-theme="light"]) .tag.n{{background:#1d2c44;color:#9cc0f0}} :root:not([data-theme="light"]) .tag.u{{background:#2a2a2a;color:#a2a2a2}}}}
 figcaption{{font-size:12px;color:var(--text-2);text-align:center;margin-top:4px}}
 </style></head><body><main>
 <h1>Скрины воронок конкурентов Robella</h1>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Клинер: воронки и Fast Cleaner</title>
+<style>
+:root{--bg:#fff5ee;--card:#fffdfb;--ink:#3a2a26;--mut:#8b6f65;--line:#f4d9cb;--acc:#e48a6c;--acc2:#fde3d6;--ok:#5f9c7a;--warn:#c9922f;--crit:#c9604f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:30px 16px 60px}
+h1{font-size:23px;margin:0 0 4px;color:#7a3f2c}
+.sub{color:var(--mut);margin:0 0 20px;font-size:13.5px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;box-shadow:0 2px 10px #f4d9cb66}
+.app h2{font-size:17px;margin:0 0 10px;color:#7a3f2c}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:14px 0 4px}
+ul,ol{margin:4px 0 0;padding-left:20px}li{margin:3px 0}
+p{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.tbl{overflow-x:auto;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:720px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fdebe1;font-weight:600;color:#7a3f2c}
+.y,.n,.p{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.y{background:#e4f3ea;color:var(--ok)}.n{background:#fbe5e2;color:var(--crit)}.p{background:#fcf1d6;color:var(--warn)}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px 0;background:#fffaf6}
+summary{cursor:pointer;font-weight:600;color:#7a3f2c}
+.prio td:first-child{font-weight:700;color:#b25a3f;white-space:nowrap}
+</style></head><body><div class="wrap">
+
+<h1>Клинер: что обещают воронки и что есть в Fast Cleaner</h1>
+<p class="sub">01.12.2026. Источники: запись экрана Fast Cleaner (Коля, 01.12); Figma Кати — «Воронки для Zentry Pal» (белая, белая с доработками, серая 4.1, серая новая) и «Воронки».</p>
+
+<div class="app"><h2>Вводные</h2>
+<ul>
+<li>Приложение — <b>Fast Cleaner</b> (App Store). Приложение остаётся как есть, воронка — на вебе, оплата — внутри iOS-приложения.</li>
+<li>Задача: описать воронки по экранам, сравнить обещания воронок с тем, что есть в приложении, и предложить, какие функции добавить в приложение, чтобы оно закрывало обещания воронки.</li>
+<li>Состояние приложения: в сторе, последнюю версию отклонили, с тех пор не обновляли. Любая новая функция — это новая сборка и ревью. Причину прошлого отказа уточнить у разработчика [?].</li>
+</ul></div>
+
+<div class="app"><h2>1. Что есть в Fast Cleaner сейчас</h2>
+<h3>Онбординг</h3>
+<ol>
+<li>Сплэш с иконкой.</li>
+<li>Экран перед запросом отслеживания («Станьте лучше: спецпредложения, реклама по интересам») → системный запрос ATT.</li>
+<li>«№1 Cleaning App», пять звёзд → запрос на уведомления → «Добро пожаловать в Cleaner для iPhone».</li>
+<li>Пейволл «PRO MODE — безлимитный доступ ко всем функциям»: 3 дня бесплатно, затем <b>$7.99/неделя</b>; <b>1 год $39.99</b> («лучшее предложение −90%»).</li>
+</ol>
+<h3>Функции (нижнее меню: Главная, Личное, Умная чистка, Руководство, Настройки)</h3>
+<ul>
+<li><b>Главная:</b> занятая память, карточки «Медиа», «Контакты», «Календарь» со счётчиками, баннер «Безлимитный доступ».</li>
+<li><b>Умная чистка:</b> выбор периода (с — по), три шага с запросами доступа (контакты, календарь, медиатека). Результат: скриншоты (329), дубликаты фото (19), похожие фото (106), одинаковые Live Photo, одинаковые скриншоты (12), одинаковые видео (6); неполные (2) и дублированные (1) контакты; старые события календаря. Кнопка «Delete All: 768».</li>
+<li><b>Организация медиа:</b> категории за период — скриншоты, дубли, похожие фото, одинаковые видео и т. д.</li>
+<li><b>Упорядочить контакты:</b> все контакты, дубликаты, неполные контакты.</li>
+<li><b>Личное:</b> защищённая папка с паролем для фото и контактов.</li>
+<li><b>Руководство:</b> инструкции — неиспользуемые приложения, кэш Telegram, Viber, Safari, WhatsApp.</li>
+<li><b>Настройки:</b> переход на Pro, удаление фото и контактов после импорта в «Личное», FAQ, документы, цвет темы, восстановление покупок.</li>
+</ul>
+<p class="note">Интерфейс на записи — на русском, значит, локализация есть.</p>
+</div>
+
+<div class="app"><h2>2. Воронки по экранам</h2>
+<details><summary>Белая воронка (Zentry Pal)</summary><ol>
+<li>«Welcome to Zentry Pal — Smart Cleaner &amp; Security Assistant», шкала памяти 126,2 из 128 ГБ, «Start Diagnostic».</li>
+<li>Системный запрос доступа к медиатеке.</li>
+<li>Есть доступ: «Diagnostic in Progress…» → «You can free up space! до 10 ГБ, +12% свободного места» → «Clean Now». Нет доступа: «10 GB — that's what users usually free up» → «Get Premium &amp; Clean 10 GB».</li>
+<li>Пейволл: Smart Cleaner, Secret Folder, AI Security Assistant, Security Scanner, Email Breach Check, Password Security Check, Proactive Cleaner, Swipe. Неделя $8.99 с триалом 7 дней, год $49.99.</li>
+</ol></details>
+<details><summary>Белая воронка, доработки</summary><ol>
+<li>Smart Cleaner: похожие фото, скриншоты, дубли событий календаря; «Free up to 80% of your storage».</li>
+<li>AI-security assistant: пример диалога («How can I secure my WhatsApp chats?»).</li>
+<li>Extra Tools: проверка почты на утечки («Email Compromised»), Secret Folder, генератор паролей.</li>
+<li>Security Scanner: «Instantly scan your phone for security risks and weak spots».</li>
+<li>«Scan your device — free your space» → запрос доступа → сканирование → «до 10 ГБ».</li>
+<li>Пейволл «Clean your Storage»: счётчики 987+ / 782+, «98 from 100% Used»; 3 дня бесплатно, затем $8.99/неделя; вариант — год $49.99. Анимация пейволла: счётчики и заполненность уменьшаются от 98% до 36%.</li>
+</ol></details>
+<details><summary>Серая воронка 4.1</summary><ol>
+<li>«Protection Center»: найдено N вирусов, M уязвимостей, угроз, повреждённых файлов; «Your phone system is in danger!»; последствия — перегрев батареи, потеря контактов и фото, повреждение SIM. Кнопка «Protect now». Числа случайные: вирусы 2–3, уязвимости 2–12, файлы 2–5.</li>
+<li>Сканирование с логом («Malware detected: Trojan…», «Found: Adware…»).</li>
+<li>«Critical Security Alert: 3 Trojans, 2 Viruses, 1 Rootkit» → «Activate Premium Protection» (оплата). 4 варианта в ротации: «нужен Premium»; «удалено 3 из 31, остальное в Premium»; «Device Protected!»; «20 антивирусов нашли угрозы».</li>
+<li>Без оплаты: главный экран «Protection off! You're not Protected», статусы Inactive; любой тумблер открывает пейволл; при повторном входе — снова «Protection Center».</li>
+<li>После оплаты: «Protection on! You are Protected», WebShield ON, статусы Active (Real-time antivirus, Background Scan, Security, Privacy, Performance); Deep Scan ничего не находит; статистика «Trojans eliminated, Viruses removed…», каждые 4 дня +1.</li>
+<li>Чек-лист защиты: пункты ведут в настройки iPhone (конфиденциальность, хранилище, пароли), после возврата отмечены.</li>
+<li>Ранняя схема: лог «Detected 20 Issues» → «You are not Protected» (IP, пункты Passwords, Find My, Privacy &amp; Security) → «Malware Detected: 39 viruses» → «Remove viruses» → подтверждение паролем / Touch ID → оплата. Пейволл в схеме — VPN, 3 дня бесплатно, затем $9.99/неделя.</li>
+</ol></details>
+<details><summary>Серая воронка, новая версия</summary><ul>
+<li>Вариант A (экран в стиле «Хранилище iPhone»): «Calculating Storage» → «Only 1,8 GB of free storage left / Critical Storage Alert / Risk of Data Loss» → «Storage optimization» → «Storage optimized», 75,6 ГБ → «Open app».</li>
+<li>Вариант B (черновик): «Под угрозой удаления: фото, видео, контакты, заметки, почта» → «Результаты очистки: все данные сохранены».</li>
+<li>Вариант C: «Scanning for issues» → «File Upload or Sync Error» → «Scan Device» → лог ошибок приложения «Фото» → «Media Check Center: Photos at risk 124, Videos corrupted 42, Contacts unstable 67, Email sync errors 18» → «All files are healthy» → «Media Optimized, Contacts Secured» → «Open app».</li>
+</ul></details>
+<details><summary>Файл «Воронки»: 4 сценария</summary><ol>
+<li>Scanning System: проверка настроек, приложений, системных файлов → «11 Suspicious Configurations Found» → «High Risk Threats Found: remote access possible, banking info at risk» → «Activate Full Security» → удаление → «Your device is now secure».</li>
+<li>Scanning Networks: «Scanning 12 nearby networks» → «Unprotected Wi-Fi Detected» → «Shield My Network» → «Your network is now secure».</li>
+<li>Apple ID security scan: «Your Apple ID was accessed from Shenzhen, China» → детали → «Secure My Account» → пейволл «Security Monitoring Pro»: месяц $7.99, год $49.99 → «Your Apple ID is now protected».</li>
+<li>Главный экран: «You are Protected», Spam &amp; Scam Protection, Real-time Protection; меню: Anti-Spam Shield, Scanning System, Scanning Networks, Apple ID security scan.</li>
+</ol></details>
+</div>
+
+<div class="app"><h2>3. Обещания воронок против приложения</h2>
+<p>«На iOS» — можно ли сделать это реальной функцией в iOS-приложении.</p>
+<div class="tbl"><table>
+<tr><th>Обещание в воронке</th><th>Где</th><th>В Fast Cleaner</th><th>На iOS</th><th>Что сделать</th></tr>
+<tr><td>Освободить место: дубли, похожие фото, скриншоты, видео</td><td>белая, серая новая</td><td><span class="y">есть</span></td><td><span class="y">можно</span></td><td>—</td></tr>
+<tr><td>Чистка контактов и календаря</td><td>белая (доработки)</td><td><span class="y">есть</span></td><td><span class="y">можно</span></td><td>—</td></tr>
+<tr><td>Секретная папка</td><td>белая</td><td><span class="y">есть</span> («Личное»)</td><td><span class="y">можно</span></td><td>—</td></tr>
+<tr><td>Swipe — разбор фото свайпами</td><td>белая (пейволл)</td><td><span class="n">нет</span></td><td><span class="y">можно</span></td><td>добавить</td></tr>
+<tr><td>Proactive Cleaner — регулярная чистка</td><td>белая (пейволл)</td><td><span class="n">нет</span></td><td><span class="p">частично</span></td><td>напоминания и разбор новых фото по расписанию</td></tr>
+<tr><td>AI Security Assistant</td><td>белая</td><td><span class="n">нет</span></td><td><span class="y">можно</span></td><td>чат с ИИ по безопасности телефона и аккаунтов</td></tr>
+<tr><td>Email Breach Check — почта в утечках</td><td>белая, «Воронки»</td><td><span class="n">нет</span></td><td><span class="y">можно</span></td><td>проверка по базе утечек (например, Have I Been Pwned, платный ключ)</td></tr>
+<tr><td>Проверка пароля и генератор паролей</td><td>белая</td><td><span class="n">нет</span></td><td><span class="y">можно</span></td><td>генератор и проверка пароля по базе утёкших паролей</td></tr>
+<tr><td>Security Scanner, «уровень защиты», «You are not Protected»</td><td>белая, серая 4.1, «Воронки»</td><td><span class="n">нет</span></td><td><span class="p">частично</span></td><td>проверка устройства: версия iOS, стоит ли код-пароль, Face ID / Touch ID, джейлбрейк → итоговый уровень защиты</td></tr>
+<tr><td>Поиск и удаление вирусов, троянов, руткитов</td><td>серая 4.1, «Воронки»</td><td><span class="n">нет</span></td><td><span class="n">нельзя</span></td><td>приложению недоступны другие приложения и системные файлы; закрывать пунктом выше</td></tr>
+<tr><td>Защита в реальном времени, фоновое сканирование</td><td>серая 4.1</td><td><span class="n">нет</span></td><td><span class="p">частично</span></td><td>фоновые проверки по расписанию и уведомления (утечки почты, обновление iOS)</td></tr>
+<tr><td>WebShield — защита в браузере</td><td>серая 4.1</td><td><span class="n">нет</span></td><td><span class="y">можно</span></td><td>блокировщик для Safari: реклама, трекеры, фишинговые сайты</td></tr>
+<tr><td>VPN</td><td>серая 4.1 (пейволл)</td><td><span class="n">нет</span></td><td><span class="y">можно</span></td><td>нужны серверы VPN — дороже остального</td></tr>
+<tr><td>Проверка Wi-Fi</td><td>«Воронки»</td><td><span class="n">нет</span></td><td><span class="p">частично</span></td><td>проверка текущей сети: открытая или с паролем; сети вокруг iOS не показывает</td></tr>
+<tr><td>Защита Apple ID, «вход из другого города»</td><td>«Воронки»</td><td><span class="n">нет</span></td><td><span class="n">нельзя</span></td><td>данных Apple ID у приложения нет; вместо этого — чек-лист защиты Apple ID и проверка почты на утечки</td></tr>
+<tr><td>Spam &amp; Scam Protection</td><td>«Воронки»</td><td><span class="n">нет</span></td><td><span class="y">можно</span></td><td>блокировка спам-звонков и фильтр SMS (системные расширения iOS); нужна база номеров</td></tr>
+<tr><td>Статистика защиты на главном</td><td>серая 4.1</td><td><span class="n">нет</span></td><td><span class="y">можно</span></td><td>реальные цифры: освобождено ГБ, удалено дублей, заблокировано звонков и трекеров</td></tr>
+<tr><td>Чек-лист с переходом в настройки iPhone</td><td>серая 4.1</td><td><span class="n">нет</span></td><td><span class="p">частично</span></td><td>приложение открывает только свою страницу настроек; остальное — пошаговые инструкции, как в «Руководстве»</td></tr>
+<tr><td>Битые файлы, ошибки синхронизации медиа</td><td>серая новая</td><td><span class="n">нет</span></td><td><span class="p">[?]</span></td><td>уточнить у разработчика, что можно проверить в медиатеке</td></tr>
+<tr><td>Состояние батареи</td><td>серая 4.1</td><td><span class="n">нет</span></td><td><span class="n">нельзя</span></td><td>iOS отдаёт приложению только уровень заряда</td></tr>
+</table></div>
+</div>
+
+<div class="app"><h2>4. Цены</h2>
+<div class="tbl"><table>
+<tr><th>Где</th><th>Неделя</th><th>Месяц</th><th>Год</th><th>Триал</th></tr>
+<tr><td>Fast Cleaner (сейчас)</td><td>$7.99</td><td>—</td><td>$39.99</td><td>3 дня (на неделе)</td></tr>
+<tr><td>Белая воронка Zentry Pal</td><td>$8.99</td><td>—</td><td>$49.99</td><td>7 дней; в доработках — 3 дня</td></tr>
+<tr><td>Серая 4.1 (пейволл VPN)</td><td>$9.99</td><td>—</td><td>—</td><td>3 дня</td></tr>
+<tr><td>Файл «Воронки» (Security Monitoring Pro)</td><td>—</td><td>$7.99</td><td>$49.99</td><td>—</td></tr>
+</table></div>
+<p class="note">Оплата будет в приложении, поэтому цены воронки должны совпадать с пейволлом Fast Cleaner или пейволл надо обновить.</p>
+</div>
+
+<div class="app"><h2>5. Что предлагаю добавить в Fast Cleaner</h2>
+<p>Порядок — по тому, сколько обещаний воронки закрывает функция. Сложность — моя оценка, подтвердить у разработчика.</p>
+<div class="tbl"><table class="prio">
+<tr><th>#</th><th>Функция</th><th>Какие экраны воронки закрывает</th><th>Сложность</th></tr>
+<tr><td>1</td><td><b>Проверка безопасности устройства</b>: версия iOS, код-пароль, Face ID / Touch ID, джейлбрейк → уровень защиты и что исправить, с инструкциями</td><td>Protection Center, You are not Protected, Security Scanner, чек-лист защиты, Scanning System</td><td>низкая</td></tr>
+<tr><td>2</td><td><b>Проверка почты на утечки + проверка и генератор паролей</b></td><td>Email Breach Check, Password Security Check, сценарий Apple ID (частично)</td><td>низкая; платный ключ базы утечек</td></tr>
+<tr><td>3</td><td><b>Блокировка спам-звонков и фильтр SMS</b></td><td>Spam &amp; Scam Protection, Anti-Spam Shield</td><td>средняя; нужна база спам-номеров</td></tr>
+<tr><td>4</td><td><b>Защита в Safari</b>: блокировка рекламы, трекеров, фишинговых сайтов</td><td>WebShield, Real-time Protection</td><td>средняя</td></tr>
+<tr><td>5</td><td><b>Проверка текущей Wi-Fi сети</b></td><td>Scanning Networks</td><td>низкая</td></tr>
+<tr><td>6</td><td><b>Главный экран «Защита»</b>: статусы реальных функций (1–5) и статистика</td><td>Protection on / off, Security Center, Statistics</td><td>низкая, после 1–5</td></tr>
+<tr><td>7</td><td><b>ИИ-ассистент по безопасности</b></td><td>AI Security Assistant</td><td>низкая; оплата API</td></tr>
+<tr><td>8</td><td><b>Swipe-чистка фото и регулярная чистка</b></td><td>Swipe, Proactive Cleaner</td><td>низкая</td></tr>
+<tr><td>9</td><td><b>VPN</b></td><td>пейволл VPN</td><td>высокая; серверы</td></tr>
+</table></div>
+<p class="note">Минимальный набор для воронки на тему безопасности — пункты 1, 2 и 6: этого хватает для главного экрана «уровень защиты» и сценариев «проверка устройства» и «утечки». Пункты 3–5 расширяют воронку до спама, браузера и Wi-Fi.</p>
+</div>
+
+<div class="app"><h2>6. Что нужно решить</h2>
+<ul>
+<li>Какой набор функций берём в первую версию (предложение — 1, 2, 6).</li>
+<li>Кто делает: Fast Cleaner на iOS — Коля [?].</li>
+<li>Цены: оставить пейволл приложения ($7.99/нед, $39.99/год) или поднять до цен воронок ($8.99/нед, $49.99/год).</li>
+<li>Какую воронку берём за основу — после выбора функций.</li>
+</ul>
+</div>
+
+</div></body></html>

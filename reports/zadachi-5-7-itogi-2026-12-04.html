@@ -1,0 +1,952 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Задачи 5–7 · итоги на 04.12.2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1d2433}
+header{padding:14px 18px 0;background:#fff;border-bottom:1px solid #e3e6ec;position:sticky;top:0;z-index:2}
+h1{font-size:17px;margin:0 0 10px}h1 small{color:#6b7385;font-weight:400}
+nav,.sub{display:flex;gap:6px;flex-wrap:wrap}
+button{border:0;cursor:pointer;font:inherit}
+.t{padding:9px 14px;border-radius:8px 8px 0 0;background:#eef0f4;color:#4a5263;font-size:14px}
+.t.on{background:#2f5bea;color:#fff;font-weight:600}
+.sub{padding:10px 18px;background:#fff;border-bottom:1px solid #e3e6ec}
+.s{padding:6px 12px;border-radius:999px;background:#eef0f4;color:#4a5263;font-size:13px}
+.s.on{background:#dfe7ff;color:#2f5bea;font-weight:600}
+section{display:none}section.on{display:block}
+iframe{display:none;width:100%;border:0;background:#fff;height:calc(100vh - 130px)}iframe.on{display:block}
+</style></head><body>
+<header><h1>Задачи 5–7 · итоги <small>04.12.2026 · каждая вкладка — отдельный отчёт</small></h1><nav><button class="t on" data-t="5">Задача 5 · 3 гипотезы по своим приложениям</button><button class="t" data-t="6">Задача 6 · Воронка FoxIQ против Azora и наших, 2 гипотезы</button><button class="t" data-t="7">Задача 7 · 2 гипотезы по конкурентам</button></nav></header>
+<section id="t5" class="on"><div class="sub"><button class="s on" data-s="5-0">Rememblo: мини-тест памяти перед email</button><button class="s" data-s="5-1">Rememblo: триальная версия</button><button class="s" data-s="5-2">Charisly: письмо ушедшим</button></div><iframe class="f on" id="f5-0" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Rememblo: гипотеза мини-теста памяти&lt;/title&gt;
+&lt;style&gt;
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1b1f24; --muted:#5f6b7a; --line:#e3e7ec;
+  --rem:#6d4cff; --fox:#f08a24; --az:#2a9d8f; --good:#1f9d55; --warn:#c2410c; --soft:#eef0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14161a; --card:#1d2026; --ink:#e9ecf1; --muted:#9aa5b4; --line:#2c313a;
+    --rem:#9b85ff; --fox:#f5a254; --az:#4cc2b3; --good:#4ade80; --warn:#fb923c; --soft:#262a3a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:24px;line-height:1.25;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+h2{font-size:16px;margin:0 0 12px}
+.note{color:var(--muted);font-size:13px;margin:10px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--rem);margin-right:6px}
+.tag.warn{color:var(--warn);background:transparent;border:1px solid var(--warn)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.grp{margin:0 0 12px}
+.grp .lbl{font-size:13px;font-weight:600;margin-bottom:4px}
+.bar{display:flex;align-items:center;gap:8px;margin:3px 0}
+.bar .track{flex:1;background:var(--line);border-radius:4px;height:14px;overflow:hidden}
+.bar .fill{height:100%;border-radius:4px}
+.bar .v{width:44px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.bar .n{width:62px;font-size:12px;color:var(--muted)}
+.big{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center}
+.big .num{font-size:52px;font-weight:800;line-height:1}
+.big .now{color:var(--muted)}
+.big .tgt{color:var(--good)}
+.big .arr{font-size:34px;color:var(--muted)}
+.big .cap{font-size:12px;color:var(--muted);margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.tile b{display:block;font-size:26px;line-height:1.1}
+.tile span{font-size:12px;color:var(--muted)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ab div{border-radius:12px;padding:12px;border:1px solid var(--line)}
+.ab .b{border-color:var(--rem);background:var(--soft)}
+.ab h3{margin:0 0 6px;font-size:14px}
+ul.k{margin:0;padding-left:18px}
+ul.k li{margin:3px 0}
+.rows{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;font-size:14px}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
+.step b{display:block;font-size:13px;margin-bottom:2px}
+.foot{font-size:12px;color:var(--muted);line-height:1.5}
+@media (max-width:560px){
+  .tiles{grid-template-columns:1fr}
+  .ab{grid-template-columns:1fr}
+  .rows{grid-template-columns:1fr}
+  .rows dt{margin-top:6px}
+  .big .num{font-size:42px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+
+&lt;h1&gt;Rememblo: мини-тест памяти с «индексом памяти» перед email&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;Гипотеза для списка «Гипотезы и тесты» · 04.12.2026 · статус: бэклог, на согласовании&lt;/p&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Где теряем людей: доля от старта воронки&lt;/h2&gt;
+  &lt;div class=&quot;legend&quot;&gt;
+    &lt;span&gt;&lt;i style=&quot;background:var(--rem)&quot;&gt;&lt;/i&gt;Rememblo, 01–03.12&lt;/span&gt;
+    &lt;span&gt;&lt;i style=&quot;background:var(--fox)&quot;&gt;&lt;/i&gt;FoxIQ, 21.11–03.12&lt;/span&gt;
+    &lt;span&gt;&lt;i style=&quot;background:var(--az)&quot;&gt;&lt;/i&gt;Azora, 21.11–03.12&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;grp&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;1-й вопрос&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:75%;background:var(--rem)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;75%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;138/183&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:79%;background:var(--fox)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;79%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;2046/2583&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:53%;background:var(--az)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;53%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;25,0K/47,1K&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grp&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;2-й экран&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:49%;background:var(--rem)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;49%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;89/183&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:65%;background:var(--fox)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;65%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;1690/2583&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:49%;background:var(--az)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;49%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;22,9K/47,1K&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grp&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Отправили email&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:19%;background:var(--rem)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;19%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;35/183&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:27%;background:var(--fox)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;27%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;703/2583&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:29%;background:var(--az)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;29%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;13,5K/47,1K&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;note&quot;&gt;&lt;span class=&quot;tag&quot;&gt;Видно в данных&lt;/span&gt;До email доходит 19% против 27–29% у наших воронок. Переход с 1-го на 2-й экран: 64% против 83% у FoxIQ и 92% у Azora.&lt;/p&gt;
+  &lt;p class=&quot;note&quot;&gt;&lt;span class=&quot;tag warn&quot;&gt;Предположение&lt;/span&gt;Выборка мала: 183 человека за 3 дня. В Японии до email дошли 3 из 44.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Метрика: доля отправивших email от старта&lt;/h2&gt;
+  &lt;div class=&quot;big&quot;&gt;
+    &lt;div&gt;&lt;div class=&quot;num now&quot;&gt;19%&lt;/div&gt;&lt;div class=&quot;cap&quot;&gt;сейчас · 35 из 183&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;arr&quot;&gt;→&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;num tgt&quot;&gt;25%&lt;/div&gt;&lt;div class=&quot;cap&quot;&gt;ждём в B&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;note&quot; style=&quot;text-align:center&quot;&gt;Вторичная метрика: начали оплату от старта (сейчас 1 из 183). Защитные: email → пейволл, пейволл → оплата, выручка (Primer), возвраты.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Сколько нужно данных&lt;/h2&gt;
+  &lt;div class=&quot;tiles&quot;&gt;
+    &lt;div class=&quot;tile&quot;&gt;&lt;b&gt;~750&lt;/b&gt;&lt;span&gt;человек на группу&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;tile&quot;&gt;&lt;b&gt;~1 500&lt;/b&gt;&lt;span&gt;стартов всего, сплит 50/50&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;tile&quot;&gt;&lt;b&gt;~12 дней&lt;/b&gt;&lt;span&gt;при потоке как 02.12 (~130 стартов/день)&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;note&quot;&gt;α = 0,05, мощность 80%, 19% → 25%. При меньшем трафике срок дольше.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Что меняем&lt;/h2&gt;
+  &lt;div class=&quot;ab&quot;&gt;
+    &lt;div&gt;&lt;h3&gt;A: контроль&lt;/h3&gt;
+      &lt;ul class=&quot;k&quot;&gt;&lt;li&gt;Текущий квиз memory-plan, 30+ экранов&lt;/li&gt;&lt;li&gt;Результат одинаковый для всех, как у memoryOS&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;b&quot;&gt;&lt;h3&gt;B: тест памяти&lt;/h3&gt;
+      &lt;ul class=&quot;k&quot;&gt;
+        &lt;li&gt;Длина квиза та же: 2–3 промежуточных экрана заменяем&lt;/li&gt;
+        &lt;li&gt;3 мини-задания по 10–20 с: 5 слов, лицо и имя, 4 цифры&lt;/li&gt;
+        &lt;li&gt;Перед email: «Ваш индекс памяти 62/100 → план до 85»&lt;/li&gt;
+        &lt;li&gt;2 вопроса на загрузке плана&lt;/li&gt;
+        &lt;li&gt;Пейволл без изменений&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Карточка теста&lt;/h2&gt;
+  &lt;dl class=&quot;rows&quot;&gt;
+    &lt;dt&gt;Где идёт&lt;/dt&gt;&lt;dd&gt;Воронка FunnelFox memory-plan (f.rememblo.com), веб · es-CO, ja-JP, en-US · трафик Meta&lt;/dd&gt;
+    &lt;dt&gt;Почему так думаем&lt;/dt&gt;&lt;dd&gt;Просадка до email (см. график) · у конкурентов работают воронки «сначала тест»: CognitiveGrowth, MyIQ (≈ $5,5 млн спенда за 28 дней), Impulse&lt;/dd&gt;
+    &lt;dt&gt;Записи сессий&lt;/dt&gt;&lt;dd&gt;Выключены на f.rememblo.com, посмотреть нельзя&lt;/dd&gt;
+    &lt;dt&gt;Победа&lt;/dt&gt;&lt;dd&gt;≥ 25% и разница значима → оставляем B · без разницы → A, дальше смотрим пейволл и цены · хуже → откат&lt;/dd&gt;
+    &lt;dt&gt;Пересечения&lt;/dt&gt;&lt;dd&gt;Тест «первый экран: обещание + рейтинг + возраст» на тех же людях → по очереди или 3 группы [?]&lt;/dd&gt;
+    &lt;dt&gt;Исполнитель&lt;/dt&gt;&lt;dd&gt;Ведёт тест Наташа [?], вариант B собирает Даша&lt;/dd&gt;
+  &lt;/dl&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Готовность к запуску&lt;/h2&gt;
+  &lt;div class=&quot;steps&quot;&gt;
+    &lt;div class=&quot;step&quot;&gt;&lt;b&gt;1. Даша собирает B&lt;/b&gt;Обычные экраны квиза FunnelFox, тексты es/ja. Срок [?], ориентир 1–2 дня&lt;/div&gt;
+    &lt;div class=&quot;step&quot;&gt;&lt;b&gt;2. Сплит 50/50&lt;/b&gt;Эксперимент FunnelFox на той же ссылке&lt;/div&gt;
+    &lt;div class=&quot;step&quot;&gt;&lt;b&gt;3. Максим проверяет&lt;/b&gt;Новые screen_id, project = rememblo_ff&lt;/div&gt;
+    &lt;div class=&quot;step&quot;&gt;&lt;b&gt;4. Включаем&lt;/b&gt;B лежит готовым и включается в день возврата рекламы&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;p class=&quot;foot&quot;&gt;
+Источник: PostHog, события funnel_start, funnel_screen_open (screen_index), funnel_email_submit. Считали людей (person_id), только заходы с utm, без utm_campaign 88888888 и {campaignid}.
+Rememblo: $host = f.rememblo.com, 01.12 00:00 – 04.12 00:00 МСК. FoxIQ (foxiq_ff) и Azora (azora_ff): 21.11–03.12 МСК, тот же фильтр. Длина квизов у продуктов разная, сравниваем доли, а не экраны один к одному.
+Страна — по ff_locale ($geoip на f.rememblo.com определяет Колумбию как США). Конкуренты — разбор аналогов memoryOS от 02.11.2026. Полный текст гипотезы — hypothesis-memory-test-2026-12-04.md.
+&lt;/p&gt;
+
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe><iframe class="f" id="f5-1" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Rememblo: гипотеза триала&lt;/title&gt;
+&lt;style&gt;
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1b1f24; --muted:#5f6b7a; --line:#e3e7ec;
+  --rem:#6d4cff; --fox:#f08a24; --az:#2a9d8f; --good:#1f9d55; --warn:#c2410c; --soft:#eef0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14161a; --card:#1d2026; --ink:#e9ecf1; --muted:#9aa5b4; --line:#2c313a;
+    --rem:#9b85ff; --fox:#f5a254; --az:#4cc2b3; --good:#4ade80; --warn:#fb923c; --soft:#262a3a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:24px;line-height:1.25;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+h2{font-size:16px;margin:0 0 12px}
+.note{color:var(--muted);font-size:13px;margin:10px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--rem);margin-right:6px}
+.tag.warn{color:var(--warn);background:transparent;border:1px solid var(--warn)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.grp{margin:0 0 12px}
+.grp .lbl{font-size:13px;font-weight:600;margin-bottom:4px}
+.bar{display:flex;align-items:center;gap:8px;margin:3px 0}
+.bar .track{flex:1;background:var(--line);border-radius:4px;height:14px;overflow:hidden}
+.bar .fill{height:100%;border-radius:4px}
+.bar .v{width:44px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.bar .n{width:62px;font-size:12px;color:var(--muted)}
+.big{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center}
+.big .num{font-size:52px;font-weight:800;line-height:1}
+.big .now{color:var(--muted)}
+.big .tgt{color:var(--good)}
+.big .arr{font-size:34px;color:var(--muted)}
+.big .cap{font-size:12px;color:var(--muted);margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.tile b{display:block;font-size:26px;line-height:1.1}
+.tile span{font-size:12px;color:var(--muted)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ab div{border-radius:12px;padding:12px;border:1px solid var(--line)}
+.ab .b{border-color:var(--rem);background:var(--soft)}
+.ab h3{margin:0 0 6px;font-size:14px}
+ul.k{margin:0;padding-left:18px}
+ul.k li{margin:3px 0}
+.rows{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;font-size:14px}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
+.step b{display:block;font-size:13px;margin-bottom:2px}
+.foot{font-size:12px;color:var(--muted);line-height:1.5}
+@media (max-width:560px){
+  .tiles{grid-template-columns:1fr}
+  .ab{grid-template-columns:1fr}
+  .rows{grid-template-columns:1fr}
+  .rows dt{margin-top:6px}
+  .big .num{font-size:42px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+
+&lt;h1&gt;Rememblo: триальная версия воронки&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;Гипотеза для списка «Гипотезы и тесты» · 04.12.2026 · статус: бэклог, на согласовании&lt;/p&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Входной чек: Rememblo против Azora (es-CO)&lt;/h2&gt;
+  &lt;div class=&quot;tiles&quot;&gt;
+    &lt;div class=&quot;tile&quot;&gt;&lt;b&gt;119 999 COP&lt;/b&gt;&lt;span&gt;Rememblo: первая оплата, без триала&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;tile&quot;&gt;&lt;b&gt;3 299 COP&lt;/b&gt;&lt;span&gt;триал Rememblo в B/C (как у Azora: 3 149–3 299)&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;tile&quot;&gt;&lt;b&gt;5 999 JPY&lt;/b&gt;&lt;span&gt;Rememblo ja-JP: первая оплата, без триала&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;note&quot;&gt;&lt;span class=&quot;tag&quot;&gt;Видно в данных&lt;/span&gt;Триала нет ни в одной локали Rememblo: цены скопированы у memoryOS. В en-US по умолчанию $36.99 за 12 недель.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Окно оплаты → оплатили&lt;/h2&gt;
+  &lt;div class=&quot;legend&quot;&gt;
+    &lt;span&gt;&lt;i style=&quot;background:var(--rem)&quot;&gt;&lt;/i&gt;Rememblo, 01–03.12&lt;/span&gt;
+    &lt;span&gt;&lt;i style=&quot;background:var(--az)&quot;&gt;&lt;/i&gt;Azora с триалом, 15.11–04.12&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grp&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;es-CO · начали оплату&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:3.3%;background:var(--rem)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;3%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;1/30&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:15.7%;background:var(--az)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;15,7%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;1371/8760&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grp&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;es-CO · оплатили&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:0%;background:var(--rem)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;0%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;0/30&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:5.8%;background:var(--az)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;5,8%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;505/8760&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grp&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;ja-JP · начали оплату&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:0%;background:var(--rem)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;0%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;0/4&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:31%;background:var(--az)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;31%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;1533/4877&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grp&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;ja-JP · оплатили&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:0%;background:var(--rem)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;0%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;0/4&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:15.8%;background:var(--az)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;15,8%&lt;/div&gt;&lt;div class=&quot;n&quot;&gt;769/4877&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;note&quot;&gt;&lt;span class=&quot;tag&quot;&gt;Видно в данных&lt;/span&gt;Техника не сломана: 04.12 тестовая оплата в es-CO прошла.&lt;/p&gt;
+  &lt;p class=&quot;note&quot;&gt;&lt;span class=&quot;tag warn&quot;&gt;Предположение&lt;/span&gt;Окно оплаты открывают, но не платят из-за высокого входного чека. Выборка Rememblo мала (34 окна оплаты).&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Метрика: оплатили / открыли окно оплаты&lt;/h2&gt;
+  &lt;div class=&quot;big&quot;&gt;
+    &lt;div&gt;&lt;div class=&quot;num now&quot;&gt;0%&lt;/div&gt;&lt;div class=&quot;cap&quot;&gt;сейчас · 0 из 34&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;arr&quot;&gt;→&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;num tgt&quot;&gt;5,8%&lt;/div&gt;&lt;div class=&quot;cap&quot;&gt;ждём в es-CO&lt;/div&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;num tgt&quot;&gt;15,8%&lt;/div&gt;&lt;div class=&quot;cap&quot;&gt;ждём в ja-JP&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;note&quot; style=&quot;text-align:center&quot;&gt;Ориентир — Azora в тех же локалях. Защитные метрики: отмены в первый час триала, первое списание (у FoxIQ доходят 21%, отказ банка 17%), выручка по Primer.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Сколько нужно данных&lt;/h2&gt;
+  &lt;div class=&quot;tiles&quot;&gt;
+    &lt;div class=&quot;tile&quot;&gt;&lt;b&gt;~220&lt;/b&gt;&lt;span&gt;окон оплаты на группу (es-CO, 1% → 5,8%)&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;tile&quot;&gt;&lt;b&gt;~55&lt;/b&gt;&lt;span&gt;окон оплаты на группу (ja-JP, 1% → 15,8%)&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;tile&quot;&gt;&lt;b&gt;~18–19 дней&lt;/b&gt;&lt;span&gt;«до и после» при ~12 окнах оплаты в день&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;note&quot;&gt;α = 0,05, мощность 80%. Сплит на 3 ссылки (~4 окна в день на группу) — около 55 дней, поэтому сначала «до и после».&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Что меняем&lt;/h2&gt;
+  &lt;div class=&quot;ab&quot;&gt;
+    &lt;div&gt;&lt;h3&gt;A: сейчас&lt;/h3&gt;
+      &lt;ul class=&quot;k&quot;&gt;&lt;li&gt;Пакеты 4/12/24 недели&lt;/li&gt;&lt;li&gt;119 999 COP / 5 999 JPY сразу&lt;/li&gt;&lt;li&gt;Без триала&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;b&quot;&gt;&lt;h3&gt;B или C: триал&lt;/h3&gt;
+      &lt;ul class=&quot;k&quot;&gt;
+        &lt;li&gt;Квиз тот же, меняется пейволл и экран перед ним&lt;/li&gt;
+        &lt;li&gt;B — триал с колесом, C — выбор триала (как у Nalumi и Charisly)&lt;/li&gt;
+        &lt;li&gt;Триал $1 на 7 дней: ~3 299 COP, ~159 JPY (как у Azora)&lt;/li&gt;
+        &lt;li&gt;После — 4 недели $49.99; COP и JPY пересчитать по курсу [?]&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Карточка теста&lt;/h2&gt;
+  &lt;dl class=&quot;rows&quot;&gt;
+    &lt;dt&gt;Где идёт&lt;/dt&gt;&lt;dd&gt;Воронка FunnelFox memory-plan (f.rememblo.com), веб · es-CO, ja-JP · трафик Meta&lt;/dd&gt;
+    &lt;dt&gt;Почему так думаем&lt;/dt&gt;&lt;dd&gt;0 оплат из 34 окон оплаты · у Azora с триалом 5,8% и 15,8% · схема созвона 30.11: копия конкурента + триал $1 + выбор триала&lt;/dd&gt;
+    &lt;dt&gt;Метод&lt;/dt&gt;&lt;dd&gt;Сначала «до и после»: весь трафик на одну триальную версию. Потом вторая версия против первой&lt;/dd&gt;
+    &lt;dt&gt;Победа&lt;/dt&gt;&lt;dd&gt;es-CO ≥ ~4%, ja-JP ≥ ~10%, первое списание не хуже FoxIQ → оставляем · ~0 оплат → дело не в цене: оффер, аудитория, креативы · оплаты есть, но списание проваливается → цена после триала&lt;/dd&gt;
+    &lt;dt&gt;Пересечения&lt;/dt&gt;&lt;dd&gt;Тест «мини-тест памяти перед email» меняет квиз, этот — пейволл → по очереди, сначала триал&lt;/dd&gt;
+    &lt;dt&gt;Исполнитель&lt;/dt&gt;&lt;dd&gt;Ведёт тест Наташа [?], воронка — Даша&lt;/dd&gt;
+  &lt;/dl&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Готовность к запуску&lt;/h2&gt;
+  &lt;div class=&quot;steps&quot;&gt;
+    &lt;div class=&quot;step&quot;&gt;&lt;b&gt;1. Цены&lt;/b&gt;Триал $1 / 3 299 COP / 159 JPY на 7 дней, после $49.99 за 4 нед. Даше — пересчёт полной цены в COP и JPY [?]&lt;/div&gt;
+    &lt;div class=&quot;step&quot;&gt;&lt;b&gt;2. Воронка&lt;/b&gt;Даша: копия memory-plan с триальным пейволлом, es/ja. 1–2 дня [?]&lt;/div&gt;
+    &lt;div class=&quot;step&quot;&gt;&lt;b&gt;3. Приложение&lt;/b&gt;Корюн: доступ и письма для триальной подписки [?]&lt;/div&gt;
+    &lt;div class=&quot;step&quot;&gt;&lt;b&gt;4. Проверка&lt;/b&gt;Максим: оплата триала в es-CO и ja-JP, события&lt;/div&gt;
+    &lt;div class=&quot;step&quot;&gt;&lt;b&gt;5. Включаем&lt;/b&gt;Дима ставит новую ссылку в рекламу в день возврата трафика&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;p class=&quot;foot&quot;&gt;
+Источник: PostHog, события funnel_checkout_open, funnel_purchase_start, funnel_purchase_success. Считали людей (person_id).
+Rememblo: $host = f.rememblo.com, только заходы с utm, без utm_campaign 88888888 и {campaignid}, 01.12 00:00 – 04.12 00:00 МСК; es-CO без тестовой оплаты.
+Azora: azora_ff, ff_locale es-CO / ja-JP, без превью app.funnelfox.com, 15.11–04.12 МСК. Страна — по ff_locale. Первое списание FoxIQ/Azora — разбор воронки FoxIQ 04.12 (старт триала 01–25.11).
+Полный текст гипотезы — hypothesis-rememblo-trial-2026-12-04.md.
+&lt;/p&gt;
+
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe><iframe class="f" id="f5-2" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Charisly: письмо ушедшим&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#6b7280;--line:#e5e7eb;--acc:#4f46e5;--acc2:#a5b4fc;--ok:#059669;--warn:#b45309;--q:#fef3c7;--qink:#92400e}
+@media (prefers-color-scheme:dark){:root{--bg:#12141a;--card:#1b1e26;--ink:#e8eaf0;--muted:#9aa1ad;--line:#2b2f3a;--acc:#818cf8;--acc2:#3f467a;--ok:#34d399;--warn:#fbbf24;--q:#3a2f12;--qink:#fcd34d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.kv{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv .k{font-size:12px;color:var(--muted)}
+.kv .v{font-size:15px;font-weight:600;margin-top:2px}
+.q{display:inline-block;background:var(--q);color:var(--qink);border-radius:6px;padding:0 6px;font-size:12px;font-weight:600;margin-left:4px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ab div{border-radius:10px;padding:12px;border:1px solid var(--line)}
+.ab b{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.funnel .row{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;margin:8px 0}
+.funnel .lbl{font-size:13px}
+.bar{height:26px;border-radius:6px;background:var(--acc);min-width:3px}
+.bar.light{background:var(--acc2)}
+.num{font-weight:700;text-align:right}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.stat{text-align:center;border:1px solid var(--line);border-radius:10px;padding:14px 8px}
+.stat .big{font-size:26px;font-weight:700}
+.stat .s{font-size:12px;color:var(--muted)}
+.arrow{color:var(--acc)}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:90px 1fr 80px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.step .who{font-weight:600}
+.step .t{text-align:right;font-weight:600}
+.win{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.win div{border-radius:10px;padding:10px;border:1px solid var(--line);font-size:13px}
+.win b{display:block;margin-bottom:2px}
+.g{color:var(--ok)}.y{color:var(--muted)}.r{color:var(--warn)}
+.foot{font-size:12px;color:var(--muted);line-height:1.5}
+.foot p{margin:4px 0}
+@media (max-width:560px){.ab,.win{grid-template-columns:1fr}.funnel .row{grid-template-columns:110px 1fr 54px}.step{grid-template-columns:70px 1fr 64px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;h1&gt;Charisly: письмо тем, кто оставил почту и не купил&lt;/h1&gt;
+&lt;div class=&quot;sub&quot;&gt;Гипотеза к старту трафика · 04.12.2026 · статус: черновик, ждёт согласования&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;Гипотеза&lt;/h2&gt;
+&lt;div class=&quot;ab&quot;&gt;
+&lt;div&gt;&lt;b&gt;A — контроль&lt;/b&gt;Письма нет (как сейчас)&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;B — тест&lt;/b&gt;Через 24 ч одно письмо «Your charisma plan is ready»: автовход, бесплатный урок 1 и анализ речи&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;grid&quot; style=&quot;margin-top:12px&quot;&gt;
+&lt;div class=&quot;kv&quot;&gt;&lt;div class=&quot;k&quot;&gt;Где&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;f.charisly.app → письмо Brevo → web.charisly.app&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kv&quot;&gt;&lt;div class=&quot;k&quot;&gt;На кого&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;Оставили почту, не купили за 24 ч&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kv&quot;&gt;&lt;div class=&quot;k&quot;&gt;Метод&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;A/B 50/50 по почте, внутри каждой группы пейвола&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kv&quot;&gt;&lt;div class=&quot;k&quot;&gt;Страны&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;Как у трафика Димы &lt;span class=&quot;q&quot;&gt;[?]&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kv&quot;&gt;&lt;div class=&quot;k&quot;&gt;Запуск&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;С первым днём трафика &lt;span class=&quot;q&quot;&gt;[?]&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kv&quot;&gt;&lt;div class=&quot;k&quot;&gt;Ведёт тест&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;Наташа&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card funnel&quot;&gt;
+&lt;h2&gt;Ориентир: то же письмо у Minutka (try_free)&lt;/h2&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Оставили почту, не купили&lt;/div&gt;&lt;div class=&quot;bar&quot; style=&quot;width:100%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;num&quot;&gt;453&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Пришли в приложение по письму&lt;/div&gt;&lt;div class=&quot;bar&quot; style=&quot;width:2.6%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;num&quot;&gt;12&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Прошли урок&lt;/div&gt;&lt;div class=&quot;bar light&quot; style=&quot;width:1.8%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;num&quot;&gt;8&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Нажали «купить»&lt;/div&gt;&lt;div class=&quot;bar light&quot; style=&quot;width:.5%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;num&quot;&gt;2&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Купили&lt;/div&gt;&lt;div class=&quot;bar light&quot; style=&quot;width:0;min-width:0&quot;&gt;&lt;/div&gt;&lt;div class=&quot;num&quot;&gt;0&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;note&quot;&gt;2,6% ушедших вернулись по письму, две трети из них прошли урок, покупок нет. Это ориентир, а не база: у Charisly трафика ещё не было, у Minutka другие ниша и гео.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;Метрика и выборка&lt;/h2&gt;
+&lt;div class=&quot;grid&quot;&gt;
+&lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;s&quot;&gt;Купили за 7 дней после ухода&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;0,5% &lt;span class=&quot;arrow&quot;&gt;→&lt;/span&gt; 1,5%&lt;/div&gt;&lt;div class=&quot;s&quot;&gt;база &lt;span class=&quot;q&quot;&gt;[?]&lt;/span&gt; · цель +1 п.п. &lt;span class=&quot;q&quot;&gt;[?]&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;s&quot;&gt;Пришли в приложение по письму&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;~3%&lt;/div&gt;&lt;div class=&quot;s&quot;&gt;промежуточная, ориентир Minutka&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;s&quot;&gt;Нужно на группу&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;~1 550&lt;/div&gt;&lt;div class=&quot;s&quot;&gt;всего ~3 100 ушедших · α 0,05, мощность 80%&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;s&quot;&gt;Срок набора&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;&lt;span class=&quot;q&quot;&gt;[?]&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;s&quot;&gt;считаем после первых дней трафика&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;note&quot;&gt;Защитные метрики: отписки и жалобы на спам (Brevo), возвраты и споры, отмены до первого продления.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;Готовность к запуску · ~2–3 рабочих дня от «да»&lt;/h2&gt;
+&lt;div class=&quot;steps&quot;&gt;
+&lt;div class=&quot;step&quot;&gt;&lt;div class=&quot;who&quot;&gt;Коля&lt;/div&gt;&lt;div&gt;Триггер «почта есть, оплаты нет 24 ч», ссылка автовхода, бесплатный урок 1 и анализ речи (сейчас без подписки сразу пейволл)&lt;/div&gt;&lt;div class=&quot;t&quot;&gt;1–2 дня &lt;span class=&quot;q&quot;&gt;[?]&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;step&quot;&gt;&lt;div class=&quot;who&quot;&gt;Даня&lt;/div&gt;&lt;div&gt;Шаблон письма в Brevo (письма Charisly уже идут через Brevo)&lt;/div&gt;&lt;div class=&quot;t&quot;&gt;0,5 дня &lt;span class=&quot;q&quot;&gt;[?]&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;step&quot;&gt;&lt;div class=&quot;who&quot;&gt;Максим&lt;/div&gt;&lt;div&gt;Проверка: письмо, вход, урок, пейволл&lt;/div&gt;&lt;div class=&quot;t&quot;&gt;0,5 дня&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;note&quot;&gt;Чтобы письмо включилось с первым днём трафика, задачи нужно поставить до даты старта у Димы &lt;span class=&quot;q&quot;&gt;[?]&lt;/span&gt;.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;Решение по итогам&lt;/h2&gt;
+&lt;div class=&quot;win&quot;&gt;
+&lt;div&gt;&lt;b class=&quot;g&quot;&gt;B выше значимо&lt;/b&gt;Письмо всем, затем тест второго письма&lt;/div&gt;
+&lt;div&gt;&lt;b class=&quot;y&quot;&gt;Без разницы&lt;/b&gt;Оставить, если нет вреда по защитным метрикам; проверить скидку вместо урока&lt;/div&gt;
+&lt;div&gt;&lt;b class=&quot;r&quot;&gt;Хуже&lt;/b&gt;Выключить&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;note&quot;&gt;Не пересекается: сплит трёх пейволов Никиты (делим внутри групп пейвола); экраны отказа оплаты Даши (до покупки).&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;foot&quot;&gt;
+&lt;p&gt;&lt;b&gt;Источник:&lt;/b&gt; PostHog (ph.app-inkfolio-reader.pro), проект minutka_ff и приложение minutka.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Период:&lt;/b&gt; почта оставлена 12.11–23.11.2026; переходы по письму 13.11–24.11.2026 (UTC). После 24.11 метка try_free в PostHog не встречается: письма перестали уходить или теряется метка &lt;span class=&quot;q&quot;&gt;[?]&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Как считали:&lt;/b&gt; люди по email. «Оставили почту» — funnel_email_submit (458) минус funnel_purchase_success (5), без f.rememblo.com, utm_campaign 88888888 и {campaignid}. «Пришли по письму» — события с utm_campaign = try_free; «прошли урок» — lesson_complete; «нажали купить» — in_app_purchase_click; «купили» — subscription_started и funnel_purchase_success. Исключены тестовые адреса (eevakenn, адреса с «+», test, gox-media, tarasova). Сколько писем отправлено — только в Brevo, в PostHog не видно.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Выборка:&lt;/b&gt; рассчитана для 0,5% → 1,5%, двусторонний тест, α = 0,05, мощность 80%. База 0,5% — допущение, своей базы у Charisly нет.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section><section id="t6" class=""><div class="sub"><button class="s on" data-s="6-0">FoxIQ против Azora и наших воронок</button><button class="s" data-s="6-1">Дополнение: Колумбия (es-CO)</button></div><iframe class="f on" id="f6-0" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Воронка FoxIQ против наших&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e5e7eb;--fox:#e8692c;--az:#6b5bd6;--our:#9aa3b2;--good:#1f9d63;--bad:#d64545;--warn:#fff4e5;--warnb:#f0a43a}
+@media (prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1b2029;--ink:#e8ebf0;--mute:#9aa3b2;--line:#2c333f;--our:#5c6575;--warn:#3a2d17}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:0 0 4px}.sub{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.kpi .v{font-size:30px;font-weight:700;margin-top:4px}.kpi .c{font-size:13px;color:var(--mute)}
+.fox{color:var(--fox)}.az{color:var(--az)}.good{color:var(--good)}.bad{color:var(--bad)}
+.alert{background:var(--warn);border:1px solid var(--warnb);border-radius:14px;padding:16px;margin-top:16px}
+.alert b{font-size:16px}
+.concl{margin-top:10px;font-size:14px}
+.bars .row{display:grid;grid-template-columns:190px 1fr 64px;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.bars .track{background:var(--line);border-radius:6px;height:16px;overflow:hidden}
+.bars .fill{height:100%;border-radius:6px}
+.bars .num{text-align:right;font-weight:600}
+.f{background:var(--fox)}.a{background:var(--az)}.o{background:var(--our)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.tbl th{font-weight:600;color:var(--mute);text-align:center;padding:6px 4px;font-size:12px}
+.tbl td{padding:4px;text-align:center}.tbl td:first-child,.tbl th:first-child{text-align:left;white-space:nowrap}
+.cell{border-radius:6px;padding:6px 2px;font-weight:600}
+.scroll{overflow-x:auto}
+.stack{display:flex;height:28px;border-radius:7px;overflow:hidden;font-size:12px;font-weight:600;color:#fff}
+.stack div{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.srow{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.s1{background:var(--good)}.s2{background:#8b93a3}.s3{background:var(--bad)}.s4{background:var(--line);color:var(--mute)!important}
+.hyps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+.hyp{border:1px solid var(--line);border-radius:12px;padding:14px;border-top:4px solid var(--fox)}
+.hyp h3{margin:0 0 10px;font-size:15px}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font-size:13px}.kv .k{color:var(--mute)}
+.goal{font-size:20px;font-weight:700}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:var(--line);color:var(--mute);margin-top:10px}
+.foot{font-size:11.5px;color:var(--mute);margin-top:22px;line-height:1.55}
+@media (max-width:560px){.bars .row{grid-template-columns:120px 1fr 52px}.kpi .v{font-size:26px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+
+&lt;h1&gt;Воронка FoxIQ: где теряем людей и как это выглядит рядом с нашими воронками&lt;/h1&gt;
+&lt;div class=&quot;sub&quot;&gt;PostHog · 25.11–03.12.2026 (МСК) · люди · тестовые исключены&lt;/div&gt;
+
+&lt;div class=&quot;kpis&quot;&gt;
+ &lt;div class=&quot;kpi&quot;&gt;&lt;div class=&quot;l&quot;&gt;Оплата с пейволла&lt;/div&gt;&lt;div class=&quot;v fox&quot;&gt;14–17%&lt;/div&gt;&lt;div class=&quot;c&quot;&gt;Azora 5,5–12,9% · Minutka 1,9%&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;kpi&quot;&gt;&lt;div class=&quot;l&quot;&gt;Вернули к оплате после отказа&lt;/div&gt;&lt;div class=&quot;v bad&quot;&gt;6,8%&lt;/div&gt;&lt;div class=&quot;c&quot;&gt;3 из 44 · Azora 16,5% (56 из 340)&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;kpi&quot;&gt;&lt;div class=&quot;l&quot;&gt;Купили апсейл после оплаты&lt;/div&gt;&lt;div class=&quot;v bad&quot;&gt;0%&lt;/div&gt;&lt;div class=&quot;c&quot;&gt;апсейлов нет · Azora 23% (164 из 702)&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;kpi&quot;&gt;&lt;div class=&quot;l&quot;&gt;Первое списание прошло&lt;/div&gt;&lt;div class=&quot;v bad&quot;&gt;54%&lt;/div&gt;&lt;div class=&quot;c&quot;&gt;из дошедших до списания · Azora 83%&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;alert&quot;&gt;
+ &lt;b&gt;⚠ Воронки памяти на f.foxiq.app — 1 оплата на 1427 стартов: испаноязычным цена в песо&lt;/b&gt;
+ &lt;div class=&quot;concl&quot;&gt;memory-plan-trial и memory-plan-split. Валюта зависит от языка браузера: при испанском языке воронка открывается в локали es-CO с ценой 3299 COP, при английском — $1. Испаноязычных — 81–82% стартов, в том числе люди из США (es-US). На пейволле 158 из 163 открытий — в COP. Нажимают «оплатить» 4,5% открывших пейволл, в IQ-воронках — 28–30%.&lt;br&gt;&lt;b&gt;Нужно:&lt;/b&gt; решить с Димой и Дашей, какую цену показывать испаноязычным в США (сейчас — песо).&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+ &lt;h2&gt;Сквозная конверсия: старт → оплата&lt;/h2&gt;
+ &lt;div class=&quot;bars&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;FoxIQ iq-test-web-v1&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill f&quot; style=&quot;width:100%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;8,3%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;FoxIQ test-iq&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill f&quot; style=&quot;width:69%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;5,7%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Azora soulmate-month&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill a&quot; style=&quot;width:40%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;3,3%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Azora palm-week&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill a&quot; style=&quot;width:35%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;2,9%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Azora palm-month&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill a&quot; style=&quot;width:25%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;2,1%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Minutka start&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill o&quot; style=&quot;width:4%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;0,3%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;FoxIQ memory-plan-trial&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill f&quot; style=&quot;width:1.5%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;0,1%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;FoxIQ memory-plan-split&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill f&quot; style=&quot;width:0&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;0%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Brainza iq-test-o1&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill o&quot; style=&quot;width:0&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;0%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Rememblo memory-plan*&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill o&quot; style=&quot;width:0&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;0%&lt;/span&gt;&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;legend&quot;&gt;&lt;span&gt;&lt;i class=&quot;f&quot;&gt;&lt;/i&gt;FoxIQ&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;a&quot;&gt;&lt;/i&gt;Azora&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;o&quot;&gt;&lt;/i&gt;другие наши&lt;/span&gt;&lt;span&gt;* мало данных&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;concl&quot;&gt;IQ-воронки FoxIQ — лучшие среди наших. Квиз, email и пейволл менять повода нет.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+ &lt;h2&gt;Где теряем людей: переход на следующий шаг&lt;/h2&gt;
+ &lt;div class=&quot;scroll&quot;&gt;&lt;table class=&quot;tbl&quot;&gt;
+  &lt;tr&gt;&lt;th&gt;Воронка&lt;/th&gt;&lt;th&gt;Старт → 1-й вопрос&lt;/th&gt;&lt;th&gt;Вопрос → email&lt;/th&gt;&lt;th&gt;Email → пейволл&lt;/th&gt;&lt;th&gt;Пейволл → оплата&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;FoxIQ iq-test-web-v1&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.28)&quot;&gt;80%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.25)&quot;&gt;72%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.28)&quot;&gt;83%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.35)&quot;&gt;17,3%&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;FoxIQ test-iq&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.22)&quot;&gt;69%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.22)&quot;&gt;67%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.3)&quot;&gt;86%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.3)&quot;&gt;14,4%&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;FoxIQ memory-plan-trial&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.28)&quot;&gt;80%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.3)&quot;&gt;33%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.15)&quot;&gt;52%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.45)&quot;&gt;0,7%&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;FoxIQ memory-plan-split&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.3)&quot;&gt;84%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.4)&quot;&gt;20%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.2)&quot;&gt;44%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.45)&quot;&gt;0%&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Azora soulmate-month&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.18)&quot;&gt;64%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.22)&quot;&gt;70%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.2)&quot;&gt;71%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.2)&quot;&gt;10,4%&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Azora palm-week&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.12)&quot;&gt;54%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.24)&quot;&gt;73%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.12)&quot;&gt;59%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.25)&quot;&gt;12,9%&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Azora palm-month&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.12)&quot;&gt;55%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.2)&quot;&gt;68%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:var(--line)&quot;&gt;—&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.12)&quot;&gt;5,5%&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Brainza iq-test-o1&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.15)&quot;&gt;46%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.35)&quot;&gt;26%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.15)&quot;&gt;52%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.45)&quot;&gt;0 из 51&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Minutka start&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.15)&quot;&gt;41%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.12)&quot;&gt;62%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.12)&quot;&gt;66%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.35)&quot;&gt;1,9%&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Rememblo memory-plan*&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.22)&quot;&gt;72%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.3)&quot;&gt;35%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.25)&quot;&gt;76%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.45)&quot;&gt;0 из 39&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Robella ai-stylist*&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(31,157,99,.14)&quot;&gt;59%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:rgba(214,69,69,.5)&quot;&gt;3%&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:var(--line)&quot;&gt;—&lt;/div&gt;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;cell&quot; style=&quot;background:var(--line)&quot;&gt;0 из 4&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+ &lt;/table&gt;&lt;/div&gt;
+ &lt;div class=&quot;concl&quot;&gt;У IQ-воронок FoxIQ просадок нет. Воронки памяти теряют людей между квизом и email (20–35% против ~70%) и почти не платят. Charisly — 13 стартов, сравнивать не с чем.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+ &lt;h2&gt;После отказа оплаты: сколько людей вернули к оплате&lt;/h2&gt;
+ &lt;div class=&quot;bars&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;FoxIQ (IQ-воронки)&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill f&quot; style=&quot;width:41%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;6,8%&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Azora (3 воронки)&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill a&quot; style=&quot;width:100%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;16,5%&lt;/span&gt;&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;concl&quot;&gt;FoxIQ на любой отказ показывает общий экран ошибки. Azora сразу показывает пейволл с объяснением причины и другим способом оплаты.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+ &lt;h2&gt;Как платят: чем кончается 7-дневный триал&lt;/h2&gt;
+ &lt;div class=&quot;sub&quot;&gt;Начали триал 01–25.11 · FoxIQ 235 человек · Azora 1677 человек&lt;/div&gt;
+ &lt;div class=&quot;srow&quot;&gt;&lt;span&gt;&lt;b&gt;FoxIQ&lt;/b&gt;&lt;/span&gt;&lt;div class=&quot;stack&quot;&gt;&lt;div class=&quot;s1&quot; style=&quot;width:21%&quot;&gt;21%&lt;/div&gt;&lt;div class=&quot;s2&quot; style=&quot;width:52%&quot;&gt;52%&lt;/div&gt;&lt;div class=&quot;s3&quot; style=&quot;width:17%&quot;&gt;17%&lt;/div&gt;&lt;div class=&quot;s4&quot; style=&quot;width:10%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;srow&quot;&gt;&lt;span&gt;&lt;b&gt;Azora&lt;/b&gt;&lt;/span&gt;&lt;div class=&quot;stack&quot;&gt;&lt;div class=&quot;s1&quot; style=&quot;width:27%&quot;&gt;27%&lt;/div&gt;&lt;div class=&quot;s2&quot; style=&quot;width:57%&quot;&gt;57%&lt;/div&gt;&lt;div class=&quot;s3&quot; style=&quot;width:5%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;s4&quot; style=&quot;width:11%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;legend&quot;&gt;&lt;span&gt;&lt;i class=&quot;s1&quot;&gt;&lt;/i&gt;первое списание&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;s2&quot;&gt;&lt;/i&gt;отмена в триале&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;s3&quot;&gt;&lt;/i&gt;отказ банка на 1-м списании&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;s4&quot;&gt;&lt;/i&gt;нет исхода за 14 дней&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;concl&quot;&gt;Отменяют в триале одинаково. Разница — в отказе банка: 17% против 5%. Это зона платёжки (Катя + Дима), а не воронки. Суммы нужно сверить в Primer.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+ &lt;h2&gt;Гипотезы по воронке FoxIQ&lt;/h2&gt;
+ &lt;div class=&quot;hyps&quot;&gt;
+  &lt;div class=&quot;hyp&quot;&gt;
+   &lt;h3&gt;1. Экраны отказа оплаты по причине вместо общего экрана ошибки&lt;/h3&gt;
+   &lt;div class=&quot;kv&quot;&gt;
+    &lt;span class=&quot;k&quot;&gt;Что меняем&lt;/span&gt;&lt;span&gt;Сразу пейволл с причиной отказа и другим способом оплаты (шаблон Даши)&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;Метрика&lt;/span&gt;&lt;span&gt;Вернули к оплате после отказа&lt;br&gt;&lt;span class=&quot;goal&quot;&gt;6,8% → ~15%&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;Метод&lt;/span&gt;&lt;span&gt;До и после, обе IQ-воронки; для A/B мало отказов (~4,9 в день)&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;Срок&lt;/span&gt;&lt;span&gt;~5 недель на период (нужно ~170 отказов)&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;Защитные&lt;/span&gt;&lt;span&gt;повторные отказы, fraud, споры&lt;/span&gt;
+   &lt;/div&gt;
+   &lt;span class=&quot;tag&quot;&gt;Несём Диме · запуск после его согласия&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;hyp&quot;&gt;
+   &lt;h3&gt;2. Разовый апсейл после оплаты триала&lt;/h3&gt;
+   &lt;div class=&quot;kv&quot;&gt;
+    &lt;span class=&quot;k&quot;&gt;Что меняем&lt;/span&gt;&lt;span&gt;1 экран апсейла после оплаты; оффер и цену решает Никита [?]&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;Метрика&lt;/span&gt;&lt;span&gt;Купили апсейл из купивших&lt;br&gt;&lt;span class=&quot;goal&quot;&gt;0% → 10–20% [?]&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;Метод&lt;/span&gt;&lt;span&gt;До и после + стоп-правило по отмене в первый час&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;Срок&lt;/span&gt;&lt;span&gt;3 недели (~140 покупателей при ~8,6 в день)&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;Защитные&lt;/span&gt;&lt;span&gt;отмена в первый час (~50%), возвраты&lt;/span&gt;
+   &lt;/div&gt;
+   &lt;span class=&quot;tag&quot;&gt;Несём Диме · запуск после его согласия · лучше после T1/T3&lt;/span&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;foot&quot;&gt;
+ &lt;b&gt;Источник:&lt;/b&gt; PostHog (self-hosted), project &lt;code&gt;foxiq_ff&lt;/code&gt;, &lt;code&gt;azora_ff&lt;/code&gt;, &lt;code&gt;brainza_ff&lt;/code&gt;, &lt;code&gt;minutka_ff&lt;/code&gt;, &lt;code&gt;robella_ff&lt;/code&gt;, &lt;code&gt;rememblo_ff&lt;/code&gt; (только f.rememblo.com), &lt;code&gt;charisly_ff&lt;/code&gt; (только f.charisly.app); подписки — &lt;code&gt;foxiq&lt;/code&gt;, &lt;code&gt;web&lt;/code&gt; (события &lt;code&gt;subscription_*&lt;/code&gt;).&lt;br&gt;
+ &lt;b&gt;Период:&lt;/b&gt; воронки — 25.11 00:00 – 03.12 23:59 МСК (24.11 21:00 – 03.12 21:00 UTC); триал — начавшие 01–25.11 МСК, окно 14 дней.&lt;br&gt;
+ &lt;b&gt;Как считали:&lt;/b&gt; уникальные люди (&lt;code&gt;person_id&lt;/code&gt;) на каждом шаге, без строгой последовательности. 1-й вопрос — &lt;code&gt;screen_index = 1&lt;/code&gt;; email — экран почты; пейволл — &lt;code&gt;screen_id = paywall&lt;/code&gt;; оплата — &lt;code&gt;funnel_purchase_success&lt;/code&gt;. «Вернули к оплате» — оплата позже первого &lt;code&gt;funnel_purchase_fail&lt;/code&gt;, только основная оплата (без &lt;code&gt;purchase_type = upsell&lt;/code&gt;). Апсейл — &lt;code&gt;funnel_purchase_success&lt;/code&gt; с &lt;code&gt;purchase_type = upsell&lt;/code&gt;.&lt;br&gt;
+ Первое списание — &lt;code&gt;subscription_renewed&lt;/code&gt; за 14 дней. Отмена в триале — своя &lt;code&gt;subscription_cancelled&lt;/code&gt; за 7 дней. Отказ банка — &lt;code&gt;subscription_expired reason = payment_failed&lt;/code&gt; без своей отмены до этого.&lt;br&gt;
+ &lt;b&gt;Исключено:&lt;/b&gt; превью app.funnelfox.com, &lt;code&gt;utm_campaign&lt;/code&gt; 88888888 и {campaignid}, тестовые почты (фильтр из playbook/posthog.md), воронки отмены. Деньги в PostHog не считали — суммы только в Primer. Малые выборки помечены *.&lt;br&gt;
+ Подробно: reports/foxiq-vs-azora-voronka-2026-12-04.md · задача «FoxIQ: разбор воронки по шагам против Azora и 2 гипотезы по воронке».
+&lt;/div&gt;
+
+&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe><iframe class="f" id="f6-1" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Колумбия: старт оплаты&lt;/title&gt;
+&lt;style&gt;
+:root{
+  --bg:#f7f6f3;--card:#ffffff;--ink:#1d1f24;--muted:#6a6f7a;--line:#e4e1da;
+  --az:#5b6ee1;--fox:#e8743b;--rem:#2a9d8f;--bad:#c4423b;--ok:#2f8f4e;--warn:#b7791f;
+  --chip-v:#e6f4ea;--chip-p:#fff4e0;--chip-n:#eceff3;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme=&quot;light&quot;]){
+  --bg:#15171b;--card:#1e2127;--ink:#eceae5;--muted:#9aa0ab;--line:#2e323a;
+  --az:#8193f0;--fox:#f08c56;--rem:#4fc1b3;--bad:#e46a63;--ok:#5cc07c;--warn:#e0a84a;
+  --chip-v:#1f3a28;--chip-p:#3d321c;--chip-n:#2a2f37;}}
+:root[data-theme=&quot;dark&quot;]{
+  --bg:#15171b;--card:#1e2127;--ink:#eceae5;--muted:#9aa0ab;--line:#2e323a;
+  --az:#8193f0;--fox:#f08c56;--rem:#4fc1b3;--bad:#e46a63;--ok:#5cc07c;--warn:#e0a84a;
+  --chip-v:#1f3a28;--chip-p:#3d321c;--chip-n:#2a2f37;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:18px;margin:32px 0 10px}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:28px;line-height:1.1}
+.kpi span{color:var(--muted);font-size:13px}
+.lead{font-size:16px;margin:8px 0 0}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.v{background:var(--chip-v)}.p{background:var(--chip-p)}.n{background:var(--chip-n)}
+.bars .row{display:grid;grid-template-columns:200px 1fr 92px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.bars .track{background:var(--line);border-radius:6px;height:18px;position:relative;overflow:hidden}
+.bars .fill{height:100%;border-radius:6px}
+.bars .num{text-align:right;font-variant-numeric:tabular-nums}
+.bars .grp{font-size:12px;color:var(--muted);margin:14px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.az{background:var(--az)}.fox{background:var(--fox)}.rem{background:var(--rem)}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+td.hl{font-weight:700}
+.scroll{overflow-x:auto}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mock{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.mock h3{margin:0 0 8px;font-size:14px}
+.mock .tag{font-size:12px;color:var(--muted);margin-bottom:8px}
+.price{font-size:20px;font-weight:700}
+.old{text-decoration:line-through;color:var(--muted);font-weight:400;font-size:15px;margin-right:6px}
+.save{display:inline-block;background:var(--ok);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:6px}
+.badge-bad{display:inline-block;background:#efeafe;color:#6f48e8;font-size:12px;font-weight:700;border-radius:6px;padding:2px 6px}
+.line{font-size:13px;margin:4px 0}
+.diff{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.diff:last-child{border-bottom:0}
+.diff .i{font-weight:700;color:var(--muted)}
+.diff p{margin:2px 0;font-size:13px;color:var(--muted)}
+.hyp{border-left:4px solid var(--fox)}
+.hyp dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:0;font-size:14px}
+.hyp dt{color:var(--muted)}
+.hyp dd{margin:0}
+.foot{font-size:12px;color:var(--muted)}
+.foot li{margin:3px 0}
+@media (max-width:600px){
+  .bars .row{grid-template-columns:120px 1fr 72px}
+  .hyp dl{grid-template-columns:1fr}
+  .hyp dt{margin-top:6px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+
+&lt;h1&gt;Колумбия (es-CO): почему не начинают оплату&lt;/h1&gt;
+&lt;div class=&quot;sub&quot;&gt;FoxIQ и Rememblo против Azora · PostHog, 15.11–04.12.2026, UTC · люди (person_id) · без app.funnelfox.com и тестовых utm_campaign&lt;/div&gt;
+
+&lt;div class=&quot;kpis&quot; style=&quot;margin-top:16px&quot;&gt;
+  &lt;div class=&quot;kpi&quot;&gt;&lt;b style=&quot;color:var(--az)&quot;&gt;15,7%&lt;/b&gt;&lt;span&gt;Azora es-CO: окно оплаты → начали оплату (1373 / 8773)&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;kpi&quot;&gt;&lt;b style=&quot;color:var(--fox)&quot;&gt;4,5%&lt;/b&gt;&lt;span&gt;FoxIQ es-CO: то же (8 / 177)&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;kpi&quot;&gt;&lt;b style=&quot;color:var(--rem)&quot;&gt;1 / 29&lt;/b&gt;&lt;span&gt;Rememblo es-CO, без тестовой оплаты 04.12&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;kpi&quot;&gt;&lt;b style=&quot;color:var(--fox)&quot;&gt;28%&lt;/b&gt;&lt;span&gt;FoxIQ en-US (IQ-воронка): то же (218 / 775)&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;lead&quot;&gt;&lt;span class=&quot;chip v&quot;&gt;Видно&lt;/span&gt;Цена триала та же (3 299 COP), продление у FoxIQ даже дешевле Azora, перевод чистый. Отличается подача цены: у Azora и у FoxIQ en-US есть зачёркнутая цена и «экономия 96–98%», а у FoxIQ es-CO на карточке плана ярким бейджем стоит «LUEGO $98.999 COP/MES».&lt;/p&gt;
+
+&lt;h2&gt;1. Окно оплаты → начали оплату&lt;/h2&gt;
+&lt;div class=&quot;card bars&quot;&gt;
+  &lt;div class=&quot;grp&quot;&gt;es-CO&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Azora · palm-week&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill az&quot; style=&quot;width:48%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;24,0% · 353/1471&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Azora · soulmate&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill az&quot; style=&quot;width:33.8%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;16,9% · 446/2639&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Azora · palm-month&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill az&quot; style=&quot;width:25.8%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;12,9% · 502/3883&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;FoxIQ · memory-plan-trial&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill fox&quot; style=&quot;width:9.2%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;4,6% · 6/130&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;FoxIQ · IQ-воронки&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill fox&quot; style=&quot;width:22.2%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;2 из 18&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;FoxIQ · memory-plan-split&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill fox&quot; style=&quot;width:0.5%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;0 из 29&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Rememblo · memory-plan&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill rem&quot; style=&quot;width:6.9%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;1 из 29*&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;grp&quot;&gt;en-US, для сравнения&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;FoxIQ · IQ-воронки&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill fox&quot; style=&quot;width:56.2%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;28,1% · 218/775&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Azora · soulmate&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill az&quot; style=&quot;width:92.4%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;46,2% · 181/392&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Azora · palm-week&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill az&quot; style=&quot;width:70%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;num&quot;&gt;35,0% · 36/103&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;foot&quot; style=&quot;margin-top:8px&quot;&gt;Шкала 0–50%. * Rememblo: 2 начала и 1 оплата, из них 1 начало и 1 оплата 04.12 с Android — по всей видимости, тестовая оплата Наташи (&lt;span class=&quot;chip p&quot;&gt;Предположение&lt;/span&gt;); без неё 1 начало, 0 оплат.&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;span class=&quot;chip v&quot;&gt;Видно&lt;/span&gt;FoxIQ en-US собирает 28% на том же шаге: продукт и техника оплаты не мешают. Просадка именно в колумбийской memory-воронке. Даже у самой слабой воронки Azora (palm-month, без колеса) — 12,9%, почти втрое больше.&lt;/p&gt;
+
+&lt;h2&gt;2. Шаги воронки, es-CO&lt;/h2&gt;
+&lt;div class=&quot;card scroll&quot;&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;Воронка&lt;/th&gt;&lt;th&gt;Старт&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Пейволл&lt;/th&gt;&lt;th&gt;Окно оплаты&lt;/th&gt;&lt;th&gt;Начали оплату&lt;/th&gt;&lt;th&gt;Оплатили&lt;/th&gt;&lt;th&gt;Старт→email&lt;/th&gt;&lt;th&gt;Окно→начали&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Azora · soulmate&lt;/td&gt;&lt;td&gt;9 930&lt;/td&gt;&lt;td&gt;4 128&lt;/td&gt;&lt;td&gt;2 765&lt;/td&gt;&lt;td&gt;2 639&lt;/td&gt;&lt;td&gt;446&lt;/td&gt;&lt;td&gt;162&lt;/td&gt;&lt;td&gt;42%&lt;/td&gt;&lt;td class=&quot;hl&quot;&gt;16,9%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Azora · palm-week&lt;/td&gt;&lt;td&gt;4 723&lt;/td&gt;&lt;td&gt;2 062&lt;/td&gt;&lt;td&gt;1 483&lt;/td&gt;&lt;td&gt;1 471&lt;/td&gt;&lt;td&gt;353&lt;/td&gt;&lt;td&gt;153&lt;/td&gt;&lt;td&gt;44%&lt;/td&gt;&lt;td class=&quot;hl&quot;&gt;24,0%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Azora · palm-month&lt;/td&gt;&lt;td&gt;18 120&lt;/td&gt;&lt;td&gt;4 012&lt;/td&gt;&lt;td&gt;3 936&lt;/td&gt;&lt;td&gt;3 883&lt;/td&gt;&lt;td&gt;502&lt;/td&gt;&lt;td&gt;165&lt;/td&gt;&lt;td&gt;22%&lt;/td&gt;&lt;td class=&quot;hl&quot;&gt;12,9%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FoxIQ · memory (trial + split)&lt;/td&gt;&lt;td&gt;1 141&lt;/td&gt;&lt;td&gt;167&lt;/td&gt;&lt;td&gt;163&lt;/td&gt;&lt;td&gt;159&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;15%&lt;/td&gt;&lt;td class=&quot;hl&quot;&gt;3,8%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FoxIQ · IQ-воронки&lt;/td&gt;&lt;td&gt;69&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;td&gt;19&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;29%&lt;/td&gt;&lt;td class=&quot;hl&quot;&gt;2/18&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Rememblo · memory-plan&lt;/td&gt;&lt;td&gt;122&lt;/td&gt;&lt;td&gt;31&lt;/td&gt;&lt;td&gt;31&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;td&gt;2*&lt;/td&gt;&lt;td&gt;1*&lt;/td&gt;&lt;td&gt;25%&lt;/td&gt;&lt;td class=&quot;hl&quot;&gt;2/30&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;span class=&quot;chip v&quot;&gt;Видно&lt;/span&gt;Окно оплаты открывается вместе с пейволлом (пейволл ≈ окно у всех): люди видят цену и не нажимают Google Pay или Apple Pay. Второе отличие — старт → email: у memory-воронки 15% против 42–44% у Azora (квиз 39 экранов). Это отдельная тема, на старт оплаты она не влияет.&lt;/p&gt;
+
+&lt;h2&gt;3. Что видит человек на пейволле&lt;/h2&gt;
+&lt;div class=&quot;cmp&quot;&gt;
+  &lt;div class=&quot;mock&quot;&gt;
+    &lt;h3 style=&quot;color:var(--az)&quot;&gt;Azora · soulmate (16,9%)&lt;/h3&gt;
+    &lt;div class=&quot;tag&quot;&gt;перед пейволлом: колесо → «Desbloqueaste… por &lt;s&gt;$165.099&lt;/s&gt; $3.299 COP»&lt;/div&gt;
+    &lt;div class=&quot;line&quot;&gt;«Tu oferta de retrato: ¡$3.299 COP! Termina en 09:59»&lt;/div&gt;
+    &lt;div class=&quot;line&quot;&gt;Total a pagar:&lt;/div&gt;
+    &lt;div class=&quot;price&quot;&gt;&lt;span class=&quot;old&quot;&gt;$165.099 COP&lt;/span&gt;$3.299 COP&lt;span class=&quot;save&quot;&gt;Ahorras 98%&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;line&quot; style=&quot;color:var(--muted)&quot;&gt;продление 165 099 COP/мес — мелким текстом&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;mock&quot;&gt;
+    &lt;h3 style=&quot;color:var(--fox)&quot;&gt;FoxIQ en-US · test-iq (28%)&lt;/h3&gt;
+    &lt;div class=&quot;tag&quot;&gt;перед пейволлом: «Your IQ score is ready!»&lt;/div&gt;
+    &lt;div class=&quot;line&quot;&gt;«97% discount reserved for: 09:59»&lt;/div&gt;
+    &lt;div class=&quot;line&quot;&gt;Total due:&lt;/div&gt;
+    &lt;div class=&quot;price&quot;&gt;&lt;span class=&quot;old&quot;&gt;$29.99&lt;/span&gt;$1&lt;span class=&quot;save&quot;&gt;You save 96%&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;line&quot; style=&quot;color:var(--muted)&quot;&gt;$29.99/мес — в строке под ценой&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;mock&quot; style=&quot;border-color:var(--fox)&quot;&gt;
+    &lt;h3 style=&quot;color:var(--fox)&quot;&gt;FoxIQ es-CO · memory-plan-trial (4,6%)&lt;/h3&gt;
+    &lt;div class=&quot;tag&quot;&gt;перед пейволлом: «Tu plan personal de memoria está listo»&lt;/div&gt;
+    &lt;div class=&quot;line&quot;&gt;«Oferta reservada por: 09:59» — без размера скидки&lt;/div&gt;
+    &lt;div class=&quot;line&quot;&gt;&lt;b&gt;PRUEBA DE 7 DÍAS&lt;/b&gt; · OFERTA ESPECIAL · «Cancela cuando quieras»&lt;/div&gt;
+    &lt;div class=&quot;price&quot;&gt;$3.299 COP &lt;span style=&quot;font-size:13px;font-weight:400&quot;&gt;por 7 días&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;line&quot;&gt;&lt;span class=&quot;badge-bad&quot;&gt;LUEGO $98.999 COP/MES&lt;/span&gt; — бейдж на карточке плана&lt;/div&gt;
+    &lt;div class=&quot;line&quot; style=&quot;color:var(--muted)&quot;&gt;зачёркнутой цены нет (oldPrice пустой), «Ahorras %» нет&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;foot&quot;&gt;Тексты взяты из опубликованных конфигураций воронок (ff-extract), а не со скриншотов. Расположение блоков на экране не проверено (&lt;span class=&quot;chip n&quot;&gt;Не знаем&lt;/span&gt;): нужны скриншоты.&lt;/p&gt;
+
+&lt;h2&gt;4. Отличия, которые могут объяснить 4,5% против 16%&lt;/h2&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;div class=&quot;diff&quot;&gt;&lt;span class=&quot;i&quot;&gt;1&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;chip v&quot;&gt;Видно&lt;/span&gt;&lt;b&gt;Нет якоря цены.&lt;/b&gt; У Azora (все три воронки) и у FoxIQ en-US рядом с ценой зачёркнутая цена и «Ahorras 93–98% / You save 96%». У FoxIQ es-CO и у Rememblo поле oldPrice пустое.&lt;p&gt;3 299 COP без якоря выглядит как обычная цена, а не как подарок.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;diff&quot;&gt;&lt;span class=&quot;i&quot;&gt;2&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;chip v&quot;&gt;Видно&lt;/span&gt;&lt;b&gt;Цена продления — ярким бейджем на карточке плана.&lt;/b&gt; «LUEGO $98.999 COP/MES» стоит рядом с ценой триала, а в поле главной цены написано «Cancela cuando quieras». У Azora продление только в тексте условий.&lt;p&gt;Первым в глаза бросается «98 999 в месяц». Условие в мелком тексте остаётся в обоих случаях.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;diff&quot;&gt;&lt;span class=&quot;i&quot;&gt;3&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;chip v&quot;&gt;Видно&lt;/span&gt;&lt;b&gt;У Rememblo и FoxIQ memory-plan-split нет триала.&lt;/b&gt; Платить нужно сразу 119 999 COP за 12 недель (есть планы 49 999 и 199 999 COP). Итог — 1 начало оплаты из 59 окон.&lt;p&gt;Это не формулировка, а другая цена сегодня (в 36 раз выше триала). Решение по цене — за Димой.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;diff&quot;&gt;&lt;span class=&quot;i&quot;&gt;4&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;chip p&quot;&gt;Предположение&lt;/span&gt;&lt;b&gt;Покупают план, а не готовый результат.&lt;/b&gt; Azora: «retrato está listo», «lectura completa». FoxIQ en-US: «IQ score is ready». FoxIQ es-CO: «plan… está listo» и «Invierte hoy en tu cerebro».&lt;p&gt;Готовый результат за 3 299 COP понятнее будущих тренировок. Без теста эффект от п. 1–2 не отделить.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;diff&quot;&gt;&lt;span class=&quot;i&quot;&gt;5&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;chip p&quot;&gt;Предположение&lt;/span&gt;&lt;b&gt;Колесо со «скидкой» перед пейволлом&lt;/b&gt; есть у soulmate и palm-week (16,9% и 24%), но нет у palm-month (12,9%).&lt;p&gt;Колесо добавляет, но и без него Azora втрое выше. Главное здесь, похоже, якорь (п. 1).&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;diff&quot;&gt;&lt;span class=&quot;i&quot;&gt;—&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;chip v&quot;&gt;Видно&lt;/span&gt;&lt;b&gt;Не причина:&lt;/b&gt;&lt;p&gt;цена триала (3 299 COP, как у Azora); продление (98 999 COP/мес у FoxIQ против 154–165 тыс. у Azora); способы оплаты (одинаковые); перевод (у FoxIQ и Rememblo нет английских кусков, а у Azora они есть, и она конвертит); техника (Наташа оплатила Rememblo es-CO на Android 04.12).&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;5. Гипотеза&lt;/h2&gt;
+&lt;div class=&quot;card hyp&quot;&gt;
+  &lt;p style=&quot;margin:0 0 12px&quot;&gt;&lt;b&gt;Если на пейволле FoxIQ es-CO показать цену триала как скидку от цены продления и убрать бейдж с ценой продления с карточки, то доля начавших оплату вырастет с 4,6% до 12%.&lt;/b&gt;&lt;/p&gt;
+  &lt;dl&gt;
+    &lt;dt&gt;Где&lt;/dt&gt;&lt;dd&gt;FoxIQ memory-plan-trial, es-CO, экран paywall. Только он, остальные экраны не трогаем.&lt;/dd&gt;
+    &lt;dt&gt;Что меняем&lt;/dt&gt;&lt;dd&gt;1) Карточка плана: oldPrice = «$98.999 COP» (зачёркнуто), цена — «$3.299 COP». Бейдж «LUEGO $98.999 COP/MES» → «AHORRAS 96%». В поле цены вместо «Cancela cuando quieras» — «por 7 días».&lt;br&gt;2) Таймер: «Oferta reservada por» → «Descuento del 96% reservado por».&lt;br&gt;3) Условие «Luego $98.999 COP cada mes» остаётся в тексте под кнопкой, как сейчас.&lt;/dd&gt;
+    &lt;dt&gt;Метрика&lt;/dt&gt;&lt;dd&gt;Окно оплаты → начали оплату (люди): &lt;b&gt;4,6% (6/130, 25.11–03.12) → 12%&lt;/b&gt;.&lt;/dd&gt;
+    &lt;dt&gt;Защитные&lt;/dt&gt;&lt;dd&gt;Начали → оплатили (сейчас 1 из 6); отмена в первый час; возвраты и споры.&lt;/dd&gt;
+    &lt;dt&gt;Метод&lt;/dt&gt;&lt;dd&gt;«До и после»: ~10 окон оплаты в день, A/B на 2×220 не набрать.&lt;/dd&gt;
+    &lt;dt&gt;Сколько нужно&lt;/dt&gt;&lt;dd&gt;~220 окон оплаты после правки (α=0,05, мощность 80%, 4,6% → 12%) ≈ 3 недели при нынешнем потоке. Сток: 0 начал из первых 100 окон → заворачиваем раньше.&lt;/dd&gt;
+    &lt;dt&gt;Победа&lt;/dt&gt;&lt;dd&gt;≥12% — правка переносится в Rememblo (вместе с решением по триалу) и другие es-CO воронки; 5–12% — добавляем колесо/экран «скидка открыта»; ≤5% — причина не в подаче цены, нужны скриншоты и записи сессий.&lt;/dd&gt;
+    &lt;dt&gt;Не пересекается&lt;/dt&gt;&lt;dd&gt;T1–T3 идут в приложении FoxIQ на покупателях IQ-воронки (en). memory-plan-split (без триала) на время замера отключить или считать отдельно.&lt;/dd&gt;
+  &lt;/dl&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;Как считали&lt;/h2&gt;
+&lt;ul class=&quot;foot&quot;&gt;
+  &lt;li&gt;PostHog (self-hosted, проект 1), события: funnel_start → funnel_email_submit → funnel_screen_open (screen_id = paywall / Paywall) → funnel_checkout_open → funnel_purchase_start → funnel_purchase_success. Люди (person_id), 15.11 00:00 – 04.12 21:00 UTC.&lt;/li&gt;
+  &lt;li&gt;project = foxiq_ff / rememblo_ff / azora_ff; ff_locale = es-CO или en-US (страну брали по локали, $geoip не использовали); $host ≠ app.funnelfox.com; utm_campaign ≠ 88888888 и {campaignid}.&lt;/li&gt;
+  &lt;li&gt;Группы Azora: soulmate-month-web, palm-reading-week-web, palm-reading-month-web (вместе с -gg, -tt, -3d). FoxIQ memory = memory-plan-trial + memory-plan-split; IQ = test-iq-word, test-iq-word-std.&lt;/li&gt;
+  &lt;li&gt;Колонка «Пейволл» для Azora en-US здесь не приводится: экран Paywall там открывается и без окна оплаты, поэтому для en-US взяли только «окно → начали».&lt;/li&gt;
+  &lt;li&gt;Тексты экранов — из опубликованных конфигураций (playbook/competitor-funnels/ff-extract.js, ссылки с ?ff-locale=es-CO). Колумбийские воронки — отдельные воронки с языком «es» (app.locale = es), испанский текст лежит прямо в JSON экранов.&lt;/li&gt;
+  &lt;li&gt;Выборки FoxIQ es-CO и Rememblo малы (6 и 1–2 начала оплаты). Направление различия устойчиво, точная величина — нет.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section><section id="t7" class=""><iframe class="f on" id="f7-0" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Гипотезы из конкурентов&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f6f6f4;--card:#fff;--text:#1c1c1e;--muted:#6d6d72;--line:#e3e3df;--accent:#2563eb;--accent-soft:#e8efff;--good:#15803d;--warn:#b45309;--warn-soft:#fff4e5;--bar:#c7d6fb}
+@media (prefers-color-scheme: dark){:root:not([data-theme=&quot;light&quot;]){--bg:#121214;--card:#1c1c1f;--text:#ececef;--muted:#9b9ba3;--line:#2d2d32;--accent:#7aa7ff;--accent-soft:#1d2a44;--good:#4ade80;--warn:#fbbf24;--warn-soft:#3a2c12;--bar:#2f4d8a}}
+:root[data-theme=&quot;dark&quot;]{--bg:#121214;--card:#1c1c1f;--text:#ececef;--muted:#9b9ba3;--line:#2d2d32;--accent:#7aa7ff;--accent-soft:#1d2a44;--good:#4ade80;--warn:#fbbf24;--warn-soft:#3a2c12;--bar:#2f4d8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+.hyp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 20px}
+.hyp-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px}
+.num{background:var(--accent);color:#fff;border-radius:999px;width:28px;height:28px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.hyp-head h2{font-size:18px;margin:0;flex:1 1 300px}
+.tag{font-size:12px;border-radius:999px;padding:3px 10px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.col{border:1px solid var(--line);border-radius:12px;padding:12px}
+.col h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.col ul{margin:0;padding-left:18px}
+.col li{margin:3px 0}
+.arrow{color:var(--accent);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.stat{background:var(--accent-soft);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:20px;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+.bars{display:grid;gap:6px;margin-top:6px}
+.bar-row{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px;font-size:12px}
+.bar{height:16px;border-radius:4px;background:var(--bar);position:relative}
+.bar i{position:absolute;right:6px;top:0;font-style:normal;font-size:11px;line-height:16px;color:var(--text)}
+.metric{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:14px;border-radius:12px;background:var(--accent-soft)}
+.metric .lbl{font-size:13px;color:var(--muted);flex:1 1 100%}
+.metric .val{font-size:26px;font-weight:700}
+.metric .val.q{color:var(--warn)}
+.metric .to{font-size:22px;color:var(--accent)}
+.metric .note{font-size:12px;color:var(--muted);flex:1 1 100%}
+.pending{border:2px dashed var(--line);border-radius:14px;padding:18px;color:var(--muted);text-align:center}
+footer{margin-top:24px;font-size:12px;color:var(--muted)}
+footer p{margin:4px 0}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;Гипотезы из анализа конкурентов&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;План до 04.12, пункт 7 · Наталья · 04.12.2026&lt;/p&gt;
+
+&lt;section class=&quot;hyp&quot;&gt;
+  &lt;div class=&quot;hyp-head&quot;&gt;
+    &lt;div class=&quot;num&quot;&gt;1&lt;/div&gt;
+    &lt;h2&gt;Advela: креативы и первый экран под профессию&lt;/h2&gt;
+    &lt;span class=&quot;tag&quot;&gt;конкурент: Tixu&lt;/span&gt;
+    &lt;span class=&quot;tag warn&quot;&gt;бэклог · после запуска базовой воронки&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;cols&quot;&gt;
+    &lt;div class=&quot;col&quot;&gt;
+      &lt;h3&gt;Что поменялось у конкурента&lt;/h3&gt;
+      &lt;div class=&quot;stats&quot;&gt;
+        &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;30 556&lt;/b&gt;&lt;span&gt;объявлений за 30 дней&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;12 147&lt;/b&gt;&lt;span&gt;из них на США (~40%)&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;1&lt;/b&gt;&lt;span&gt;рекламодатель в выдаче&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;41–84 тыс.&lt;/b&gt;&lt;span&gt;охват топ-объявлений&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Серия «Claude certification for [профессия]»&lt;/li&gt;
+        &lt;li&gt;Отдельный креатив на каждую профессию&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;bars&quot; aria-label=&quot;Дней в показе по профессиям&quot;&gt;
+        &lt;div class=&quot;bar-row&quot;&gt;&lt;span&gt;Строители&lt;/span&gt;&lt;div class=&quot;bar&quot; style=&quot;width:100%&quot;&gt;&lt;i&gt;16 дн · 84 тыс.&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;bar-row&quot;&gt;&lt;span&gt;Архитекторы&lt;/span&gt;&lt;div class=&quot;bar&quot; style=&quot;width:75%&quot;&gt;&lt;i&gt;12 дн · 41 тыс.&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;bar-row&quot;&gt;&lt;span&gt;QA-инженеры&lt;/span&gt;&lt;div class=&quot;bar&quot; style=&quot;width:38%&quot;&gt;&lt;i&gt;6 дн&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;bar-row&quot;&gt;&lt;span&gt;Бухгалтеры&lt;/span&gt;&lt;div class=&quot;bar&quot; style=&quot;width:19%&quot;&gt;&lt;i&gt;3 дн · 49 тыс.&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;col&quot;&gt;
+      &lt;h3&gt;Что берём&lt;/h3&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Креатив под нишу бизнеса: рестораны, салоны, магазины одежды &lt;span class=&quot;arrow&quot;&gt;[?]&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;Первый экран воронки под ту же нишу&lt;/li&gt;
+        &lt;li&gt;Экран «Отрасль» в квизе заполнен заранее&lt;/li&gt;
+        &lt;li&gt;Примеры в воронке и приложении под нишу&lt;/li&gt;
+        &lt;li&gt;Квиз не сокращаем&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;col&quot;&gt;
+      &lt;h3&gt;Как проверим&lt;/h3&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;b&gt;A&lt;/b&gt; — базовая ai-admaker-2, общий заход&lt;/li&gt;
+        &lt;li&gt;&lt;b&gt;B&lt;/b&gt; — та же воронка, заход под 2–3 ниши&lt;/li&gt;
+        &lt;li&gt;Отдельные кампании, равный бюджет &lt;span class=&quot;arrow&quot;&gt;[?]&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;Старт — после 1-й недели трафика&lt;/li&gt;
+        &lt;li&gt;Пейвол в A и B одинаковый&lt;/li&gt;
+        &lt;li&gt;Защитные: отмены в 1-й час, возвраты, продления&lt;/li&gt;
+        &lt;li&gt;Решение о запуске — Дима&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;metric&quot;&gt;
+    &lt;span class=&quot;lbl&quot;&gt;Метрика — стоимость покупки (CPA)&lt;/span&gt;
+    &lt;span class=&quot;val q&quot;&gt;базы нет&lt;/span&gt;
+    &lt;span class=&quot;to&quot;&gt;→&lt;/span&gt;
+    &lt;span class=&quot;val&quot;&gt;B дешевле A на [?]%&lt;/span&gt;
+    &lt;span class=&quot;note&quot;&gt;База — первая неделя трафика Advela. Выборка и срок считаем от неё (α = 0,05, мощность 80%).&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;pending&quot;&gt;
+  &lt;b&gt;Гипотеза 2&lt;/b&gt; — добавится после выбора источника
+&lt;/section&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;Гипотеза 1: Tyver, точная фраза «claude certificate», объявления 27.10–26.11.2026; США — фильтр Country = United States. Число объявлений — креативы, не бюджет. Пейвол Tixu пройден 26.11.2026: 4 недели $19,99 → $39,99.&lt;/p&gt;
+  &lt;p&gt;[?] — не знаем, уточнить до запуска.&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<script>
+document.querySelectorAll('.t').forEach(b=>b.onclick=()=>{document.querySelectorAll('.t,section').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.getElementById('t'+b.dataset.t).classList.add('on')});
+document.querySelectorAll('.s').forEach(b=>b.onclick=()=>{const k=b.dataset.s.split('-')[0];const sec=document.getElementById('t'+k);sec.querySelectorAll('.s,iframe').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.getElementById('f'+b.dataset.s).classList.add('on')});
+</script></body></html>

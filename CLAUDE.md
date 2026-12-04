@@ -164,7 +164,7 @@
 | «Вивиан · Отчёты» | летописица двора | дейлик, отчёт Кате за день, недельные итоги (по журналу и ClickUp) | `session_01HfxyDfWTbJWhU2LwpC1F8e` |
 | «Эмили · Гипотеза по Charisly» | фрейлина, хранительница Charisly | всё по продукту Charisly; с 04.12 — гипотеза по Charisly (1249d35tehq) | `session_01HfxyDd5QQpew4oXoHGyaa2` |
 | «Селеста · Гипотеза по Rememblo» | хранительница библиотеки | проект Rememblo (бывший «memoryOS-клон»): разбор конкурента, ТЗ на приложение; с 04.12 — гипотеза по Rememblo (1249d35tehq) | `session_01HfxyDfRvEpdVpasfsT5SnE` |
-| «Аларик · FoxIQ» | магистр придворной академии | задачи по FoxIQ: дополнение под воронку memoryOS, письма для возврата | `session_01HfxyDfNEjqsu8KpiLAjQEo` |
+| «Аларик · Колумбия: FoxIQ и Rememblo против Azora» | магистр придворной академии | задачи по FoxIQ: дополнение под воронку memoryOS, письма для возврата; 04.12 — сравнение es-CO воронок FoxIQ и Rememblo с Azora | `session_01HfxyDfNEjqsu8KpiLAjQEo` |
 | «Тристан · Zeely» | глашатай | разбор ниши Zeely: воронка, приложение, решение «берём или нет» | `session_01HfxyDea3rtCFn79doaRLin` |
 | «Северин · Cloaked» | начальник тайной стражи | клон Cloaked (приватность, защита от спама) под другое гео: разбор, выбор страны | `session_01HfxyDdX5Vgra7CjXMzdaBZ` |
 | «Октавия · Аналитика» | придворный астроном | продуктовая аналитика: PostHog, Primer, метрики, гипотезы и проверки (с 30.10 вместо Изольды, отстранена) | `session_01HfxyDgC9ny2JJi192wAqUj` |

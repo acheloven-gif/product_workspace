@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Воронка FoxIQ против наших</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e5e7eb;--fox:#e8692c;--az:#6b5bd6;--our:#9aa3b2;--good:#1f9d63;--bad:#d64545;--warn:#fff4e5;--warnb:#f0a43a}
+@media (prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1b2029;--ink:#e8ebf0;--mute:#9aa3b2;--line:#2c333f;--our:#5c6575;--warn:#3a2d17}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:0 0 4px}.sub{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.kpi .v{font-size:30px;font-weight:700;margin-top:4px}.kpi .c{font-size:13px;color:var(--mute)}
+.fox{color:var(--fox)}.az{color:var(--az)}.good{color:var(--good)}.bad{color:var(--bad)}
+.alert{background:var(--warn);border:1px solid var(--warnb);border-radius:14px;padding:16px;margin-top:16px}
+.alert b{font-size:16px}
+.concl{margin-top:10px;font-size:14px}
+.bars .row{display:grid;grid-template-columns:190px 1fr 64px;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.bars .track{background:var(--line);border-radius:6px;height:16px;overflow:hidden}
+.bars .fill{height:100%;border-radius:6px}
+.bars .num{text-align:right;font-weight:600}
+.f{background:var(--fox)}.a{background:var(--az)}.o{background:var(--our)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.tbl th{font-weight:600;color:var(--mute);text-align:center;padding:6px 4px;font-size:12px}
+.tbl td{padding:4px;text-align:center}.tbl td:first-child,.tbl th:first-child{text-align:left;white-space:nowrap}
+.cell{border-radius:6px;padding:6px 2px;font-weight:600}
+.scroll{overflow-x:auto}
+.stack{display:flex;height:28px;border-radius:7px;overflow:hidden;font-size:12px;font-weight:600;color:#fff}
+.stack div{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.srow{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.s1{background:var(--good)}.s2{background:#8b93a3}.s3{background:var(--bad)}.s4{background:var(--line);color:var(--mute)!important}
+.hyps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+.hyp{border:1px solid var(--line);border-radius:12px;padding:14px;border-top:4px solid var(--fox)}
+.hyp h3{margin:0 0 10px;font-size:15px}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font-size:13px}.kv .k{color:var(--mute)}
+.goal{font-size:20px;font-weight:700}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:var(--line);color:var(--mute);margin-top:10px}
+.foot{font-size:11.5px;color:var(--mute);margin-top:22px;line-height:1.55}
+@media (max-width:560px){.bars .row{grid-template-columns:120px 1fr 52px}.kpi .v{font-size:26px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>Воронка FoxIQ: где теряем людей и как это выглядит рядом с нашими воронками</h1>
+<div class="sub">PostHog · 25.11–03.12.2026 (МСК) · люди · тестовые исключены</div>
+
+<div class="kpis">
+ <div class="kpi"><div class="l">Оплата с пейволла</div><div class="v fox">14–17%</div><div class="c">Azora 5,5–12,9% · Minutka 1,9%</div></div>
+ <div class="kpi"><div class="l">Вернули к оплате после отказа</div><div class="v bad">6,8%</div><div class="c">3 из 44 · Azora 16,5% (56 из 340)</div></div>
+ <div class="kpi"><div class="l">Купили апсейл после оплаты</div><div class="v bad">0%</div><div class="c">апсейлов нет · Azora 23% (164 из 702)</div></div>
+ <div class="kpi"><div class="l">Первое списание прошло</div><div class="v bad">54%</div><div class="c">из дошедших до списания · Azora 83%</div></div>
+</div>
+
+<div class="alert">
+ <b>⚠ Срочно: воронки памяти на f.foxiq.app — 1 оплата на 1427 стартов</b>
+ <div class="concl">memory-plan-trial и memory-plan-split, 90% трафика из США. С 25.11 все попытки оплаты уходят в колумбийских песо (3299 COP), до 20.11 цена была в USD. Нажимают «оплатить» 4,5% открывших пейволл, в IQ-воронках — 28–30%.<br><b>Нужно:</b> пройти воронку из США до окна Apple Pay; если там COP — исправить цену и не лить трафик, пока её не исправят.</div>
+</div>
+
+<div class="card">
+ <h2>Сквозная конверсия: старт → оплата</h2>
+ <div class="bars">
+  <div class="row"><span>FoxIQ iq-test-web-v1</span><div class="track"><div class="fill f" style="width:100%"></div></div><span class="num">8,3%</span></div>
+  <div class="row"><span>FoxIQ test-iq</span><div class="track"><div class="fill f" style="width:69%"></div></div><span class="num">5,7%</span></div>
+  <div class="row"><span>Azora soulmate-month</span><div class="track"><div class="fill a" style="width:40%"></div></div><span class="num">3,3%</span></div>
+  <div class="row"><span>Azora palm-week</span><div class="track"><div class="fill a" style="width:35%"></div></div><span class="num">2,9%</span></div>
+  <div class="row"><span>Azora palm-month</span><div class="track"><div class="fill a" style="width:25%"></div></div><span class="num">2,1%</span></div>
+  <div class="row"><span>Minutka start</span><div class="track"><div class="fill o" style="width:4%"></div></div><span class="num">0,3%</span></div>
+  <div class="row"><span>FoxIQ memory-plan-trial</span><div class="track"><div class="fill f" style="width:1.5%"></div></div><span class="num">0,1%</span></div>
+  <div class="row"><span>FoxIQ memory-plan-split</span><div class="track"><div class="fill f" style="width:0"></div></div><span class="num">0%</span></div>
+  <div class="row"><span>Brainza iq-test-o1</span><div class="track"><div class="fill o" style="width:0"></div></div><span class="num">0%</span></div>
+  <div class="row"><span>Rememblo memory-plan*</span><div class="track"><div class="fill o" style="width:0"></div></div><span class="num">0%</span></div>
+ </div>
+ <div class="legend"><span><i class="f"></i>FoxIQ</span><span><i class="a"></i>Azora</span><span><i class="o"></i>другие наши</span><span>* мало данных</span></div>
+ <div class="concl">IQ-воронки FoxIQ — лучшие среди наших. Квиз, email и пейволл менять повода нет.</div>
+</div>
+
+<div class="card">
+ <h2>Где теряем людей: переход на следующий шаг</h2>
+ <div class="scroll"><table class="tbl">
+  <tr><th>Воронка</th><th>Старт → 1-й вопрос</th><th>Вопрос → email</th><th>Email → пейволл</th><th>Пейволл → оплата</th></tr>
+  <tr><td>FoxIQ iq-test-web-v1</td><td><div class="cell" style="background:rgba(31,157,99,.28)">80%</div></td><td><div class="cell" style="background:rgba(31,157,99,.25)">72%</div></td><td><div class="cell" style="background:rgba(31,157,99,.28)">83%</div></td><td><div class="cell" style="background:rgba(31,157,99,.35)">17,3%</div></td></tr>
+  <tr><td>FoxIQ test-iq</td><td><div class="cell" style="background:rgba(31,157,99,.22)">69%</div></td><td><div class="cell" style="background:rgba(31,157,99,.22)">67%</div></td><td><div class="cell" style="background:rgba(31,157,99,.3)">86%</div></td><td><div class="cell" style="background:rgba(31,157,99,.3)">14,4%</div></td></tr>
+  <tr><td>FoxIQ memory-plan-trial</td><td><div class="cell" style="background:rgba(31,157,99,.28)">80%</div></td><td><div class="cell" style="background:rgba(214,69,69,.3)">33%</div></td><td><div class="cell" style="background:rgba(214,69,69,.15)">52%</div></td><td><div class="cell" style="background:rgba(214,69,69,.45)">0,7%</div></td></tr>
+  <tr><td>FoxIQ memory-plan-split</td><td><div class="cell" style="background:rgba(31,157,99,.3)">84%</div></td><td><div class="cell" style="background:rgba(214,69,69,.4)">20%</div></td><td><div class="cell" style="background:rgba(214,69,69,.2)">44%</div></td><td><div class="cell" style="background:rgba(214,69,69,.45)">0%</div></td></tr>
+  <tr><td>Azora soulmate-month</td><td><div class="cell" style="background:rgba(31,157,99,.18)">64%</div></td><td><div class="cell" style="background:rgba(31,157,99,.22)">70%</div></td><td><div class="cell" style="background:rgba(31,157,99,.2)">71%</div></td><td><div class="cell" style="background:rgba(31,157,99,.2)">10,4%</div></td></tr>
+  <tr><td>Azora palm-week</td><td><div class="cell" style="background:rgba(31,157,99,.12)">54%</div></td><td><div class="cell" style="background:rgba(31,157,99,.24)">73%</div></td><td><div class="cell" style="background:rgba(31,157,99,.12)">59%</div></td><td><div class="cell" style="background:rgba(31,157,99,.25)">12,9%</div></td></tr>
+  <tr><td>Azora palm-month</td><td><div class="cell" style="background:rgba(31,157,99,.12)">55%</div></td><td><div class="cell" style="background:rgba(31,157,99,.2)">68%</div></td><td><div class="cell" style="background:var(--line)">—</div></td><td><div class="cell" style="background:rgba(214,69,69,.12)">5,5%</div></td></tr>
+  <tr><td>Brainza iq-test-o1</td><td><div class="cell" style="background:rgba(214,69,69,.15)">46%</div></td><td><div class="cell" style="background:rgba(214,69,69,.35)">26%</div></td><td><div class="cell" style="background:rgba(214,69,69,.15)">52%</div></td><td><div class="cell" style="background:rgba(214,69,69,.45)">0 из 51</div></td></tr>
+  <tr><td>Minutka start</td><td><div class="cell" style="background:rgba(214,69,69,.15)">41%</div></td><td><div class="cell" style="background:rgba(31,157,99,.12)">62%</div></td><td><div class="cell" style="background:rgba(31,157,99,.12)">66%</div></td><td><div class="cell" style="background:rgba(214,69,69,.35)">1,9%</div></td></tr>
+  <tr><td>Rememblo memory-plan*</td><td><div class="cell" style="background:rgba(31,157,99,.22)">72%</div></td><td><div class="cell" style="background:rgba(214,69,69,.3)">35%</div></td><td><div class="cell" style="background:rgba(31,157,99,.25)">76%</div></td><td><div class="cell" style="background:rgba(214,69,69,.45)">0 из 39</div></td></tr>
+  <tr><td>Robella ai-stylist*</td><td><div class="cell" style="background:rgba(31,157,99,.14)">59%</div></td><td><div class="cell" style="background:rgba(214,69,69,.5)">3%</div></td><td><div class="cell" style="background:var(--line)">—</div></td><td><div class="cell" style="background:var(--line)">0 из 4</div></td></tr>
+ </table></div>
+ <div class="concl">У IQ-воронок FoxIQ просадок нет. Воронки памяти теряют людей между квизом и email (20–35% против ~70%) и почти не платят. Charisly — 13 стартов, сравнивать не с чем.</div>
+</div>
+
+<div class="card">
+ <h2>После отказа оплаты: сколько людей вернули к оплате</h2>
+ <div class="bars">
+  <div class="row"><span>FoxIQ (IQ-воронки)</span><div class="track"><div class="fill f" style="width:41%"></div></div><span class="num">6,8%</span></div>
+  <div class="row"><span>Azora (3 воронки)</span><div class="track"><div class="fill a" style="width:100%"></div></div><span class="num">16,5%</span></div>
+ </div>
+ <div class="concl">FoxIQ на любой отказ показывает общий экран ошибки. Azora сразу показывает пейволл с объяснением причины и другим способом оплаты.</div>
+</div>
+
+<div class="card">
+ <h2>Как платят: чем кончается 7-дневный триал</h2>
+ <div class="sub">Начали триал 01–25.11 · FoxIQ 235 человек · Azora 1677 человек</div>
+ <div class="srow"><span><b>FoxIQ</b></span><div class="stack"><div class="s1" style="width:21%">21%</div><div class="s2" style="width:52%">52%</div><div class="s3" style="width:17%">17%</div><div class="s4" style="width:10%"></div></div></div>
+ <div class="srow"><span><b>Azora</b></span><div class="stack"><div class="s1" style="width:27%">27%</div><div class="s2" style="width:57%">57%</div><div class="s3" style="width:5%"></div><div class="s4" style="width:11%"></div></div></div>
+ <div class="legend"><span><i class="s1"></i>первое списание</span><span><i class="s2"></i>отмена в триале</span><span><i class="s3"></i>отказ банка на 1-м списании</span><span><i class="s4"></i>нет исхода за 14 дней</span></div>
+ <div class="concl">Отменяют в триале одинаково. Разница — в отказе банка: 17% против 5%. Это зона платёжки (Катя + Дима), а не воронки. Суммы нужно сверить в Primer.</div>
+</div>
+
+<div class="card">
+ <h2>Гипотезы по воронке FoxIQ</h2>
+ <div class="hyps">
+  <div class="hyp">
+   <h3>1. Экраны отказа оплаты по причине вместо общего экрана ошибки</h3>
+   <div class="kv">
+    <span class="k">Что меняем</span><span>Сразу пейволл с причиной отказа и другим способом оплаты (шаблон Даши)</span>
+    <span class="k">Метрика</span><span>Вернули к оплате после отказа<br><span class="goal">6,8% → ~15%</span></span>
+    <span class="k">Метод</span><span>До и после, обе IQ-воронки; для A/B мало отказов (~4,9 в день)</span>
+    <span class="k">Срок</span><span>~5 недель на период (нужно ~170 отказов)</span>
+    <span class="k">Защитные</span><span>повторные отказы, fraud, споры</span>
+   </div>
+   <span class="tag">Несём Диме · запуск после его согласия</span>
+  </div>
+  <div class="hyp">
+   <h3>2. Разовый апсейл после оплаты триала</h3>
+   <div class="kv">
+    <span class="k">Что меняем</span><span>1 экран апсейла после оплаты; оффер и цену решает Никита [?]</span>
+    <span class="k">Метрика</span><span>Купили апсейл из купивших<br><span class="goal">0% → 10–20% [?]</span></span>
+    <span class="k">Метод</span><span>До и после + стоп-правило по отмене в первый час</span>
+    <span class="k">Срок</span><span>3 недели (~140 покупателей при ~8,6 в день)</span>
+    <span class="k">Защитные</span><span>отмена в первый час (~50%), возвраты</span>
+   </div>
+   <span class="tag">Несём Диме · запуск после его согласия · лучше после T1/T3</span>
+  </div>
+ </div>
+</div>
+
+<div class="foot">
+ <b>Источник:</b> PostHog (self-hosted), project <code>foxiq_ff</code>, <code>azora_ff</code>, <code>brainza_ff</code>, <code>minutka_ff</code>, <code>robella_ff</code>, <code>rememblo_ff</code> (только f.rememblo.com), <code>charisly_ff</code> (только f.charisly.app); подписки — <code>foxiq</code>, <code>web</code> (события <code>subscription_*</code>).<br>
+ <b>Период:</b> воронки — 25.11 00:00 – 03.12 23:59 МСК (24.11 21:00 – 03.12 21:00 UTC); триал — начавшие 01–25.11 МСК, окно 14 дней.<br>
+ <b>Как считали:</b> уникальные люди (<code>person_id</code>) на каждом шаге, без строгой последовательности. 1-й вопрос — <code>screen_index = 1</code>; email — экран почты; пейволл — <code>screen_id = paywall</code>; оплата — <code>funnel_purchase_success</code>. «Вернули к оплате» — оплата позже первого <code>funnel_purchase_fail</code>, только основная оплата (без <code>purchase_type = upsell</code>). Апсейл — <code>funnel_purchase_success</code> с <code>purchase_type = upsell</code>.<br>
+ Первое списание — <code>subscription_renewed</code> за 14 дней. Отмена в триале — своя <code>subscription_cancelled</code> за 7 дней. Отказ банка — <code>subscription_expired reason = payment_failed</code> без своей отмены до этого.<br>
+ <b>Исключено:</b> превью app.funnelfox.com, <code>utm_campaign</code> 88888888 и {campaignid}, тестовые почты (фильтр из playbook/posthog.md), воронки отмены. Деньги в PostHog не считали — суммы только в Primer. Малые выборки помечены *.<br>
+ Подробно: reports/foxiq-vs-azora-voronka-2026-12-04.md · задача «FoxIQ: разбор воронки по шагам против Azora и 2 гипотезы по воронке».
+</div>
+
+</div></body></html>

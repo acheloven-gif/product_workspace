@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rememblo: гипотеза мини-теста памяти</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1b1f24; --muted:#5f6b7a; --line:#e3e7ec;
+  --rem:#6d4cff; --fox:#f08a24; --az:#2a9d8f; --good:#1f9d55; --warn:#c2410c; --soft:#eef0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14161a; --card:#1d2026; --ink:#e9ecf1; --muted:#9aa5b4; --line:#2c313a;
+    --rem:#9b85ff; --fox:#f5a254; --az:#4cc2b3; --good:#4ade80; --warn:#fb923c; --soft:#262a3a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:24px;line-height:1.25;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+h2{font-size:16px;margin:0 0 12px}
+.note{color:var(--muted);font-size:13px;margin:10px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--rem);margin-right:6px}
+.tag.warn{color:var(--warn);background:transparent;border:1px solid var(--warn)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.grp{margin:0 0 12px}
+.grp .lbl{font-size:13px;font-weight:600;margin-bottom:4px}
+.bar{display:flex;align-items:center;gap:8px;margin:3px 0}
+.bar .track{flex:1;background:var(--line);border-radius:4px;height:14px;overflow:hidden}
+.bar .fill{height:100%;border-radius:4px}
+.bar .v{width:44px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.bar .n{width:62px;font-size:12px;color:var(--muted)}
+.big{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center}
+.big .num{font-size:52px;font-weight:800;line-height:1}
+.big .now{color:var(--muted)}
+.big .tgt{color:var(--good)}
+.big .arr{font-size:34px;color:var(--muted)}
+.big .cap{font-size:12px;color:var(--muted);margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.tile b{display:block;font-size:26px;line-height:1.1}
+.tile span{font-size:12px;color:var(--muted)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ab div{border-radius:12px;padding:12px;border:1px solid var(--line)}
+.ab .b{border-color:var(--rem);background:var(--soft)}
+.ab h3{margin:0 0 6px;font-size:14px}
+ul.k{margin:0;padding-left:18px}
+ul.k li{margin:3px 0}
+.rows{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;font-size:14px}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
+.step b{display:block;font-size:13px;margin-bottom:2px}
+.foot{font-size:12px;color:var(--muted);line-height:1.5}
+@media (max-width:560px){
+  .tiles{grid-template-columns:1fr}
+  .ab{grid-template-columns:1fr}
+  .rows{grid-template-columns:1fr}
+  .rows dt{margin-top:6px}
+  .big .num{font-size:42px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Rememblo: мини-тест памяти с «индексом памяти» перед email</h1>
+<p class="sub">Гипотеза для списка «Гипотезы и тесты» · 04.12.2026 · статус: бэклог, на согласовании</p>
+
+<div class="card">
+  <h2>Где теряем людей: доля от старта воронки</h2>
+  <div class="legend">
+    <span><i style="background:var(--rem)"></i>Rememblo, 01–03.12</span>
+    <span><i style="background:var(--fox)"></i>FoxIQ, 21.11–03.12</span>
+    <span><i style="background:var(--az)"></i>Azora, 21.11–03.12</span>
+  </div>
+
+  <div class="grp"><div class="lbl">1-й вопрос</div>
+    <div class="bar"><div class="track"><div class="fill" style="width:75%;background:var(--rem)"></div></div><div class="v">75%</div><div class="n">138/183</div></div>
+    <div class="bar"><div class="track"><div class="fill" style="width:79%;background:var(--fox)"></div></div><div class="v">79%</div><div class="n">2046/2583</div></div>
+    <div class="bar"><div class="track"><div class="fill" style="width:53%;background:var(--az)"></div></div><div class="v">53%</div><div class="n">25,0K/47,1K</div></div>
+  </div>
+  <div class="grp"><div class="lbl">2-й экран</div>
+    <div class="bar"><div class="track"><div class="fill" style="width:49%;background:var(--rem)"></div></div><div class="v">49%</div><div class="n">89/183</div></div>
+    <div class="bar"><div class="track"><div class="fill" style="width:65%;background:var(--fox)"></div></div><div class="v">65%</div><div class="n">1690/2583</div></div>
+    <div class="bar"><div class="track"><div class="fill" style="width:49%;background:var(--az)"></div></div><div class="v">49%</div><div class="n">22,9K/47,1K</div></div>
+  </div>
+  <div class="grp"><div class="lbl">Отправили email</div>
+    <div class="bar"><div class="track"><div class="fill" style="width:19%;background:var(--rem)"></div></div><div class="v">19%</div><div class="n">35/183</div></div>
+    <div class="bar"><div class="track"><div class="fill" style="width:27%;background:var(--fox)"></div></div><div class="v">27%</div><div class="n">703/2583</div></div>
+    <div class="bar"><div class="track"><div class="fill" style="width:29%;background:var(--az)"></div></div><div class="v">29%</div><div class="n">13,5K/47,1K</div></div>
+  </div>
+  <p class="note"><span class="tag">Видно в данных</span>До email доходит 19% против 27–29% у наших воронок. Переход с 1-го на 2-й экран: 64% против 83% у FoxIQ и 92% у Azora.</p>
+  <p class="note"><span class="tag warn">Предположение</span>Выборка мала: 183 человека за 3 дня. В Японии до email дошли 3 из 44.</p>
+</div>
+
+<div class="card">
+  <h2>Метрика: доля отправивших email от старта</h2>
+  <div class="big">
+    <div><div class="num now">19%</div><div class="cap">сейчас · 35 из 183</div></div>
+    <div class="arr">→</div>
+    <div><div class="num tgt">25%</div><div class="cap">ждём в B</div></div>
+  </div>
+  <p class="note" style="text-align:center">Вторичная метрика: начали оплату от старта (сейчас 1 из 183). Защитные: email → пейволл, пейволл → оплата, выручка (Primer), возвраты.</p>
+</div>
+
+<div class="card">
+  <h2>Сколько нужно данных</h2>
+  <div class="tiles">
+    <div class="tile"><b>~750</b><span>человек на группу</span></div>
+    <div class="tile"><b>~1 500</b><span>стартов всего, сплит 50/50</span></div>
+    <div class="tile"><b>~12 дней</b><span>при потоке как 02.12 (~130 стартов/день)</span></div>
+  </div>
+  <p class="note">α = 0,05, мощность 80%, 19% → 25%. При меньшем трафике срок дольше.</p>
+</div>
+
+<div class="card">
+  <h2>Что меняем</h2>
+  <div class="ab">
+    <div><h3>A: контроль</h3>
+      <ul class="k"><li>Текущий квиз memory-plan, 30+ экранов</li><li>Результат одинаковый для всех, как у memoryOS</li></ul>
+    </div>
+    <div class="b"><h3>B: тест памяти</h3>
+      <ul class="k">
+        <li>Длина квиза та же: 2–3 промежуточных экрана заменяем</li>
+        <li>3 мини-задания по 10–20 с: 5 слов, лицо и имя, 4 цифры</li>
+        <li>Перед email: «Ваш индекс памяти 62/100 → план до 85»</li>
+        <li>2 вопроса на загрузке плана</li>
+        <li>Пейволл без изменений</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Карточка теста</h2>
+  <dl class="rows">
+    <dt>Где идёт</dt><dd>Воронка FunnelFox memory-plan (f.rememblo.com), веб · es-CO, ja-JP, en-US · трафик Meta</dd>
+    <dt>Почему так думаем</dt><dd>Просадка до email (см. график) · у конкурентов работают воронки «сначала тест»: CognitiveGrowth, MyIQ (≈ $5,5 млн спенда за 28 дней), Impulse</dd>
+    <dt>Записи сессий</dt><dd>Выключены на f.rememblo.com, посмотреть нельзя</dd>
+    <dt>Победа</dt><dd>≥ 25% и разница значима → оставляем B · без разницы → A, дальше смотрим пейволл и цены · хуже → откат</dd>
+    <dt>Пересечения</dt><dd>Тест «первый экран: обещание + рейтинг + возраст» на тех же людях → по очереди или 3 группы [?]</dd>
+    <dt>Исполнитель</dt><dd>Ведёт тест Наташа [?], вариант B собирает Даша</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <h2>Готовность к запуску</h2>
+  <div class="steps">
+    <div class="step"><b>1. Даша собирает B</b>Обычные экраны квиза FunnelFox, тексты es/ja. Срок [?], ориентир 1–2 дня</div>
+    <div class="step"><b>2. Сплит 50/50</b>Эксперимент FunnelFox на той же ссылке</div>
+    <div class="step"><b>3. Максим проверяет</b>Новые screen_id, project = rememblo_ff</div>
+    <div class="step"><b>4. Включаем</b>B лежит готовым и включается в день возврата рекламы</div>
+  </div>
+</div>
+
+<p class="foot">
+Источник: PostHog, события funnel_start, funnel_screen_open (screen_index), funnel_email_submit. Считали людей (person_id), только заходы с utm, без utm_campaign 88888888 и {campaignid}.
+Rememblo: $host = f.rememblo.com, 01.12 00:00 – 04.12 00:00 МСК. FoxIQ (foxiq_ff) и Azora (azora_ff): 21.11–03.12 МСК, тот же фильтр. Длина квизов у продуктов разная, сравниваем доли, а не экраны один к одному.
+Страна — по ff_locale ($geoip на f.rememblo.com определяет Колумбию как США). Конкуренты — разбор аналогов memoryOS от 02.11.2026. Полный текст гипотезы — hypothesis-memory-test-2026-12-04.md.
+</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rememblo: гипотеза триала</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1b1f24; --muted:#5f6b7a; --line:#e3e7ec;
+  --rem:#6d4cff; --fox:#f08a24; --az:#2a9d8f; --good:#1f9d55; --warn:#c2410c; --soft:#eef0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14161a; --card:#1d2026; --ink:#e9ecf1; --muted:#9aa5b4; --line:#2c313a;
+    --rem:#9b85ff; --fox:#f5a254; --az:#4cc2b3; --good:#4ade80; --warn:#fb923c; --soft:#262a3a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:24px;line-height:1.25;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+h2{font-size:16px;margin:0 0 12px}
+.note{color:var(--muted);font-size:13px;margin:10px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--rem);margin-right:6px}
+.tag.warn{color:var(--warn);background:transparent;border:1px solid var(--warn)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.grp{margin:0 0 12px}
+.grp .lbl{font-size:13px;font-weight:600;margin-bottom:4px}
+.bar{display:flex;align-items:center;gap:8px;margin:3px 0}
+.bar .track{flex:1;background:var(--line);border-radius:4px;height:14px;overflow:hidden}
+.bar .fill{height:100%;border-radius:4px}
+.bar .v{width:44px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.bar .n{width:62px;font-size:12px;color:var(--muted)}
+.big{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center}
+.big .num{font-size:52px;font-weight:800;line-height:1}
+.big .now{color:var(--muted)}
+.big .tgt{color:var(--good)}
+.big .arr{font-size:34px;color:var(--muted)}
+.big .cap{font-size:12px;color:var(--muted);margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.tile b{display:block;font-size:26px;line-height:1.1}
+.tile span{font-size:12px;color:var(--muted)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ab div{border-radius:12px;padding:12px;border:1px solid var(--line)}
+.ab .b{border-color:var(--rem);background:var(--soft)}
+.ab h3{margin:0 0 6px;font-size:14px}
+ul.k{margin:0;padding-left:18px}
+ul.k li{margin:3px 0}
+.rows{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;font-size:14px}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
+.step b{display:block;font-size:13px;margin-bottom:2px}
+.foot{font-size:12px;color:var(--muted);line-height:1.5}
+@media (max-width:560px){
+  .tiles{grid-template-columns:1fr}
+  .ab{grid-template-columns:1fr}
+  .rows{grid-template-columns:1fr}
+  .rows dt{margin-top:6px}
+  .big .num{font-size:42px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Rememblo: триальная версия воронки</h1>
+<p class="sub">Гипотеза для списка «Гипотезы и тесты» · 04.12.2026 · статус: бэклог, на согласовании</p>
+
+<div class="card">
+  <h2>Входной чек: Rememblo против Azora (es-CO)</h2>
+  <div class="tiles">
+    <div class="tile"><b>119 999 COP</b><span>Rememblo: первая оплата, без триала</span></div>
+    <div class="tile"><b>3 299 COP</b><span>Azora: самый частый триал</span></div>
+    <div class="tile"><b>5 999 JPY</b><span>Rememblo ja-JP: первая оплата, без триала</span></div>
+  </div>
+  <p class="note"><span class="tag">Видно в данных</span>Триала нет ни в одной локали Rememblo: цены скопированы у memoryOS. В en-US по умолчанию $36.99 за 12 недель.</p>
+</div>
+
+<div class="card">
+  <h2>Окно оплаты → оплатили</h2>
+  <div class="legend">
+    <span><i style="background:var(--rem)"></i>Rememblo, 01–03.12</span>
+    <span><i style="background:var(--az)"></i>Azora с триалом, 15.11–04.12</span>
+  </div>
+  <div class="grp"><div class="lbl">es-CO · начали оплату</div>
+    <div class="bar"><div class="track"><div class="fill" style="width:3.3%;background:var(--rem)"></div></div><div class="v">3%</div><div class="n">1/30</div></div>
+    <div class="bar"><div class="track"><div class="fill" style="width:15.7%;background:var(--az)"></div></div><div class="v">15,7%</div><div class="n">1371/8760</div></div>
+  </div>
+  <div class="grp"><div class="lbl">es-CO · оплатили</div>
+    <div class="bar"><div class="track"><div class="fill" style="width:0%;background:var(--rem)"></div></div><div class="v">0%</div><div class="n">0/30</div></div>
+    <div class="bar"><div class="track"><div class="fill" style="width:5.8%;background:var(--az)"></div></div><div class="v">5,8%</div><div class="n">505/8760</div></div>
+  </div>
+  <div class="grp"><div class="lbl">ja-JP · начали оплату</div>
+    <div class="bar"><div class="track"><div class="fill" style="width:0%;background:var(--rem)"></div></div><div class="v">0%</div><div class="n">0/4</div></div>
+    <div class="bar"><div class="track"><div class="fill" style="width:31%;background:var(--az)"></div></div><div class="v">31%</div><div class="n">1533/4877</div></div>
+  </div>
+  <div class="grp"><div class="lbl">ja-JP · оплатили</div>
+    <div class="bar"><div class="track"><div class="fill" style="width:0%;background:var(--rem)"></div></div><div class="v">0%</div><div class="n">0/4</div></div>
+    <div class="bar"><div class="track"><div class="fill" style="width:15.8%;background:var(--az)"></div></div><div class="v">15,8%</div><div class="n">769/4877</div></div>
+  </div>
+  <p class="note"><span class="tag">Видно в данных</span>Техника не сломана: 04.12 тестовая оплата в es-CO прошла.</p>
+  <p class="note"><span class="tag warn">Предположение</span>Окно оплаты открывают, но не платят из-за высокого входного чека. Выборка Rememblo мала (34 окна оплаты).</p>
+</div>
+
+<div class="card">
+  <h2>Метрика: оплатили / открыли окно оплаты</h2>
+  <div class="big">
+    <div><div class="num now">0%</div><div class="cap">сейчас · 0 из 34</div></div>
+    <div class="arr">→</div>
+    <div><div class="num tgt">5,8%</div><div class="cap">ждём в es-CO</div></div>
+    <div><div class="num tgt">15,8%</div><div class="cap">ждём в ja-JP</div></div>
+  </div>
+  <p class="note" style="text-align:center">Ориентир — Azora в тех же локалях. Защитные метрики: отмены в первый час триала, первое списание (у FoxIQ доходят 21%, отказ банка 17%), выручка по Primer.</p>
+</div>
+
+<div class="card">
+  <h2>Сколько нужно данных</h2>
+  <div class="tiles">
+    <div class="tile"><b>~220</b><span>окон оплаты на группу (es-CO, 1% → 5,8%)</span></div>
+    <div class="tile"><b>~55</b><span>окон оплаты на группу (ja-JP, 1% → 15,8%)</span></div>
+    <div class="tile"><b>~18–19 дней</b><span>«до и после» при ~12 окнах оплаты в день</span></div>
+  </div>
+  <p class="note">α = 0,05, мощность 80%. Сплит на 3 ссылки (~4 окна в день на группу) — около 55 дней, поэтому сначала «до и после».</p>
+</div>
+
+<div class="card">
+  <h2>Что меняем</h2>
+  <div class="ab">
+    <div><h3>A: сейчас</h3>
+      <ul class="k"><li>Пакеты 4/12/24 недели</li><li>119 999 COP / 5 999 JPY сразу</li><li>Без триала</li></ul>
+    </div>
+    <div class="b"><h3>B или C: триал</h3>
+      <ul class="k">
+        <li>Квиз тот же, меняется пейволл и экран перед ним</li>
+        <li>B — триал с колесом, C — выбор триала (как у Nalumi и Charisly)</li>
+        <li>Ориентир: ~3 299 COP / ~$1 за 7 дней, после ~$49,90/мес [?]</li>
+        <li>Цены утверждают Никита и Дима</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Карточка теста</h2>
+  <dl class="rows">
+    <dt>Где идёт</dt><dd>Воронка FunnelFox memory-plan (f.rememblo.com), веб · es-CO, ja-JP · трафик Meta</dd>
+    <dt>Почему так думаем</dt><dd>0 оплат из 34 окон оплаты · у Azora с триалом 5,8% и 15,8% · схема созвона 30.11: копия конкурента + триал $1 + выбор триала</dd>
+    <dt>Метод</dt><dd>Сначала «до и после»: весь трафик на одну триальную версию. Потом вторая версия против первой</dd>
+    <dt>Победа</dt><dd>es-CO ≥ ~4%, ja-JP ≥ ~10%, первое списание не хуже FoxIQ → оставляем · ~0 оплат → дело не в цене: оффер, аудитория, креативы · оплаты есть, но списание проваливается → цена после триала</dd>
+    <dt>Пересечения</dt><dd>Тест «мини-тест памяти перед email» меняет квиз, этот — пейволл → по очереди, сначала триал</dd>
+    <dt>Исполнитель</dt><dd>Ведёт тест Наташа [?], цены — Никита и Дима, воронка — Даша</dd>
+  </dl>
+</div>
+
+<div class="card">
+  <h2>Готовность к запуску</h2>
+  <div class="steps">
+    <div class="step"><b>1. Цены</b>Никита и Дима: триал и подписка после, COP и JPY [?]</div>
+    <div class="step"><b>2. Воронка</b>Даша: копия memory-plan с триальным пейволлом, es/ja. 1–2 дня [?]</div>
+    <div class="step"><b>3. Приложение</b>Корюн: доступ и письма для триальной подписки [?]</div>
+    <div class="step"><b>4. Проверка</b>Максим: оплата триала в es-CO и ja-JP, события</div>
+    <div class="step"><b>5. Включаем</b>Дима ставит новую ссылку в рекламу в день возврата трафика</div>
+  </div>
+</div>
+
+<p class="foot">
+Источник: PostHog, события funnel_checkout_open, funnel_purchase_start, funnel_purchase_success. Считали людей (person_id).
+Rememblo: $host = f.rememblo.com, только заходы с utm, без utm_campaign 88888888 и {campaignid}, 01.12 00:00 – 04.12 00:00 МСК; es-CO без тестовой оплаты.
+Azora: azora_ff, ff_locale es-CO / ja-JP, без превью app.funnelfox.com, 15.11–04.12 МСК. Страна — по ff_locale. Первое списание FoxIQ/Azora — разбор воронки FoxIQ 04.12 (старт триала 01–25.11).
+Полный текст гипотезы — hypothesis-rememblo-trial-2026-12-04.md.
+</p>
+
+</div>
+</body>
+</html>

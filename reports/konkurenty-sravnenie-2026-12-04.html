@@ -3,243 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Конкуренты: что нового</title>
+<title>Воронки лидеров</title>
 <style>
-:root{--bg:#f6f6f4;--card:#fff;--text:#1c1c1e;--muted:#6d6d72;--line:#e3e3df;--accent:#2563eb;--accent-soft:#e8efff;--good:#15803d;--good-soft:#e7f6ec;--warn:#b45309;--warn-soft:#fff4e5;--q:#6b21a8;--q-soft:#f3e8ff;--bar:#c7d6fb}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c1f;--text:#ececef;--muted:#9b9ba3;--line:#2d2d32;--accent:#7aa7ff;--accent-soft:#1d2a44;--good:#4ade80;--good-soft:#143021;--warn:#fbbf24;--warn-soft:#3a2c12;--q:#d8b4fe;--q-soft:#2e1f44;--bar:#2f4d8a}}
-:root[data-theme="dark"]{--bg:#121214;--card:#1c1c1f;--text:#ececef;--muted:#9b9ba3;--line:#2d2d32;--accent:#7aa7ff;--accent-soft:#1d2a44;--good:#4ade80;--good-soft:#143021;--warn:#fbbf24;--warn-soft:#3a2c12;--q:#d8b4fe;--q-soft:#2e1f44;--bar:#2f4d8a}
+:root{--bg:#f6f6f4;--card:#fff;--text:#1c1c1e;--muted:#6d6d72;--line:#e3e3df;--accent:#2563eb;--accent-soft:#e8efff;--good:#15803d;--good-soft:#e7f6ec;--warn:#b45309;--warn-soft:#fff4e5;--q:#6b21a8;--q-soft:#f3e8ff;--bar:#c7d6fb;--us:#fef9c3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c1f;--text:#ececef;--muted:#9b9ba3;--line:#2d2d32;--accent:#7aa7ff;--accent-soft:#1d2a44;--good:#4ade80;--good-soft:#143021;--warn:#fbbf24;--warn-soft:#3a2c12;--q:#d8b4fe;--q-soft:#2e1f44;--bar:#2f4d8a;--us:#33300f}}
+:root[data-theme="dark"]{--bg:#121214;--card:#1c1c1f;--text:#ececef;--muted:#9b9ba3;--line:#2d2d32;--accent:#7aa7ff;--accent-soft:#1d2a44;--good:#4ade80;--good-soft:#143021;--warn:#fbbf24;--warn-soft:#3a2c12;--q:#d8b4fe;--q-soft:#2e1f44;--bar:#2f4d8a;--us:#33300f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{max-width:1100px;margin:0 auto;padding:24px 16px 40px}
 h1{font-size:24px;margin:0 0 4px}
-.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.tabs input{display:none}
 .tabs label{cursor:pointer;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+input[name=t]{display:none}
 .panel{display:none}
 #t1:checked~.tabs label[for=t1],#t2:checked~.tabs label[for=t2],#t3:checked~.tabs label[for=t3]{background:var(--accent);color:#fff;border-color:var(--accent)}
 #t1:checked~#p1,#t2:checked~#p2,#t3:checked~#p3{display:block}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
 .sec h2{font-size:17px;margin:0 0 12px}
-.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.cc{border:1px solid var(--line);border-radius:12px;padding:12px}
-.cc h3{margin:0 0 2px;font-size:15px}
-.cc .dom{font-size:12px;color:var(--muted);margin-bottom:8px}
-.big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.big b{font-size:24px}
-.big .from{color:var(--muted);font-size:13px}
-.up{color:var(--good);font-weight:700;font-size:13px}
-.chips{margin:6px 0}
-.chip{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;background:var(--accent-soft);color:var(--accent)}
-.new{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--good-soft);color:var(--good);margin-right:4px}
-.cc ul{margin:6px 0 0;padding-left:18px;font-size:14px}
-.cc li{margin:2px 0}
-.quote{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:8px;margin-top:8px;font-style:italic}
-.bars{display:grid;gap:5px;margin-top:4px}
-.br{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;font-size:12px}
-.bar{height:16px;border-radius:4px;background:var(--bar);position:relative;min-width:6px}
-.bar i{position:absolute;left:calc(100% + 6px);top:0;font-style:normal;font-size:11px;line-height:16px;white-space:nowrap;color:var(--text)}
-.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-@media (max-width:760px){.cols{grid-template-columns:1fr}.br{grid-template-columns:96px 1fr}}
-.col{border:1px solid var(--line);border-radius:12px;padding:12px}
-.col h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.col ul{margin:0;padding-left:18px;font-size:14px}
-.col li{margin:3px 0}
+.bars{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:13px}
+.bar{height:18px;border-radius:4px;background:var(--bar);position:relative;min-width:6px}
+.bar i{position:absolute;left:calc(100% + 6px);top:0;font-style:normal;font-size:12px;line-height:18px;white-space:nowrap}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td:first-child{color:var(--muted);font-size:13px;white-space:nowrap}
+td.us{background:var(--us)}
+.hi{font-weight:700}
+.take{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.take{grid-template-columns:1fr}.br{grid-template-columns:100px 1fr}}
+.tk{border:1px solid var(--line);border-radius:12px;padding:12px}
+.tk h3{margin:0 0 6px;font-size:15px}
+.tk .row{display:grid;grid-template-columns:110px 1fr;gap:6px;font-size:14px;margin:4px 0}
+.tk .row b{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
 .lab{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
 .lab.d{background:var(--good-soft);color:var(--good)}
 .lab.p{background:var(--warn-soft);color:var(--warn)}
 .lab.n{background:var(--q-soft);color:var(--q)}
-.metric{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;padding:12px;border-radius:12px;background:var(--accent-soft)}
-.metric .lbl{font-size:13px;color:var(--muted);flex:1 1 100%}
-.metric .val{font-size:22px;font-weight:700}
-.metric .to{font-size:20px;color:var(--accent)}
+.st{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;background:var(--good-soft);color:var(--good);font-weight:600;margin-top:6px}
 .legend{font-size:12px;color:var(--muted);margin:0 0 14px}
+a{color:var(--accent)}
 footer{margin-top:20px;font-size:12px;color:var(--muted)}
 footer p{margin:4px 0}
 </style>
 </head>
 <body>
 <main>
-<h1>Конкуренты: что поменялось за ноябрь</h1>
-<p class="sub">Воронки и реклама конкурентов FoxIQ, Rememblo, Charisly · Наталья · 04.12.2026</p>
+<h1>Воронки лидеров: что у них, что у нас</h1>
+<p class="sub">Конкуренты FoxIQ, Rememblo, Charisly · Наталья · 04.12.2026</p>
 <p class="legend"><span class="lab d">Видно</span> видно в данных · <span class="lab p">Предп.</span> предположение · <span class="lab n">Не знаем</span> данных нет</p>
 
 <input type="radio" name="t" id="t1" checked><input type="radio" name="t" id="t2"><input type="radio" name="t" id="t3">
-<div class="tabs"><label for="t1">Rememblo</label><label for="t2">FoxIQ</label><label for="t3">Charisly</label></div>
-
-<!-- ================= REMEMBLO ================= -->
-<section class="panel" id="p1">
-  <div class="sec">
-    <h2>Конкуренты: объявления в FB за 30 дней</h2>
-    <div class="comp">
-      <div class="cc">
-        <h3>memoryOS</h3><div class="dom">start.memoryos.com · копируем его</div>
-        <div class="big"><b>2 105</b><span class="from">было 1 117 в октябре</span><span class="up">×1,9</span></div>
-        <div class="chips"><span class="chip">гео: ЕС (ES, IE, FI, AT, DK, FR)</span><span class="chip">в показе: медиана 3 дня</span></div>
-        <ul>
-          <li><span class="new">НОВОЕ</span>воронка <b>/hp</b> с 17.11 — 44 из 100 топ-объявлений</li>
-          <li>Оффер: <b>пожизненный доступ разовой оплатой</b>, «только 1 000 мест»</li>
-          <li>В ссылке воронки — праздничное промо, путь оплаты «reserve»</li>
-        </ul>
-        <div class="quote">«Lifetime offer – only 1,000 spots. Get the World's #1 memory app with a single payment, yours permanently»</div>
-      </div>
-      <div class="cc">
-        <h3>CognitiveGrowth</h3><div class="dom">quiz.cognitivegrowth.net</div>
-        <div class="big"><b>334</b><span class="from">было 271</span><span class="up">+23%</span></div>
-        <div class="chips"><span class="chip">гео: ЕС, NZ, NO</span><span class="chip">топ-охват 70 тыс.</span></div>
-        <ul>
-          <li><span class="new">НОВОЕ</span>воронка <b>/brain-iq-start</b> с 11.11 — 82 из 100 объявлений</li>
-          <li>Старая /brain-iq: 96 → 13 объявлений</li>
-          <li>Новый заход: <b>риск деменции</b> и «профиль риска для памяти»</li>
-        </ul>
-        <div class="quote">«55 million people are living with dementia… Take a quick quiz to uncover your memory-risk profile»</div>
-      </div>
-    </div>
-  </div>
-  <div class="sec">
-    <h2>Что берём</h2>
-    <div class="cols">
-      <div class="col"><h3>Что поменялось</h3><ul>
-        <li><span class="lab d">Видно</span>memoryOS почти удвоил рекламу и с 17.11 ведёт половину топ-объявлений на разовую покупку навсегда</li>
-        <li><span class="lab d">Видно</span>CognitiveGrowth сменил заход на страх деменции</li>
-        <li><span class="lab n">Не знаем</span>цену пожизненного доступа и то, окупается ли он</li>
-      </ul></div>
-      <div class="col"><h3>Что берём к себе</h3><ul>
-        <li>Rememblo: на пейвол рядом с подпиской — <b>пожизненный доступ разовой оплатой</b>, с ограничением «мест»</li>
-        <li><span class="lab p">Предп.</span>часть людей не покупает из-за подписки, разовая покупка их снимет</li>
-        <li>Цену берём от цены 12 недель memoryOS [?]</li>
-      </ul></div>
-      <div class="col"><h3>Как проверим</h3><ul>
-        <li>A — пейвол как сейчас (3 подписки)</li>
-        <li>B — те же подписки + пожизненный доступ</li>
-        <li>50/50 в FunnelFox, после возврата трафика</li>
-        <li>Защитные: выручка на заход (Primer), возвраты</li>
-      </ul></div>
-    </div>
-    <div class="metric"><span class="lbl">Метрика — конверсия пейвол → оплата (Rememblo, реклама 01–03.12)</span><span class="val">0 из 35</span><span class="to">→</span><span class="val">[?]</span></div>
-  </div>
-</section>
+<div class="tabs"><label for="t1">FoxIQ</label><label for="t2">Rememblo</label><label for="t3">Charisly</label></div>
 
 <!-- ================= FOXIQ ================= -->
-<section class="panel" id="p2">
+<section class="panel" id="p1">
   <div class="sec">
-    <h2>Конкуренты: объявления в FB за 30 дней</h2>
-    <div class="bars" aria-label="Объявлений за 30 дней">
+    <h2>Кто лидирует — объявлений в FB за 30 дней</h2>
+    <div class="bars">
       <div class="br"><span>ThePsychology</span><div class="bar" style="width:86%"><i>12 348</i></div></div>
       <div class="br"><span>MyIQ</span><div class="bar" style="width:76%"><i>10 879</i></div></div>
       <div class="br"><span>IQnio</span><div class="bar" style="width:26%"><i>3 783</i></div></div>
       <div class="br"><span>BrainUp</span><div class="bar" style="width:5%"><i>658</i></div></div>
-    </div>
-    <div class="comp" style="margin-top:14px">
-      <div class="cc">
-        <h3>MyIQ</h3><div class="dom">myiq.com</div>
-        <div class="big"><b>830 тыс.</b><span class="from">охват топ-объявления</span></div>
-        <div class="chips"><span class="chip">FR, BE, LU, ES, GB, IT, DE</span><span class="chip">медиана 7 дней</span></div>
-        <ul>
-          <li>Локали <b>es, it, pt</b> в показе с 18–24.11 <span class="lab n">Не знаем</span>были ли в октябре</li>
-          <li>Заход: «умнее среднего жителя страны?» — средний IQ 98, у Эйнштейна 160</li>
-        </ul>
-        <div class="quote">«¿Eres más inteligente que el español promedio? El coeficiente intelectual medio en España es de 98»</div>
-      </div>
-      <div class="cc">
-        <h3>ThePsychology</h3><div class="dom">thepsychology.online</div>
-        <div class="big"><b>492 тыс.</b><span class="from">охват топ-объявления</span></div>
-        <div class="chips"><span class="chip">ЕС, EG · PL, RU и др.</span><span class="chip">медиана 12 дней</span></div>
-        <ul>
-          <li>Тот же якорь: «средний IQ 100, Эйнштейн 160, топ-2% выше 130»</li>
-          <li>Конкретика: «30 вопросов · 3 минуты»</li>
-          <li>Рядом тесты не про IQ (внимание, «мысли скачут»)</li>
-        </ul>
-      </div>
-      <div class="cc">
-        <h3>BrainUp</h3><div class="dom">test.iqbrainup.com</div>
-        <div class="big"><b>658</b><span class="from">объявлений</span></div>
-        <ul>
-          <li>Воронка /iqbrainup-iq-quiz в показе с 20.11 (en, es, ar)</li>
-          <li>Расширяется в соседние тесты: личность, тип любви, черты аутизма</li>
-        </ul>
-      </div>
+      <div class="br"><span>CognitiveGrowth</span><div class="bar" style="width:3%"><i>334</i></div></div>
     </div>
   </div>
   <div class="sec">
+    <h2>Воронки рядом</h2>
+    <div class="tw"><table>
+      <tr><th></th><th>FoxIQ (мы)</th><th>CognitiveGrowth</th><th>MyIQ</th></tr>
+      <tr><td>Тест</td><td class="us">40 вопросов, ~55 экранов</td><td>25 заданий-картинок</td><td>40 вопросов · «до 20 минут»</td></tr>
+      <tr><td>Email</td><td class="us">перед пейволом</td><td class="hi">не спросили до пейвола</td><td><span class="lab n">Не знаем</span></td></tr>
+      <tr><td>Оффер</td><td class="us">$1 за 7 дней → $29.99/мес</td><td class="hi">$0.99 за 3 дня → $12.99/нед</td><td><span class="lab n">Не знаем</span></td></tr>
+      <tr><td>Скидка, таймер</td><td class="us">«97% discount», таймер</td><td>«93% discount», таймер 10 мин</td><td>—</td></tr>
+      <tr><td>Пейвол</td><td class="us">что получите, отчёт, навыки</td><td class="hi">рейтинг IQ знаменитостей (Гейтс 158, Маск 152 … Т. Свифт 119) и твой скрытый балл среди них</td><td>—</td></tr>
+      <tr><td>Соцдоказ.</td><td class="us">отзывы, «875 сегодня»</td><td>«Top app in US 4.9»</td><td>Trustpilot 4.1 · 151 263 отзыва</td></tr>
+    </table></div>
+    <p class="legend" style="margin-top:8px">ThePsychology и IQnio ведут рекламу через трекеры, которые на каждый заход перекидывают на новый домен (tryinnerly, zadzmo, iqnio.org/.com) <span class="lab n">Не знаем</span> их воронки. MyIQ закрыт защитой от ботов — виден только первый экран.</p>
+  </div>
+  <div class="sec">
     <h2>Что берём</h2>
-    <div class="cols">
-      <div class="col"><h3>Что поменялось</h3><ul>
-        <li><span class="lab d">Видно</span>два лидера по объёму (12,3 и 10,9 тыс. объявлений) ведут на один якорь: «средний IQ страны против Эйнштейна»</li>
-        <li><span class="lab d">Видно</span>у MyIQ в ноябре реклама на 7 языках, es/it/pt — с 18–24.11; новые ли они, не сверено</li>
-        <li><span class="lab n">Не знаем</span>конверсию этих воронок</li>
-      </ul></div>
-      <div class="col"><h3>Что берём к себе</h3><ul>
-        <li>FoxIQ: креатив и первый экран с якорем <b>«средний IQ в [стране] — 98. А у тебя?»</b> и сроком «30 вопросов · 3 минуты»</li>
-        <li>Локально: для es-CO — «promedio en Colombia» [?]</li>
-        <li><span class="lab p">Предп.</span>сравнение со своей страной цепляет сильнее общего «узнай свой IQ»</li>
-      </ul></div>
-      <div class="col"><h3>Как проверим</h3><ul>
-        <li>A — текущий креатив и первый экран</li>
-        <li>B — якорь «средний IQ страны»</li>
-        <li>Отдельные кампании, равный бюджет; решение — Дима</li>
-        <li>Защитные: отмены в 1-й час (сейчас ~50%)</li>
-      </ul></div>
+    <div class="take">
+      <div class="tk"><h3>1. Рейтинг IQ знаменитостей на пейволе</h3>
+        <div class="row"><b>У них</b><span><span class="lab d">Видно</span>CognitiveGrowth: список известных людей с IQ, твой балл скрыт и стоит между ними — «узнай, где ты»</span></div>
+        <div class="row"><b>Берём</b><span>Блок на пейвол FoxIQ: 6–8 знаменитостей и скрытый балл человека</span></div>
+        <div class="row"><b>Проверим</b><span>A/B пейвола 50/50: конверсия пейвол → оплата (en-US)</span></div>
+        <div class="row"><b>Почему</b><span><span class="lab p">Предп.</span>сравнение с известными людьми сильнее тянет открыть результат, чем список «что получите»</span></div>
+      </div>
+      <div class="tk"><h3>2. Короткий триал с недельной ценой</h3>
+        <div class="row"><b>У них</b><span><span class="lab d">Видно</span>$0.99 за 3 дня → $12.99 в неделю (у нас $1 за 7 дней → $29.99 в месяц)</span></div>
+        <div class="row"><b>Берём</b><span>Вариант пейвола с недельным тарифом</span></div>
+        <div class="row"><b>Проверим</b><span>A/B 50/50, метрика — выручка на заход за 30 дней (Primer); защитные — отмены в 1-й час, возвраты</span></div>
+        <div class="row"><b>Почему</b><span><span class="lab n">Не знаем</span>какая сетка окупается лучше — решение по ценам за Димой</span></div>
+      </div>
     </div>
-    <div class="metric"><span class="lbl">Метрика — CTR рекламы и доля дошедших с первого экрана до email</span><span class="val">[?]</span><span class="to">→</span><span class="val">[?]</span></div>
+  </div>
+</section>
+
+<!-- ================= REMEMBLO ================= -->
+<section class="panel" id="p2">
+  <div class="sec">
+    <h2>Кто лидирует — объявлений в FB за 30 дней</h2>
+    <div class="bars">
+      <div class="br"><span>memoryOS</span><div class="bar" style="width:100%"><i>2 105 · было 1 117 в октябре</i></div></div>
+      <div class="br"><span>CognitiveGrowth</span><div class="bar" style="width:16%"><i>334 · было 271</i></div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>Что поменялось в воронках</h2>
+    <div class="tw"><table>
+      <tr><th></th><th>memoryOS</th><th>CognitiveGrowth</th></tr>
+      <tr><td>Новая воронка</td><td><b>/hp с 17.11</b> — 44 из 100 топ-объявлений</td><td><b>/brain-iq-start с 11.11</b> — 82 из 100 (старая: 96 → 13)</td></tr>
+      <tr><td>Оффер / заход</td><td>праздничное промо, «только 1 000 мест»</td><td>реклама про риск деменции → внутри IQ-тест из 25 заданий</td></tr>
+      <tr><td>Первый экран</td><td>«Forgetting names and details even though you're capable?»</td><td>сразу первое задание теста</td></tr>
+      <tr><td>Пейвол</td><td><span class="lab n">Не знаем</span> проходит Феннель</td><td>$0.99 за 3 дня → $12.99/нед</td></tr>
+    </table></div>
+  </div>
+  <div class="sec">
+    <h2>Что берём — заведено в «Гипотезы и тесты»</h2>
+    <div class="take">
+      <div class="tk"><h3>1. «Только 1 000 мест» на пейволе</h3>
+        <div class="row"><b>У них</b><span><span class="lab d">Видно</span>memoryOS почти удвоил рекламу и половину ведёт на оффер с ограничением мест</span></div>
+        <div class="row"><b>Берём</b><span>Ограничение мест рядом с нашей скидкой и таймером, цены не меняем</span></div>
+        <span class="st">бэклог · <a href="https://app.clickup.com/t/1249d35w3uf">карточка</a></span>
+      </div>
+      <div class="tk"><h3>2. Заход через риск деменции</h3>
+        <div class="row"><b>У них</b><span><span class="lab d">Видно</span>CognitiveGrowth за ноябрь перевёл почти всю рекламу на «узнай профиль риска для памяти»</span></div>
+        <div class="row"><b>Берём</b><span>Вторая воронка или первые экраны с этим заходом, дальше наш квиз</span></div>
+        <span class="st">бэклог · <a href="https://app.clickup.com/t/1249d35w3ug">карточка</a></span>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ================= CHARISLY ================= -->
 <section class="panel" id="p3">
   <div class="sec">
-    <h2>Конкуренты: объявления в FB за 30 дней</h2>
-    <div class="comp">
-      <div class="cc">
-        <h3>Bitesy</h3><div class="dom">comm.bitesy.org</div>
-        <div class="big"><b>2 158</b><span class="from">объявлений</span></div>
-        <div class="chips"><span class="chip">ЕС (SI, ES, CZ, FI, HR)</span><span class="chip">медиана 6 дней</span><span class="chip">топ-охват 157 тыс.</span></div>
-        <div class="bars" aria-label="Объявлений по воронкам из топ-100">
-          <div class="br"><span>харизма</span><div class="bar" style="width:64%"><i>64</i></div></div>
-          <div class="br"><span>артикуляция</span><div class="bar" style="width:23%"><i>23</i></div></div>
-          <div class="br"><span>тест</span><div class="bar" style="width:8%"><i>8 · с 11.11</i></div></div>
-          <div class="br"><span>small talk</span><div class="bar" style="width:3%"><i>3</i></div></div>
-          <div class="br"><span>фразы</span><div class="bar" style="width:2%"><i>2 · с 17.11</i></div></div>
-        </div>
-        <div class="quote">«Read this if you want people to actually listen when you speak»</div>
-      </div>
-      <div class="cc">
-        <h3>RiseGuide</h3><div class="dom">buildcharisma.com → plan.riseguide.com · копируем его</div>
-        <div class="big"><b>0</b><span class="from">объявлений в Tyver</span></div>
-        <ul>
-          <li><span class="lab n">Не знаем</span>рекламу: ни домен, ни название в Tyver за 30 дней не найдены</li>
-          <li><span class="lab d">Видно</span>старая ссылка buildcharisma.com/l теперь переадресует на plan.riseguide.com/en/charisma</li>
-        </ul>
-      </div>
+    <h2>Кто лидирует — объявлений в FB за 30 дней</h2>
+    <div class="bars">
+      <div class="br"><span>Bitesy</span><div class="bar" style="width:100%"><i>2 158</i></div></div>
+      <div class="br"><span>RiseGuide</span><div class="bar" style="width:0%"><i>в Tyver не найден</i></div></div>
     </div>
   </div>
   <div class="sec">
+    <h2>Воронка Bitesy (comm.bitesy.org, «Charisma Challenge»)</h2>
+    <div class="tw"><table>
+      <tr><th></th><th>Bitesy</th><th>Charisly (мы)</th></tr>
+      <tr><td>Экранов</td><td>~32: пол → возраст → цели → 5 утверждений «согласен / нет» → барьеры</td><td class="us">[?]</td></tr>
+      <tr><td>Персонализация</td><td class="hi">«Чья харизма вас вдохновляет?» (Стив Джобс, Обама…) → план «Like Steve Jobs»</td><td class="us">[?]</td></tr>
+      <tr><td>Email</td><td>после лоадера, потом имя → «Alex, your Plan is Ready»</td><td class="us">[?]</td></tr>
+      <tr><td>Тарифы</td><td>1 мес <b>$19.99</b> (было $60.59) · 2 мес $29.99 «Best offer» · 6 мес $95.99; цена в день</td><td class="us">первая оплата $19.99</td></tr>
+      <tr><td>Пейвол</td><td>таймер 10 мин, «было → стало» по 6 болям, «87% выросла уверенность»</td><td class="us">[?]</td></tr>
+    </table></div>
+  </div>
+  <div class="sec">
     <h2>Что берём</h2>
-    <div class="cols">
-      <div class="col"><h3>Что поменялось</h3><ul>
-        <li><span class="lab d">Видно</span>Bitesy ведёт рекламу на 5 воронок под разные боли; тест коммуникатора в показе с 11.11, фразы — с 17.11</li><li><span class="lab n">Не знаем</span>были ли эти воронки в октябре</li>
-        <li><span class="lab d">Видно</span>главный заход — «чтобы тебя слушали», а не «харизма» в общем</li>
-        <li><span class="lab n">Не знаем</span>цены Bitesy: сайт пока закрыт для проверки</li>
-      </ul></div>
-      <div class="col"><h3>Что берём к себе</h3><ul>
-        <li>Charisly: вторая воронка с заходом <b>«тест: какой ты коммуникатор»</b> и обещанием «тебя будут слушать»</li>
-        <li>Квиз и пейвол — как в текущей charisma-challenge</li>
-        <li><span class="lab p">Предп.</span>формат теста даёт дешевле клик, чем «прокачай харизму»</li>
-      </ul></div>
-      <div class="col"><h3>Как проверим</h3><ul>
-        <li>A — charisma-challenge как есть</li>
-        <li>B — заход «тест коммуникатора» → тот же квиз</li>
-        <li>Отдельные кампании, равный бюджет; после старта трафика</li>
-        <li>Решение — Дима и Никита</li>
-      </ul></div>
+    <div class="take">
+      <div class="tk"><h3>1. Вопрос «Чья харизма вас вдохновляет?»</h3>
+        <div class="row"><b>У них</b><span><span class="lab d">Видно</span>ответ попадает в название плана: «Alex's Communication Plan · Like Steve Jobs»</span></div>
+        <div class="row"><b>Берём</b><span>Вопрос в квиз Charisly и имя образца на экране готового плана и пейволе</span></div>
+        <div class="row"><b>Проверим</b><span>A/B 50/50: доля дошедших от email до оплаты</span></div>
+        <div class="row"><b>Почему</b><span><span class="lab p">Предп.</span>план «как у Джобса» ощущается личным и ценнее абстрактного</span></div>
+      </div>
+      <div class="tk"><h3>2. Пейвол «было → стало»</h3>
+        <div class="row"><b>У них</b><span><span class="lab d">Видно</span>6 болей «до» (игнорируют, неловко в группе) против 6 результатов «после»</span></div>
+        <div class="row"><b>Берём</b><span>Блок на пейвол Charisly, если его нет [?]</span></div>
+        <div class="row"><b>Проверим</b><span>A/B пейвола, конверсия пейвол → оплата</span></div>
+      </div>
     </div>
-    <div class="metric"><span class="lbl">Метрика — стоимость покупки (CPA)</span><span class="val">базы нет</span><span class="to">→</span><span class="val">B дешевле A на [?]%</span></div>
   </div>
 </section>
 
 <footer>
-  <p>Источник рекламы: Tyver API, объявления Meta, показывавшиеся 04.11–04.12.2026 (октябрь — 05.10–03.11.2026), по домену воронки; разбор — по 100 объявлениям с наибольшим охватом. Число объявлений — креативы, не бюджет. «Новое» — путь воронки, которого не было в октябрьской выдаче (сверено только для memoryOS и CognitiveGrowth: на остальных ключ Tyver истёк во время сбора). Даты «с …» — первый показ в ноябрьском окне.</p>
-  <p>Воронка memoryOS /hp открыта 04.12.2026. Метрики своих продуктов — PostHog, 01–03.12.2026, МСК, тестовые исключены. [?] — не знаем, уточнить.</p>
+  <p>Реклама: Tyver API, объявления Meta, показывавшиеся 04.11–04.12.2026 (октябрь — 05.10–03.11.2026; сравнение есть только для memoryOS и CognitiveGrowth), по домену воронки, разбор — 100 объявлений с наибольшим охватом.</p>
+  <p>Воронки пройдены 04.12.2026 автоматическим браузером (iPhone, en-US, тестовая почта): CognitiveGrowth /brain-iq-start и Bitesy /en/comp-charisma — до пейвола, без оплаты; memoryOS /hp и MyIQ — только первый экран. Ответы выбирались не осмысленно, поэтому ветвления могут отличаться. FoxIQ — по разбору воронки 22.10.2026.</p>
+  <p>[?] — не знаем, уточнить.</p>
 </footer>
 </main>
 </body>

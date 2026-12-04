@@ -14,8 +14,44 @@ button{border:0;cursor:pointer;font:inherit}
 section{display:none}section.on{display:block}
 iframe{display:none;width:100%;border:0;background:#fff;height:calc(100vh - 130px)}iframe.on{display:block}
 </style></head><body>
-<header><h1>Задачи 5–7 · итоги <small>04.12.2026 · каждая вкладка — отдельный отчёт</small></h1><nav><button class="t on" data-t="5">Задача 5 · 3 гипотезы по своим приложениям</button><button class="t" data-t="6">Задача 6 · Воронка FoxIQ против Azora и наших, 2 гипотезы</button><button class="t" data-t="7">Задача 7 · 2 гипотезы по конкурентам</button></nav></header>
-<section id="t5" class="on"><div class="sub"><button class="s on" data-s="5-0">Rememblo: мини-тест памяти перед email</button><button class="s" data-s="5-1">Rememblo: триальная версия</button><button class="s" data-s="5-2">Charisly: письмо ушедшим</button></div><iframe class="f on" id="f5-0" srcdoc="&lt;!doctype html&gt;
+<header><h1>Задачи 5–7 · итоги <small>04.12.2026 · первая вкладка — ваши решения, дальше отчёты слуг</small></h1><nav><button class="t on" data-t="0">Решения на 04.12</button><button class="t" data-t="5">Задача 5 · 3 гипотезы по своим приложениям</button><button class="t" data-t="6">Задача 6 · Воронка FoxIQ против Azora и наших, 2 гипотезы</button><button class="t" data-t="7">Задача 7 · 2 гипотезы по конкурентам</button></nav></header>
+<section id="t0" class="on"><style>
+.dec{max-width:980px;margin:18px auto;padding:0 18px 40px}
+.dec .sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.dec .k{flex:1;min-width:150px;background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:12px 14px}
+.dec .k b{display:block;font-size:26px}.dec .k span{font-size:13px;color:#6b7385}
+.dec h2{font-size:15px;margin:22px 0 8px;color:#4a5263}
+.dec .row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3e6ec;border-radius:10px;padding:11px 14px;margin-bottom:8px}
+.dec .chip{flex:0 0 118px;text-align:center;font-size:12px;font-weight:600;border-radius:999px;padding:4px 8px}
+.go{background:#dff5e6;color:#1e7a3c}.bl{background:#dfe7ff;color:#2f5bea}.no{background:#f1f2f5;color:#6b7385}.q{background:#fff2d6;color:#9a6400}
+.dec .row div{font-size:14px;line-height:1.45}.dec .row small{color:#6b7385}
+.dec a{color:#2f5bea}
+</style>
+<div class="dec">
+<div class="sum">
+ <div class="k"><b style="color:#1e7a3c">1</b><span>в работу — задача Даше</span></div>
+ <div class="k"><b style="color:#2f5bea">3</b><span>в бэклог «Гипотезы и тесты»</span></div>
+ <div class="k"><b style="color:#6b7385">2</b><span>не заводим</span></div>
+ <div class="k"><b style="color:#9a6400">3</b><span>открыто: решить или дать доступ</span></div>
+</div>
+
+<h2>Задача 5 · свои приложения</h2>
+<div class="row"><span class="chip go">Задача Даше</span><div><b>Rememblo: триальная версия воронки.</b> Две копии memory-plan — колесо и выбор триала, как у Nalumi. Триал $1 на 7 дней, после — $49.99 / 169 999 COP / ¥7 999 за 4 недели. Суммы триала в песо и йенах подтверждает Никита. Срок 09.12.<br><small><a href="https://app.clickup.com/t/1249d35w3hw" target="_blank">задача Даше</a> · <a href="https://app.clickup.com/t/1249d35vzhy" target="_blank">карточка гипотезы</a> · в отчёте ниже цены триала Azora (~3 299 COP, ~159 JPY) — только ориентир, не решение</small></div></div>
+<div class="row"><span class="chip bl">Бэклог</span><div><b>Rememblo: мини-тест памяти перед email.</b> Запускать после триала — та же воронка.<br><small><a href="https://app.clickup.com/t/1249d35w1ca" target="_blank">карточка</a></small></div></div>
+<div class="row"><span class="chip no">Не заводим</span><div><b>Charisly: письмо ушедшим.</b> У Charisly почти нет трафика — вернуться, когда пойдёт.</div></div>
+<div class="row"><span class="chip no">Поправка</span><div><b>Rememblo: ноль оплат.</b> Ошибка toUpperCase оплате не мешает — ваш тест es-CO 04.12 прошёл. Вероятная причина — цена без триала.</div></div>
+
+<h2>Задача 6 · FoxIQ против Azora</h2>
+<div class="row"><span class="chip bl">Бэклог</span><div><b>FoxIQ: экраны отказа оплаты по причине.</b><br><small><a href="https://app.clickup.com/t/1249d35w1cb" target="_blank">карточка</a></small></div></div>
+<div class="row"><span class="chip no">Не заводим</span><div><b>FoxIQ: разовый апсейл.</b> Вы не уверены в гипотезе.</div></div>
+<div class="row"><span class="chip q">Решение за вами</span><div><b>Колумбия: якорь цены (зачёркнутая цена и цена продления на пейволе).</b> Карточку пока не заводили.</div></div>
+<div class="row"><span class="chip q">Подумать</span><div><b>Цена для испаноязычных в США.</b> В триальной воронке FoxIQ люди из США с испанским браузером видят и платят 3 299 COP.</div></div>
+
+<h2>Задача 7 · конкуренты</h2>
+<div class="row"><span class="chip bl">Бэклог</span><div><b>Advela: креатив и первый экран под нишу.</b><br><small><a href="https://app.clickup.com/t/1249d35w1cc" target="_blank">карточка</a></small></div></div>
+<div class="row"><span class="chip q">Ждёт доступа</span><div><b>Сравнение конкурентов FoxIQ, Rememblo, Charisly.</b> Вы смотрите приложения, слуга — воронки и рекламу в Tyver. Слуга ждёт ваш ключ Tyver и разрешение на 5 сайтов (окна подтверждения в его чате).</div></div>
+</div>
+</section><section id="t5" class=""><div class="sub"><button class="s on" data-s="5-0">Rememblo: мини-тест памяти · бэклог</button><button class="s" data-s="5-1">Rememblo: триал · задача Даше</button><button class="s" data-s="5-2">Charisly: письмо ушедшим · отложено</button></div><iframe class="f on" id="f5-0" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ru&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -480,7 +516,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 &lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;
-"></iframe></section><section id="t6" class=""><div class="sub"><button class="s on" data-s="6-0">FoxIQ против Azora и наших воронок</button><button class="s" data-s="6-1">Дополнение: Колумбия (es-CO)</button></div><iframe class="f on" id="f6-0" srcdoc="&lt;!doctype html&gt;
+"></iframe></section><section id="t6" class=""><div class="sub"><button class="s on" data-s="6-0">FoxIQ против Azora · экраны отказа в бэклоге, апсейл нет</button><button class="s" data-s="6-1">Колумбия (es-CO) · решение за вами</button></div><iframe class="f on" id="f6-0" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ru&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;

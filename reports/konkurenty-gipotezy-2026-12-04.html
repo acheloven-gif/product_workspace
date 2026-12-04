@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гипотезы из конкурентов</title>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--text:#1c1c1e;--muted:#6d6d72;--line:#e3e3df;--accent:#2563eb;--accent-soft:#e8efff;--good:#15803d;--warn:#b45309;--warn-soft:#fff4e5;--bar:#c7d6fb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c1f;--text:#ececef;--muted:#9b9ba3;--line:#2d2d32;--accent:#7aa7ff;--accent-soft:#1d2a44;--good:#4ade80;--warn:#fbbf24;--warn-soft:#3a2c12;--bar:#2f4d8a}}
+:root[data-theme="dark"]{--bg:#121214;--card:#1c1c1f;--text:#ececef;--muted:#9b9ba3;--line:#2d2d32;--accent:#7aa7ff;--accent-soft:#1d2a44;--good:#4ade80;--warn:#fbbf24;--warn-soft:#3a2c12;--bar:#2f4d8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+.hyp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 20px}
+.hyp-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px}
+.num{background:var(--accent);color:#fff;border-radius:999px;width:28px;height:28px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.hyp-head h2{font-size:18px;margin:0;flex:1 1 300px}
+.tag{font-size:12px;border-radius:999px;padding:3px 10px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.col{border:1px solid var(--line);border-radius:12px;padding:12px}
+.col h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.col ul{margin:0;padding-left:18px}
+.col li{margin:3px 0}
+.arrow{color:var(--accent);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.stat{background:var(--accent-soft);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:20px;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+.bars{display:grid;gap:6px;margin-top:6px}
+.bar-row{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px;font-size:12px}
+.bar{height:16px;border-radius:4px;background:var(--bar);position:relative}
+.bar i{position:absolute;right:6px;top:0;font-style:normal;font-size:11px;line-height:16px;color:var(--text)}
+.metric{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:14px;border-radius:12px;background:var(--accent-soft)}
+.metric .lbl{font-size:13px;color:var(--muted);flex:1 1 100%}
+.metric .val{font-size:26px;font-weight:700}
+.metric .val.q{color:var(--warn)}
+.metric .to{font-size:22px;color:var(--accent)}
+.metric .note{font-size:12px;color:var(--muted);flex:1 1 100%}
+.pending{border:2px dashed var(--line);border-radius:14px;padding:18px;color:var(--muted);text-align:center}
+footer{margin-top:24px;font-size:12px;color:var(--muted)}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Гипотезы из анализа конкурентов</h1>
+<p class="sub">План до 04.12, пункт 7 · Наталья · 04.12.2026</p>
+
+<section class="hyp">
+  <div class="hyp-head">
+    <div class="num">1</div>
+    <h2>Advela: креативы и первый экран под профессию</h2>
+    <span class="tag">конкурент: Tixu</span>
+    <span class="tag warn">бэклог · после запуска базовой воронки</span>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <h3>Что поменялось у конкурента</h3>
+      <div class="stats">
+        <div class="stat"><b>30 556</b><span>объявлений за 30 дней</span></div>
+        <div class="stat"><b>12 147</b><span>из них на США (~40%)</span></div>
+        <div class="stat"><b>1</b><span>рекламодатель в выдаче</span></div>
+        <div class="stat"><b>41–84 тыс.</b><span>охват топ-объявлений</span></div>
+      </div>
+      <ul>
+        <li>Серия «Claude certification for [профессия]»</li>
+        <li>Отдельный креатив на каждую профессию</li>
+      </ul>
+      <div class="bars" aria-label="Дней в показе по профессиям">
+        <div class="bar-row"><span>Строители</span><div class="bar" style="width:100%"><i>16 дн · 84 тыс.</i></div></div>
+        <div class="bar-row"><span>Архитекторы</span><div class="bar" style="width:75%"><i>12 дн · 41 тыс.</i></div></div>
+        <div class="bar-row"><span>QA-инженеры</span><div class="bar" style="width:38%"><i>6 дн</i></div></div>
+        <div class="bar-row"><span>Бухгалтеры</span><div class="bar" style="width:19%"><i>3 дн · 49 тыс.</i></div></div>
+      </div>
+    </div>
+    <div class="col">
+      <h3>Что берём</h3>
+      <ul>
+        <li>Креатив под нишу бизнеса: рестораны, салоны, магазины одежды <span class="arrow">[?]</span></li>
+        <li>Первый экран воронки под ту же нишу</li>
+        <li>Экран «Отрасль» в квизе заполнен заранее</li>
+        <li>Примеры в воронке и приложении под нишу</li>
+        <li>Квиз не сокращаем</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Как проверим</h3>
+      <ul>
+        <li><b>A</b> — базовая ai-admaker-2, общий заход</li>
+        <li><b>B</b> — та же воронка, заход под 2–3 ниши</li>
+        <li>Отдельные кампании, равный бюджет <span class="arrow">[?]</span></li>
+        <li>Старт — после 1-й недели трафика</li>
+        <li>Пейвол в A и B одинаковый</li>
+        <li>Защитные: отмены в 1-й час, возвраты, продления</li>
+        <li>Решение о запуске — Дима</li>
+      </ul>
+    </div>
+  </div>
+  <div class="metric">
+    <span class="lbl">Метрика — стоимость покупки (CPA)</span>
+    <span class="val q">базы нет</span>
+    <span class="to">→</span>
+    <span class="val">B дешевле A на [?]%</span>
+    <span class="note">База — первая неделя трафика Advela. Выборка и срок считаем от неё (α = 0,05, мощность 80%).</span>
+  </div>
+</section>
+
+<section class="pending">
+  <b>Гипотеза 2</b> — добавится после выбора источника
+</section>
+
+<footer>
+  <p>Гипотеза 1: Tyver, точная фраза «claude certificate», объявления 27.10–26.11.2026; США — фильтр Country = United States. Число объявлений — креативы, не бюджет. Пейвол Tixu пройден 26.11.2026: 4 недели $19,99 → $39,99.</p>
+  <p>[?] — не знаем, уточнить до запуска.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fast Cleaner — Воронки</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0a0a0f; color: #e5e5e7; padding: 20px; line-height: 1.6;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 {
+    text-align: center; font-size: 2em; margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .subtitle { text-align: center; color: #888; margin-bottom: 40px; font-size: 0.95em; }
+  .funnel {
+    background: #14141a; border-radius: 16px; padding: 28px; margin-bottom: 30px;
+    border: 1px solid #2a2a35;
+  }
+  .funnel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
+  .funnel-title { font-size: 1.5em; color: #fff; font-weight: 700; }
+  .funnel-badge {
+    background: linear-gradient(135deg, #667eea, #764ba2); color: white;
+    padding: 6px 14px; border-radius: 20px; font-size: 0.85em; font-weight: 600;
+  }
+  .funnel-desc {
+    background: #1c1c24; padding: 14px 18px; border-radius: 10px; margin-bottom: 24px;
+    color: #b0b0b8; font-size: 0.95em; border-left: 3px solid #667eea;
+  }
+  .funnel-desc strong { color: #fff; }
+  .screens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  .screen-card { background: #1c1c24; border-radius: 12px; padding: 18px; border: 1px solid #2a2a35; }
+  .screen-num {
+    display: inline-block; background: #2a2a35; color: #667eea; padding: 3px 10px;
+    border-radius: 12px; font-size: 0.8em; font-weight: 700; margin-bottom: 10px;
+  }
+  .screen-name { font-size: 1.15em; color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .sees-label { font-size: 0.8em; color: #ffb347; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .flow-note { font-size: 0.8em; color: #6bb5ff; margin-bottom: 10px; font-style: italic; }
+
+  .ph { width: 240px; margin: 0 auto 16px; background: #000; border: 3px solid #333; border-radius: 28px; padding: 6px; }
+  .ps { background: #0a0a0a; border-radius: 22px; overflow: hidden; min-height: 420px; display: flex; flex-direction: column; }
+  .ps.light { background: #f2f2f7; }
+  .sb { display: flex; justify-content: space-between; padding: 8px 14px 4px; font-size: 10px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .ps.light .sb { color: #000; }
+  .sc { flex: 1; padding: 10px; }
+  .banner-red {
+    background: linear-gradient(135deg, #8b0000, #4a0000); border-radius: 12px;
+    padding: 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  }
+  .banner-blue {
+    background: linear-gradient(135deg, #102040, #1a3d6d); border-radius: 12px;
+    padding: 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  }
+  .shield {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #fff;
+  }
+  .shield.red { background: #ff3b30; }
+  .shield.green { background: #34c759; }
+  .banner-red h4, .banner-blue h4 { color: #fff; font-size: 12px; line-height: 1.2; }
+  .banner-red p, .banner-blue p { color: #ff9999; font-size: 9px; }
+  .banner-blue p { color: #99bbff; }
+  .sec-title { color: #999; font-size: 9px; font-weight: 700; margin: 8px 0 6px; }
+  .row {
+    background: #1a1a1a; border-radius: 9px; padding: 7px 9px;
+    display: flex; align-items: center; gap: 8px; margin-bottom: 5px;
+  }
+  .ps.light .row { background: #fff; }
+  .ric { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+  .rname { flex: 1; min-width: 0; }
+  .rname b { color: #fff; font-size: 10px; display: block; }
+  .ps.light .rname b { color: #000; }
+  .rname span { color: #888; font-size: 8px; }
+  .bdg { padding: 2px 7px; border-radius: 8px; font-size: 8px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .bdg.red { background: #ff3b30; } .bdg.orange { background: #ff9500; }
+  .bdg.purple { background: #af52de; } .bdg.green { background: #34c759; }
+  .pbar { height: 5px; background: #1a1a1a; border-radius: 3px; overflow: hidden; margin: 8px 0 4px; }
+  .pbar i { display: block; height: 100%; background: linear-gradient(90deg,#34c759,#30d158); border-radius: 3px; }
+  .mini { color: #777; font-size: 8px; text-align: center; margin-bottom: 8px; }
+  .btn { border-radius: 11px; padding: 11px; text-align: center; font-size: 11px; font-weight: 800; margin-top: 8px; letter-spacing: .3px; }
+  .btn.red { background: #ff3b30; color: #fff; }
+  .btn.green { background: #34c759; color: #000; }
+  .btn.grad { background: linear-gradient(90deg,#007aff,#34c759); color: #fff; }
+  .big-shield { width: 74px; height: 74px; margin: 8px auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 34px; color: #fff; }
+  .big-shield.green { background: radial-gradient(circle,#34c759,#14502a); box-shadow: 0 0 24px rgba(52,199,89,.4); }
+  .big-shield.red { background: radial-gradient(circle,#ff3b30,#5c1010); box-shadow: 0 0 24px rgba(255,59,48,.4); }
+  .h1c { color: #fff; text-align: center; font-size: 15px; font-weight: 800; }
+  .h2c { color: #888; text-align: center; font-size: 9px; margin-bottom: 10px; }
+  .ring { width: 96px; height: 96px; margin: 10px auto; border-radius: 50%; background: conic-gradient(#34c759 0 240deg, #1a1a1a 240deg); display: flex; align-items: center; justify-content: center; position: relative; }
+  .ring::before { content:''; position: absolute; width: 76px; height: 76px; background: #0a0a0a; border-radius: 50%; }
+  .ring b { position: relative; color: #fff; font-size: 20px; }
+  .ring small { position: relative; display: block; color: #888; font-size: 8px; text-align: center; }
+  .ring.dark::before { background: #000; }
+  .ring.dark b { color: #000; }
+  .ring.dark small { color: #666; }
+  .log { color: #6bff6b; font-size: 8px; font-family: monospace; padding: 2px 0; }
+  .log.red { color: #ff6b6b; }
+  .log.orange { color: #ffb347; }
+  .notif {
+    background: #1e1e24; border-radius: 10px; padding: 10px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px; border-left: 3px solid #ff3b30;
+  }
+  .notif .ico { font-size: 18px; }
+  .notif b { color: #fff; font-size: 10px; display: block; }
+  .notif span { color: #888; font-size: 8px; }
+  .notif .time { color: #666; font-size: 8px; margin-left: auto; }
+
+  .cmp-head {
+    text-align: center; padding: 8px 10px 4px;
+    color: #fff; font-size: 11px; font-weight: 800;
+  }
+  .cmp-head small { display: block; color: #888; font-size: 7px; font-weight: 600; margin-top: 2px; }
+  .cmp-cols { display: flex; flex: 1; }
+  .cmp-half { flex: 1; padding: 6px 5px; min-width: 0; }
+  .cmp-half.bad { background: #160808; }
+  .cmp-half.good { background: #081608; }
+  .cmp-divider { width: 1px; background: #3a3a45; flex-shrink: 0; }
+  .cmp-label {
+    text-align: center; font-size: 6.5px; font-weight: 800;
+    padding: 3px 4px; border-radius: 5px; margin-bottom: 6px;
+    text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .cmp-label.bad { background: #3d1010; color: #ff6b6b; }
+  .cmp-label.good { background: #14502a; color: #6bff6b; }
+  .crow {
+    display: flex; align-items: center; gap: 4px;
+    background: #1e1e24; border-radius: 6px; padding: 4px 5px; margin-bottom: 4px;
+  }
+  .cmp-half.good .crow { background: #12241a; }
+  .crow .ci { width: 13px; height: 13px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 8px; flex-shrink: 0; }
+  .crow.bad .ci { background: #3d1010; }
+  .crow.good .ci { background: #14502a; }
+  .crow .cn { flex: 1; min-width: 0; color: #ddd; font-size: 6.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .crow .cs { font-size: 5.5px; font-weight: 800; padding: 1px 4px; border-radius: 4px; flex-shrink: 0; color: #fff; }
+  .crow.bad .cs { background: #ff3b30; }
+  .crow.good .cs { background: #34c759; }
+  .cmp-foot {
+    text-align: center; font-size: 6.5px; font-weight: 700;
+    padding: 4px 2px 2px;
+  }
+  .cmp-foot.bad { color: #ff6b6b; }
+  .cmp-foot.good { color: #6bff6b; }
+  .cmp-btn {
+    margin: 6px 8px 10px; background: #34c759; color: #000;
+    border-radius: 10px; padding: 9px; text-align: center;
+    font-size: 9.5px; font-weight: 800; letter-spacing: .3px;
+  }
+
+  .iosnav { padding: 6px 12px 2px; }
+  .iosnav .back { color: #007aff; font-size: 10px; }
+  .iosnav .ttl { color: #000; font-size: 13px; font-weight: 800; text-align: center; margin-top: -12px; }
+  .card-l { background: #fff; border-radius: 11px; padding: 11px; margin-bottom: 8px; }
+  .card-l h5 { color: #000; font-size: 11px; }
+  .card-l .sub { color: #666; font-size: 9px; margin: 2px 0 8px; }
+
+  @media (max-width: 768px) { h1 { font-size: 1.5em; } .funnel { padding: 18px; } .screens-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎯 Fast Cleaner — Воронки</h1>
+  <div class="subtitle">Воронка 1: Вирусы и защита · Воронка 2: Память</div>
+
+  <!-- ВОРОНКА 1 -->
+  <div class="funnel">
+    <div class="funnel-header">
+      <div class="funnel-title">🛡️ Воронка 1: Вирусы и защита</div>
+      <div class="funnel-badge">Линейный flow · 5 экранов</div>
+    </div>
+    <div class="funnel-desc">
+      <strong>Логика:</strong> линейный сценарий без ветвлений. Пользователь проходит все экраны по порядку. Финальный экран — сравнение двух состояний в одном телефоне (слева / справа), кнопка ведёт в App Store.
+    </div>
+
+    <div class="screens-grid">
+
+      <!-- 1.1 -->
+      <div class="screen-card">
+        <div class="screen-num">1.1</div>
+        <div class="screen-name">Найдены угрозы (вход)</div>
+        <div class="flow-note">Первый экран воронки — пользователь попадает сюда из рекламы / пуша</div>
+        <div class="sees-label">👤 Что видит пользователь</div>
+        <div class="ph"><div class="ps"><div class="sb"><span>9:41</span><span>5G ▮</span></div><div class="sc">
+          <div class="banner-red"><div class="shield red">!</div><div><h4>Security threats detected</h4><p>Your device may be at risk</p></div></div>
+          <div class="sec-title">Quick scan results</div>
+          <div class="row"><div class="ric" style="background:#3d1010">⚠</div><div class="rname"><b>Multiple threats found</b><span>System vulnerabilities detected</span></div><div class="bdg red">!</div></div>
+          <div class="row"><div class="ric" style="background:#3d2510">⚠</div><div class="rname"><b>Privacy risks</b><span>App permissions need review</span></div><div class="bdg orange">!</div></div>
+          <div class="row"><div class="ric" style="background:#25103d">⚠</div><div class="rname"><b>Outdated protection</b><span>Security settings require attention</span></div><div class="bdg purple">!</div></div>
+          <div class="pbar"><i style="width:100%"></i></div><div class="mini">✓ Quick scan complete</div>
+          <div class="btn red">Run Detailed Scan</div>
+        </div></div></div>
+      </div>
+
+      <!-- 1.2 -->
+      <div class="screen-card">
+        <div class="screen-num">1.2</div>
+        <div class="screen-name">Уведомление: телефон взломан + утечки паролей</div>
+        <div class="flow-note">После клика на «Run Detailed Scan»</div>
+        <div class="sees-label">👤 Что видит пользователь</div>
+        <div class="ph"><div class="ps"><div class="sb"><span>9:41</span><span>5G ▮</span></div><div class="sc">
+          <div class="notif"><div class="ico">⚠️</div><div><b>Security Alert</b><span>Fast Cleaner · now</span></div><div class="time">now</div></div>
+          <div class="banner-blue"><div class="shield red">✕</div><div><h4>Your device has been compromised</h4><p>20 problems found</p></div></div>
+          <div class="sec-title">Critical issues</div>
+          <div class="row"><div class="ric" style="background:#3d1010">🔑</div><div class="rname"><b>Passwords leaked</b><span>3 accounts in data breaches</span></div><div class="bdg red">3</div></div>
+          <div class="row"><div class="ric" style="background:#3d1010">📍</div><div class="rname"><b>Find My: Disabled</b><span>Device can't be located</span></div><div class="bdg red">OFF</div></div>
+          <div class="row"><div class="ric" style="background:#3d2510">🛡</div><div class="rname"><b>iOS outdated</b><span>2 versions behind</span></div><div class="bdg orange">!</div></div>
+          <div class="row"><div class="ric" style="background:#3d1010">🔓</div><div class="rname"><b>No passcode</b><span>Anyone can access your phone</span></div><div class="bdg red">!</div></div>
+          <div class="btn red">Protect Your Device</div>
+        </div></div></div>
+      </div>
+
+      <!-- 1.3 -->
+      <div class="screen-card">
+        <div class="screen-num">1.3</div>
+        <div class="screen-name">Анимация сканирования</div>
+        <div class="flow-note">После клика на «Protect Your Device»</div>
+        <div class="sees-label">👤 Что видит пользователь</div>
+        <div class="ph"><div class="ps"><div class="sb"><span>9:41</span><span>5G ▮</span></div><div class="sc">
+          <div class="h1c">Detailed Scan</div>
+          <div class="h2c">Checking your device deeply...</div>
+          <div class="ring"><div style="position:relative;text-align:center"><b>67%</b><small>Scanning</small></div></div>
+          <div class="log">› System version... ✓</div>
+          <div class="log">› Passcode status... ✓</div>
+          <div class="log">› Face ID / Touch ID... ✓</div>
+          <div class="log">› App permissions... ✓</div>
+          <div class="log">› Data breaches... ✓</div>
+          <div class="log">› Storage analysis... ✓</div>
+          <div class="pbar"><i style="width:67%"></i></div>
+          <div class="mini">12 of 18 checks done</div>
+        </div></div></div>
+      </div>
+
+      <!-- 1.4 -->
+      <div class="screen-card">
+        <div class="screen-num">1.4</div>
+        <div class="screen-name">Итог: найдено N угроз</div>
+        <div class="flow-note">После завершения сканирования</div>
+        <div class="sees-label">👤 Что видит пользователь</div>
+        <div class="ph"><div class="ps"><div class="sb"><span>9:41</span><span>5G ▮</span></div><div class="sc">
+          <div class="big-shield red">!</div>
+          <div class="h1c" style="color:#ff6b6b">Scan Complete</div>
+          <div class="h2c">39 security issues found</div>
+          <div class="row"><div class="ric" style="background:#3d1010">🔴</div><div class="rname"><b>Critical</b><span>11 issues</span></div><div class="bdg red">11</div></div>
+          <div class="row"><div class="ric" style="background:#3d2510">🟠</div><div class="rname"><b>Warning</b><span>14 issues</span></div><div class="bdg orange">14</div></div>
+          <div class="row"><div class="ric" style="background:#25103d">🟡</div><div class="rname"><b>Info</b><span>14 issues</span></div><div class="bdg purple">14</div></div>
+          <div class="pbar"><i style="width:100%"></i></div>
+          <div class="mini">✓ All 18 checks complete</div>
+          <div class="btn red">Remove Now</div>
+        </div></div></div>
+      </div>
+
+      <!-- 1.5 — сравнение слева / справа -->
+      <div class="screen-card">
+        <div class="screen-num">1.5</div>
+        <div class="screen-name">Сравнение: Без защиты vs С защитой → App Store</div>
+        <div class="flow-note">Финальный экран. Один телефон: слева — без защиты, справа — с защитой. Кнопка ведёт в App Store.</div>
+        <div class="sees-label">👤 Что видит пользователь</div>
+        <div class="ph"><div class="ps" style="min-height:440px"><div class="sb"><span>9:41</span><span>5G ▮</span></div>
+          <div class="cmp-head">Choose your plan<small>Protection fixes all 39 issues</small></div>
+          <div class="cmp-cols">
+            <div class="cmp-half bad">
+              <div class="cmp-label bad">✕ Without Protection</div>
+              <div class="crow bad"><div class="ci">🛡</div><div class="cn">Antivirus</div><div class="cs">OFF</div></div>
+              <div class="crow bad"><div class="ci">🌐</div><div class="cn">WebShield</div><div class="cs">OFF</div></div>
+              <div class="crow bad"><div class="ci">🔑</div><div class="cn">Passwords</div><div class="cs">OFF</div></div>
+              <div class="crow bad"><div class="ci">🗑</div><div class="cn">Auto Clean</div><div class="cs">OFF</div></div>
+              <div class="cmp-foot bad">⚠ 39 issues<br>remain unfixed</div>
+            </div>
+            <div class="cmp-divider"></div>
+            <div class="cmp-half good">
+              <div class="cmp-label good">✓ With Protection</div>
+              <div class="crow good"><div class="ci">🛡</div><div class="cn">Antivirus</div><div class="cs">ON</div></div>
+              <div class="crow good"><div class="ci">🌐</div><div class="cn">WebShield</div><div class="cs">ON</div></div>
+              <div class="crow good"><div class="ci">🔑</div><div class="cn">Passwords</div><div class="cs">ON</div></div>
+              <div class="crow good"><div class="ci">🗑</div><div class="cn">Auto Clean</div><div class="cs">ON</div></div>
+              <div class="cmp-foot good">✓ All 39 issues<br>fixed &amp; secured</div>
+            </div>
+          </div>
+          <div class="cmp-btn">Get Full Protection</div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ВОРОНКА 2 -->
+  <div class="funnel">
+    <div class="funnel-header">
+      <div class="funnel-title">💾 Воронка 2: Память</div>
+      <div class="funnel-badge">Линейный flow · 2 экрана</div>
+    </div>
+    <div class="funnel-desc">
+      <strong>Логика:</strong> сканирование → анализ памяти → Clean Now → App Store.
+    </div>
+
+    <div class="screens-grid">
+
+      <!-- 2.1 -->
+      <div class="screen-card">
+        <div class="screen-num">2.1</div>
+        <div class="screen-name">Сканирование устройства</div>
+        <div class="flow-note">Начальный экран воронки — анимация сканирования</div>
+        <div class="sees-label">👤 Что видит пользователь</div>
+        <div class="ph"><div class="ps"><div class="sb"><span>9:41</span><span>5G ▮</span></div><div class="sc">
+          <div class="h1c">iPhone Storage</div>
+          <div class="h2c">100.08 GB of 128 GB used</div>
+          <div class="pbar" style="height:8px;margin:10px 0"><i style="width:78%;background:linear-gradient(90deg,#ff3b30,#ff9500)"></i></div>
+          <div style="display:flex;justify-content:space-around;margin:10px 0">
+            <div style="text-align:center"><div style="width:12px;height:12px;background:#007aff;border-radius:3px;margin:0 auto 4px"></div><span style="font-size:7px;color:#888">Photos</span></div>
+            <div style="text-align:center"><div style="width:12px;height:12px;background:#ff9500;border-radius:3px;margin:0 auto 4px"></div><span style="font-size:7px;color:#888">Apps</span></div>
+            <div style="text-align:center"><div style="width:12px;height:12px;background:#af52de;border-radius:3px;margin:0 auto 4px"></div><span style="font-size:7px;color:#888">iCloud Drive</span></div>
+            <div style="text-align:center"><div style="width:12px;height:12px;background:#555;border-radius:3px;margin:0 auto 4px"></div><span style="font-size:7px;color:#888">System Data</span></div>
+          </div>
+          <div class="ring" style="margin:14px auto"><div style="position:relative;text-align:center"><b style="font-size:16px">⚙</b><small>Scanning for issues...</small></div></div>
+          <div class="log">› Analyzing storage...</div>
+          <div class="log">› Checking photos library...</div>
+          <div class="log red">› App "Photos" — error 78978hd</div>
+          <div class="log red">› App "Photos" — error stw2856</div>
+          <div class="log red">› App "Photos" — error 87134ab</div>
+        </div></div></div>
+      </div>
+
+      <!-- 2.2 -->
+      <div class="screen-card">
+        <div class="screen-num">2.2</div>
+        <div class="screen-name">Storage Analysis → App Store</div>
+        <div class="flow-note">После завершения сканирования. Кнопка «Clean Now» → App Store.</div>
+        <div class="sees-label">👤 Что видит пользователь</div>
+        <div class="ph"><div class="ps light"><div class="sb"><span>9:41</span><span>▮ 5G</span></div>
+          <div class="iosnav"><div class="back">‹ Storage</div><div class="ttl">Storage Analysis</div></div>
+          <div class="sc">
+            <div class="card-l" style="text-align:center;padding:20px">
+              <div class="ring dark" style="width:120px;height:120px;background:conic-gradient(#ff9500 0 200deg,#007aff 200deg 290deg,#af52de 290deg 330deg,#999 330deg);margin:0 auto 10px"><div style="position:relative;text-align:center"><b style="font-size:16px">45.2 GB</b><small style="color:#666">used</small></div></div>
+            </div>
+            <div class="row"><div class="ric" style="background:#ffe9f0">📸</div><div class="rname"><b>Photos & Videos</b></div><div class="bdg red">Large</div><span style="color:#666;font-size:9px">45.2 GB</span></div>
+            <div class="row"><div class="ric" style="background:#e8f5e9">💬</div><div class="rname"><b>Messages</b></div><span style="color:#666;font-size:9px">12.4 GB</span></div>
+            <div class="row"><div class="ric" style="background:#fff3e0">🌐</div><div class="rname"><b>Browsers</b></div><span style="color:#666;font-size:9px">8.1 GB</span></div>
+            <div class="row"><div class="ric" style="background:#1a1a1a;color:#1db954">♪</div><div class="rname"><b>Music</b></div><span style="color:#666;font-size:9px">5.6 GB</span></div>
+            <div class="btn grad">Clean Now</div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charisly: письмо ушедшим</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#6b7280;--line:#e5e7eb;--acc:#4f46e5;--acc2:#a5b4fc;--ok:#059669;--warn:#b45309;--q:#fef3c7;--qink:#92400e}
+@media (prefers-color-scheme:dark){:root{--bg:#12141a;--card:#1b1e26;--ink:#e8eaf0;--muted:#9aa1ad;--line:#2b2f3a;--acc:#818cf8;--acc2:#3f467a;--ok:#34d399;--warn:#fbbf24;--q:#3a2f12;--qink:#fcd34d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.kv{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv .k{font-size:12px;color:var(--muted)}
+.kv .v{font-size:15px;font-weight:600;margin-top:2px}
+.q{display:inline-block;background:var(--q);color:var(--qink);border-radius:6px;padding:0 6px;font-size:12px;font-weight:600;margin-left:4px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ab div{border-radius:10px;padding:12px;border:1px solid var(--line)}
+.ab b{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.funnel .row{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;margin:8px 0}
+.funnel .lbl{font-size:13px}
+.bar{height:26px;border-radius:6px;background:var(--acc);min-width:3px}
+.bar.light{background:var(--acc2)}
+.num{font-weight:700;text-align:right}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.stat{text-align:center;border:1px solid var(--line);border-radius:10px;padding:14px 8px}
+.stat .big{font-size:26px;font-weight:700}
+.stat .s{font-size:12px;color:var(--muted)}
+.arrow{color:var(--acc)}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:90px 1fr 80px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.step .who{font-weight:600}
+.step .t{text-align:right;font-weight:600}
+.win{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.win div{border-radius:10px;padding:10px;border:1px solid var(--line);font-size:13px}
+.win b{display:block;margin-bottom:2px}
+.g{color:var(--ok)}.y{color:var(--muted)}.r{color:var(--warn)}
+.foot{font-size:12px;color:var(--muted);line-height:1.5}
+.foot p{margin:4px 0}
+@media (max-width:560px){.ab,.win{grid-template-columns:1fr}.funnel .row{grid-template-columns:110px 1fr 54px}.step{grid-template-columns:70px 1fr 64px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Charisly: письмо тем, кто оставил почту и не купил</h1>
+<div class="sub">Гипотеза к старту трафика · 04.12.2026 · статус: черновик, ждёт согласования</div>
+
+<div class="card">
+<h2>Гипотеза</h2>
+<div class="ab">
+<div><b>A — контроль</b>Письма нет (как сейчас)</div>
+<div><b>B — тест</b>Через 24 ч одно письмо «Your charisma plan is ready»: автовход, бесплатный урок 1 и анализ речи</div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="kv"><div class="k">Где</div><div class="v">f.charisly.app → письмо Brevo → web.charisly.app</div></div>
+<div class="kv"><div class="k">На кого</div><div class="v">Оставили почту, не купили за 24 ч</div></div>
+<div class="kv"><div class="k">Метод</div><div class="v">A/B 50/50 по почте, внутри каждой группы пейвола</div></div>
+<div class="kv"><div class="k">Страны</div><div class="v">Как у трафика Димы <span class="q">[?]</span></div></div>
+<div class="kv"><div class="k">Запуск</div><div class="v">С первым днём трафика <span class="q">[?]</span></div></div>
+<div class="kv"><div class="k">Ведёт тест</div><div class="v">Наташа</div></div>
+</div>
+</div>
+
+<div class="card funnel">
+<h2>Ориентир: то же письмо у Minutka (try_free)</h2>
+<div class="row"><div class="lbl">Оставили почту, не купили</div><div class="bar" style="width:100%"></div><div class="num">453</div></div>
+<div class="row"><div class="lbl">Пришли в приложение по письму</div><div class="bar" style="width:2.6%"></div><div class="num">12</div></div>
+<div class="row"><div class="lbl">Прошли урок</div><div class="bar light" style="width:1.8%"></div><div class="num">8</div></div>
+<div class="row"><div class="lbl">Нажали «купить»</div><div class="bar light" style="width:.5%"></div><div class="num">2</div></div>
+<div class="row"><div class="lbl">Купили</div><div class="bar light" style="width:0;min-width:0"></div><div class="num">0</div></div>
+<div class="note">2,6% ушедших вернулись по письму, две трети из них прошли урок, покупок нет. Это ориентир, а не база: у Charisly трафика ещё не было, у Minutka другие ниша и гео.</div>
+</div>
+
+<div class="card">
+<h2>Метрика и выборка</h2>
+<div class="grid">
+<div class="stat"><div class="s">Купили за 7 дней после ухода</div><div class="big">0,5% <span class="arrow">→</span> 1,5%</div><div class="s">база <span class="q">[?]</span> · цель +1 п.п. <span class="q">[?]</span></div></div>
+<div class="stat"><div class="s">Пришли в приложение по письму</div><div class="big">~3%</div><div class="s">промежуточная, ориентир Minutka</div></div>
+<div class="stat"><div class="s">Нужно на группу</div><div class="big">~1 550</div><div class="s">всего ~3 100 ушедших · α 0,05, мощность 80%</div></div>
+<div class="stat"><div class="s">Срок набора</div><div class="big"><span class="q">[?]</span></div><div class="s">считаем после первых дней трафика</div></div>
+</div>
+<div class="note">Защитные метрики: отписки и жалобы на спам (Brevo), возвраты и споры, отмены до первого продления.</div>
+</div>
+
+<div class="card">
+<h2>Готовность к запуску · ~2–3 рабочих дня от «да»</h2>
+<div class="steps">
+<div class="step"><div class="who">Коля</div><div>Триггер «почта есть, оплаты нет 24 ч», ссылка автовхода, бесплатный урок 1 и анализ речи (сейчас без подписки сразу пейволл)</div><div class="t">1–2 дня <span class="q">[?]</span></div></div>
+<div class="step"><div class="who">Даня</div><div>Шаблон письма в Brevo (письма Charisly уже идут через Brevo)</div><div class="t">0,5 дня <span class="q">[?]</span></div></div>
+<div class="step"><div class="who">Максим</div><div>Проверка: письмо, вход, урок, пейволл</div><div class="t">0,5 дня</div></div>
+</div>
+<div class="note">Чтобы письмо включилось с первым днём трафика, задачи нужно поставить до даты старта у Димы <span class="q">[?]</span>.</div>
+</div>
+
+<div class="card">
+<h2>Решение по итогам</h2>
+<div class="win">
+<div><b class="g">B выше значимо</b>Письмо всем, затем тест второго письма</div>
+<div><b class="y">Без разницы</b>Оставить, если нет вреда по защитным метрикам; проверить скидку вместо урока</div>
+<div><b class="r">Хуже</b>Выключить</div>
+</div>
+<div class="note">Не пересекается: сплит трёх пейволов Никиты (делим внутри групп пейвола); экраны отказа оплаты Даши (до покупки).</div>
+</div>
+
+<div class="foot">
+<p><b>Источник:</b> PostHog (ph.app-inkfolio-reader.pro), проект minutka_ff и приложение minutka.</p>
+<p><b>Период:</b> почта оставлена 12.11–23.11.2026; переходы по письму 13.11–24.11.2026 (UTC). После 24.11 метка try_free в PostHog не встречается: письма перестали уходить или теряется метка <span class="q">[?]</span>.</p>
+<p><b>Как считали:</b> люди по email. «Оставили почту» — funnel_email_submit (458) минус funnel_purchase_success (5), без f.rememblo.com, utm_campaign 88888888 и {campaignid}. «Пришли по письму» — события с utm_campaign = try_free; «прошли урок» — lesson_complete; «нажали купить» — in_app_purchase_click; «купили» — subscription_started и funnel_purchase_success. Исключены тестовые адреса (eevakenn, адреса с «+», test, gox-media, tarasova). Сколько писем отправлено — только в Brevo, в PostHog не видно.</p>
+<p><b>Выборка:</b> рассчитана для 0,5% → 1,5%, двусторонний тест, α = 0,05, мощность 80%. База 0,5% — допущение, своей базы у Charisly нет.</p>
+</div>
+</div>
+</body>
+</html>

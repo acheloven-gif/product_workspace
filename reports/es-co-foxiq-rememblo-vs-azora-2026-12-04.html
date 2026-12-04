@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колумбия: старт оплаты</title>
+<style>
+:root{
+  --bg:#f7f6f3;--card:#ffffff;--ink:#1d1f24;--muted:#6a6f7a;--line:#e4e1da;
+  --az:#5b6ee1;--fox:#e8743b;--rem:#2a9d8f;--bad:#c4423b;--ok:#2f8f4e;--warn:#b7791f;
+  --chip-v:#e6f4ea;--chip-p:#fff4e0;--chip-n:#eceff3;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15171b;--card:#1e2127;--ink:#eceae5;--muted:#9aa0ab;--line:#2e323a;
+  --az:#8193f0;--fox:#f08c56;--rem:#4fc1b3;--bad:#e46a63;--ok:#5cc07c;--warn:#e0a84a;
+  --chip-v:#1f3a28;--chip-p:#3d321c;--chip-n:#2a2f37;}}
+:root[data-theme="dark"]{
+  --bg:#15171b;--card:#1e2127;--ink:#eceae5;--muted:#9aa0ab;--line:#2e323a;
+  --az:#8193f0;--fox:#f08c56;--rem:#4fc1b3;--bad:#e46a63;--ok:#5cc07c;--warn:#e0a84a;
+  --chip-v:#1f3a28;--chip-p:#3d321c;--chip-n:#2a2f37;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:18px;margin:32px 0 10px}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:28px;line-height:1.1}
+.kpi span{color:var(--muted);font-size:13px}
+.lead{font-size:16px;margin:8px 0 0}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.v{background:var(--chip-v)}.p{background:var(--chip-p)}.n{background:var(--chip-n)}
+.bars .row{display:grid;grid-template-columns:200px 1fr 92px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.bars .track{background:var(--line);border-radius:6px;height:18px;position:relative;overflow:hidden}
+.bars .fill{height:100%;border-radius:6px}
+.bars .num{text-align:right;font-variant-numeric:tabular-nums}
+.bars .grp{font-size:12px;color:var(--muted);margin:14px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.az{background:var(--az)}.fox{background:var(--fox)}.rem{background:var(--rem)}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+td.hl{font-weight:700}
+.scroll{overflow-x:auto}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mock{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.mock h3{margin:0 0 8px;font-size:14px}
+.mock .tag{font-size:12px;color:var(--muted);margin-bottom:8px}
+.price{font-size:20px;font-weight:700}
+.old{text-decoration:line-through;color:var(--muted);font-weight:400;font-size:15px;margin-right:6px}
+.save{display:inline-block;background:var(--ok);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:6px}
+.badge-bad{display:inline-block;background:#efeafe;color:#6f48e8;font-size:12px;font-weight:700;border-radius:6px;padding:2px 6px}
+.line{font-size:13px;margin:4px 0}
+.diff{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.diff:last-child{border-bottom:0}
+.diff .i{font-weight:700;color:var(--muted)}
+.diff p{margin:2px 0;font-size:13px;color:var(--muted)}
+.hyp{border-left:4px solid var(--fox)}
+.hyp dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:0;font-size:14px}
+.hyp dt{color:var(--muted)}
+.hyp dd{margin:0}
+.foot{font-size:12px;color:var(--muted)}
+.foot li{margin:3px 0}
+@media (max-width:600px){
+  .bars .row{grid-template-columns:120px 1fr 72px}
+  .hyp dl{grid-template-columns:1fr}
+  .hyp dt{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Колумбия (es-CO): почему не начинают оплату</h1>
+<div class="sub">FoxIQ и Rememblo против Azora · PostHog, 15.11–04.12.2026, UTC · люди (person_id) · без app.funnelfox.com и тестовых utm_campaign</div>
+
+<div class="kpis" style="margin-top:16px">
+  <div class="kpi"><b style="color:var(--az)">15,7%</b><span>Azora es-CO: окно оплаты → начали оплату (1373 / 8773)</span></div>
+  <div class="kpi"><b style="color:var(--fox)">4,5%</b><span>FoxIQ es-CO: то же (8 / 177)</span></div>
+  <div class="kpi"><b style="color:var(--rem)">1 / 29</b><span>Rememblo es-CO, без тестовой оплаты 04.12</span></div>
+  <div class="kpi"><b style="color:var(--fox)">28%</b><span>FoxIQ en-US (IQ-воронка): то же (218 / 775)</span></div>
+</div>
+<p class="lead"><span class="chip v">Видно</span>Цена триала та же (3 299 COP), продление у FoxIQ даже дешевле Azora, перевод чистый. Отличается подача цены: у Azora и у FoxIQ en-US есть зачёркнутая цена и «экономия 96–98%», а у FoxIQ es-CO на карточке плана ярким бейджем стоит «LUEGO $98.999 COP/MES».</p>
+
+<h2>1. Окно оплаты → начали оплату</h2>
+<div class="card bars">
+  <div class="grp">es-CO</div>
+  <div class="row"><span>Azora · palm-week</span><div class="track"><div class="fill az" style="width:48%"></div></div><span class="num">24,0% · 353/1471</span></div>
+  <div class="row"><span>Azora · soulmate</span><div class="track"><div class="fill az" style="width:33.8%"></div></div><span class="num">16,9% · 446/2639</span></div>
+  <div class="row"><span>Azora · palm-month</span><div class="track"><div class="fill az" style="width:25.8%"></div></div><span class="num">12,9% · 502/3883</span></div>
+  <div class="row"><span>FoxIQ · memory-plan-trial</span><div class="track"><div class="fill fox" style="width:9.2%"></div></div><span class="num">4,6% · 6/130</span></div>
+  <div class="row"><span>FoxIQ · IQ-воронки</span><div class="track"><div class="fill fox" style="width:22.2%"></div></div><span class="num">2 из 18</span></div>
+  <div class="row"><span>FoxIQ · memory-plan-split</span><div class="track"><div class="fill fox" style="width:0.5%"></div></div><span class="num">0 из 29</span></div>
+  <div class="row"><span>Rememblo · memory-plan</span><div class="track"><div class="fill rem" style="width:6.9%"></div></div><span class="num">1 из 29*</span></div>
+  <div class="grp">en-US, для сравнения</div>
+  <div class="row"><span>FoxIQ · IQ-воронки</span><div class="track"><div class="fill fox" style="width:56.2%"></div></div><span class="num">28,1% · 218/775</span></div>
+  <div class="row"><span>Azora · soulmate</span><div class="track"><div class="fill az" style="width:92.4%"></div></div><span class="num">46,2% · 181/392</span></div>
+  <div class="row"><span>Azora · palm-week</span><div class="track"><div class="fill az" style="width:70%"></div></div><span class="num">35,0% · 36/103</span></div>
+  <div class="foot" style="margin-top:8px">Шкала 0–50%. * Rememblo: 2 начала и 1 оплата, из них 1 начало и 1 оплата 04.12 с Android — по всей видимости, тестовая оплата Наташи (<span class="chip p">Предположение</span>); без неё 1 начало, 0 оплат.</div>
+</div>
+<p><span class="chip v">Видно</span>FoxIQ en-US собирает 28% на том же шаге: продукт и техника оплаты не мешают. Просадка именно в колумбийской memory-воронке. Даже у самой слабой воронки Azora (palm-month, без колеса) — 12,9%, почти втрое больше.</p>
+
+<h2>2. Шаги воронки, es-CO</h2>
+<div class="card scroll">
+<table>
+<tr><th>Воронка</th><th>Старт</th><th>Email</th><th>Пейволл</th><th>Окно оплаты</th><th>Начали оплату</th><th>Оплатили</th><th>Старт→email</th><th>Окно→начали</th></tr>
+<tr><td>Azora · soulmate</td><td>9 930</td><td>4 128</td><td>2 765</td><td>2 639</td><td>446</td><td>162</td><td>42%</td><td class="hl">16,9%</td></tr>
+<tr><td>Azora · palm-week</td><td>4 723</td><td>2 062</td><td>1 483</td><td>1 471</td><td>353</td><td>153</td><td>44%</td><td class="hl">24,0%</td></tr>
+<tr><td>Azora · palm-month</td><td>18 120</td><td>4 012</td><td>3 936</td><td>3 883</td><td>502</td><td>165</td><td>22%</td><td class="hl">12,9%</td></tr>
+<tr><td>FoxIQ · memory (trial + split)</td><td>1 141</td><td>167</td><td>163</td><td>159</td><td>6</td><td>1</td><td>15%</td><td class="hl">3,8%</td></tr>
+<tr><td>FoxIQ · IQ-воронки</td><td>69</td><td>20</td><td>19</td><td>18</td><td>2</td><td>0</td><td>29%</td><td class="hl">2/18</td></tr>
+<tr><td>Rememblo · memory-plan</td><td>122</td><td>31</td><td>31</td><td>30</td><td>2*</td><td>1*</td><td>25%</td><td class="hl">2/30</td></tr>
+</table>
+</div>
+<p><span class="chip v">Видно</span>Окно оплаты открывается вместе с пейволлом (пейволл ≈ окно у всех): люди видят цену и не нажимают Google Pay или Apple Pay. Второе отличие — старт → email: у memory-воронки 15% против 42–44% у Azora (квиз 39 экранов). Это отдельная тема, на старт оплаты она не влияет.</p>
+
+<h2>3. Что видит человек на пейволле</h2>
+<div class="cmp">
+  <div class="mock">
+    <h3 style="color:var(--az)">Azora · soulmate (16,9%)</h3>
+    <div class="tag">перед пейволлом: колесо → «Desbloqueaste… por <s>$165.099</s> $3.299 COP»</div>
+    <div class="line">«Tu oferta de retrato: ¡$3.299 COP! Termina en 09:59»</div>
+    <div class="line">Total a pagar:</div>
+    <div class="price"><span class="old">$165.099 COP</span>$3.299 COP<span class="save">Ahorras 98%</span></div>
+    <div class="line" style="color:var(--muted)">продление 165 099 COP/мес — мелким текстом</div>
+  </div>
+  <div class="mock">
+    <h3 style="color:var(--fox)">FoxIQ en-US · test-iq (28%)</h3>
+    <div class="tag">перед пейволлом: «Your IQ score is ready!»</div>
+    <div class="line">«97% discount reserved for: 09:59»</div>
+    <div class="line">Total due:</div>
+    <div class="price"><span class="old">$29.99</span>$1<span class="save">You save 96%</span></div>
+    <div class="line" style="color:var(--muted)">$29.99/мес — в строке под ценой</div>
+  </div>
+  <div class="mock" style="border-color:var(--fox)">
+    <h3 style="color:var(--fox)">FoxIQ es-CO · memory-plan-trial (4,6%)</h3>
+    <div class="tag">перед пейволлом: «Tu plan personal de memoria está listo»</div>
+    <div class="line">«Oferta reservada por: 09:59» — без размера скидки</div>
+    <div class="line"><b>PRUEBA DE 7 DÍAS</b> · OFERTA ESPECIAL · «Cancela cuando quieras»</div>
+    <div class="price">$3.299 COP <span style="font-size:13px;font-weight:400">por 7 días</span></div>
+    <div class="line"><span class="badge-bad">LUEGO $98.999 COP/MES</span> — бейдж на карточке плана</div>
+    <div class="line" style="color:var(--muted)">зачёркнутой цены нет (oldPrice пустой), «Ahorras %» нет</div>
+  </div>
+</div>
+<p class="foot">Тексты взяты из опубликованных конфигураций воронок (ff-extract), а не со скриншотов. Расположение блоков на экране не проверено (<span class="chip n">Не знаем</span>): нужны скриншоты.</p>
+
+<h2>4. Отличия, которые могут объяснить 4,5% против 16%</h2>
+<div class="card">
+  <div class="diff"><span class="i">1</span><div><span class="chip v">Видно</span><b>Нет якоря цены.</b> У Azora (все три воронки) и у FoxIQ en-US рядом с ценой зачёркнутая цена и «Ahorras 93–98% / You save 96%». У FoxIQ es-CO и у Rememblo поле oldPrice пустое.<p>3 299 COP без якоря выглядит как обычная цена, а не как подарок.</p></div></div>
+  <div class="diff"><span class="i">2</span><div><span class="chip v">Видно</span><b>Цена продления — ярким бейджем на карточке плана.</b> «LUEGO $98.999 COP/MES» стоит рядом с ценой триала, а в поле главной цены написано «Cancela cuando quieras». У Azora продление только в тексте условий.<p>Первым в глаза бросается «98 999 в месяц». Условие в мелком тексте остаётся в обоих случаях.</p></div></div>
+  <div class="diff"><span class="i">3</span><div><span class="chip v">Видно</span><b>У Rememblo и FoxIQ memory-plan-split нет триала.</b> Платить нужно сразу 119 999 COP за 12 недель (есть планы 49 999 и 199 999 COP). Итог — 1 начало оплаты из 59 окон.<p>Это не формулировка, а другая цена сегодня (в 36 раз выше триала). Решение по цене — за Димой.</p></div></div>
+  <div class="diff"><span class="i">4</span><div><span class="chip p">Предположение</span><b>Покупают план, а не готовый результат.</b> Azora: «retrato está listo», «lectura completa». FoxIQ en-US: «IQ score is ready». FoxIQ es-CO: «plan… está listo» и «Invierte hoy en tu cerebro».<p>Готовый результат за 3 299 COP понятнее будущих тренировок. Без теста эффект от п. 1–2 не отделить.</p></div></div>
+  <div class="diff"><span class="i">5</span><div><span class="chip p">Предположение</span><b>Колесо со «скидкой» перед пейволлом</b> есть у soulmate и palm-week (16,9% и 24%), но нет у palm-month (12,9%).<p>Колесо добавляет, но и без него Azora втрое выше. Главное здесь, похоже, якорь (п. 1).</p></div></div>
+  <div class="diff"><span class="i">—</span><div><span class="chip v">Видно</span><b>Не причина:</b><p>цена триала (3 299 COP, как у Azora); продление (98 999 COP/мес у FoxIQ против 154–165 тыс. у Azora); способы оплаты (одинаковые); перевод (у FoxIQ и Rememblo нет английских кусков, а у Azora они есть, и она конвертит); техника (Наташа оплатила Rememblo es-CO на Android 04.12).</p></div></div>
+</div>
+
+<h2>5. Гипотеза</h2>
+<div class="card hyp">
+  <p style="margin:0 0 12px"><b>Если на пейволле FoxIQ es-CO показать цену триала как скидку от цены продления и убрать бейдж с ценой продления с карточки, то доля начавших оплату вырастет с 4,6% до 12%.</b></p>
+  <dl>
+    <dt>Где</dt><dd>FoxIQ memory-plan-trial, es-CO, экран paywall. Только он, остальные экраны не трогаем.</dd>
+    <dt>Что меняем</dt><dd>1) Карточка плана: oldPrice = «$98.999 COP» (зачёркнуто), цена — «$3.299 COP». Бейдж «LUEGO $98.999 COP/MES» → «AHORRAS 96%». В поле цены вместо «Cancela cuando quieras» — «por 7 días».<br>2) Таймер: «Oferta reservada por» → «Descuento del 96% reservado por».<br>3) Условие «Luego $98.999 COP cada mes» остаётся в тексте под кнопкой, как сейчас.</dd>
+    <dt>Метрика</dt><dd>Окно оплаты → начали оплату (люди): <b>4,6% (6/130, 25.11–03.12) → 12%</b>.</dd>
+    <dt>Защитные</dt><dd>Начали → оплатили (сейчас 1 из 6); отмена в первый час; возвраты и споры.</dd>
+    <dt>Метод</dt><dd>«До и после»: ~10 окон оплаты в день, A/B на 2×220 не набрать.</dd>
+    <dt>Сколько нужно</dt><dd>~220 окон оплаты после правки (α=0,05, мощность 80%, 4,6% → 12%) ≈ 3 недели при нынешнем потоке. Сток: 0 начал из первых 100 окон → заворачиваем раньше.</dd>
+    <dt>Победа</dt><dd>≥12% — правка переносится в Rememblo (вместе с решением по триалу) и другие es-CO воронки; 5–12% — добавляем колесо/экран «скидка открыта»; ≤5% — причина не в подаче цены, нужны скриншоты и записи сессий.</dd>
+    <dt>Не пересекается</dt><dd>T1–T3 идут в приложении FoxIQ на покупателях IQ-воронки (en). memory-plan-split (без триала) на время замера отключить или считать отдельно.</dd>
+  </dl>
+</div>
+
+<h2>Как считали</h2>
+<ul class="foot">
+  <li>PostHog (self-hosted, проект 1), события: funnel_start → funnel_email_submit → funnel_screen_open (screen_id = paywall / Paywall) → funnel_checkout_open → funnel_purchase_start → funnel_purchase_success. Люди (person_id), 15.11 00:00 – 04.12 21:00 UTC.</li>
+  <li>project = foxiq_ff / rememblo_ff / azora_ff; ff_locale = es-CO или en-US (страну брали по локали, $geoip не использовали); $host ≠ app.funnelfox.com; utm_campaign ≠ 88888888 и {campaignid}.</li>
+  <li>Группы Azora: soulmate-month-web, palm-reading-week-web, palm-reading-month-web (вместе с -gg, -tt, -3d). FoxIQ memory = memory-plan-trial + memory-plan-split; IQ = test-iq-word, test-iq-word-std.</li>
+  <li>Колонка «Пейволл» для Azora en-US здесь не приводится: экран Paywall там открывается и без окна оплаты, поэтому для en-US взяли только «окно → начали».</li>
+  <li>Тексты экранов — из опубликованных конфигураций (playbook/competitor-funnels/ff-extract.js, ссылки с ?ff-locale=es-CO). Колумбийские воронки — отдельные воронки с языком «es» (app.locale = es), испанский текст лежит прямо в JSON экранов.</li>
+  <li>Выборки FoxIQ es-CO и Rememblo малы (6 и 1–2 начала оплаты). Направление различия устойчиво, точная величина — нет.</li>
+</ul>
+
+</div>
+</body>
+</html>

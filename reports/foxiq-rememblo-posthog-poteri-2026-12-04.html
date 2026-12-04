@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoxIQ и Rememblo: где теряем людей — PostHog против Azora · 04.12.2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1d2433}
+main{max-width:1000px;margin:0 auto;padding:20px 18px 50px}
+h1{font-size:20px;margin:4px 0 6px}.sub{font-size:13px;color:#6b7385;margin:0 0 16px;line-height:1.45}
+h2{font-size:16px;margin:28px 0 10px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.k{flex:1;min-width:170px;background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:10px 14px}
+.k b{display:block;font-size:22px}.k span{font-size:12px;color:#6b7385;line-height:1.35;display:block}
+.bad b{color:#c2410c}.ok b{color:#1e7a3c}
+table{border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;margin:10px 0;font-size:13px;border:1px solid #e3e6ec;width:100%}
+th,td{padding:8px 11px;border-bottom:1px solid #eef0f4;text-align:left;vertical-align:top}th{background:#f7f8fa;color:#4a5263;font-weight:600}
+td.r{color:#c2410c;font-weight:600}td.g{color:#1e7a3c;font-weight:600}
+ul{margin:6px 0;padding-left:20px}li{font-size:14px;line-height:1.5;margin-bottom:5px}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;margin-right:6px;background:#eef0f4;color:#4a5263}
+.t-data{background:#dfe7ff;color:#2f5bea}.t-guess{background:#fff2d6;color:#9a6400}.t-unk{background:#f1f2f5;color:#6b7385}
+.box p{font-size:14px;line-height:1.5}.box{background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:12px 16px;margin:10px 0}
+.take{background:#fff;border:1px solid #cfe0ff;border-left:4px solid #2f5bea;border-radius:10px;padding:10px 16px;margin-top:14px}
+.take h3{margin:4px 0 8px;font-size:14px}
+.hyp{background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:12px 16px;margin:10px 0}
+.hyp h3{font-size:15px;margin:2px 0 6px}.hyp p{font-size:14px;line-height:1.5;margin:4px 0}
+.note{font-size:12.5px;color:#6b7385;line-height:1.45}
+a{color:#2f5bea}
+</style></head><body><main>
+<h1>FoxIQ и Rememblo: где теряем людей — PostHog против Azora</h1>
+<p class="sub">Сравнение наших воронок и приложений с Azora — у нас это единственный проект с большим объёмом. Остальные наши воронки (Minutka, Brainza, Robella, Charisly) за период почти не продают, ориентиром быть не могут. Воронку FoxIQ по шагам сегодня уже разобрали (<code>reports/foxiq-vs-azora-voronka-2026-12-04.md</code>). Здесь новое: что люди делают после оплаты, оплата на Android и воронки памяти.</p>
+
+<h2>Коротко</h2>
+<div class="kpis">
+ <div class="k ok"><b>15–17%</b><span>оплата с пейволла в IQ-воронках FoxIQ, у Azora 7–16%: сама воронка не слабое место</span></div>
+ <div class="k bad"><b>11% против 31%</b><span>покупателей возвращаются в приложение на 2–7-й день: FoxIQ против Azora</span></div>
+ <div class="k bad"><b>4 из 50</b><span>заплативших первое списание FoxIQ заходили в приложение на 2–7-й день (у Azora — 130 из 450)</span></div>
+ <div class="k bad"><b>4% против 28%</b><span>нажимают «оплатить» на пейволле: воронки памяти (Rememblo и FoxIQ) против IQ-воронок</span></div>
+</div>
+<ul>
+<li><b>FoxIQ теряет людей не в воронке, а после покупки.</b> Купили, забрали результат и сертификат, больше не возвращаются. У Azora человек получает повод вернуться почти каждый день (гороскоп, отчёт письмом, «ваш портрет готов»). У FoxIQ такого повода нет.</li>
+<li>Отсюда отмены в первый час (34% против 25%). А у тех, кто не отменил, первое списание часто не проходит из-за отказа банка (17% против 5%). Оба наблюдения — из сегодняшнего разбора.</li>
+<li><b>Android</b>: после Google Pay оплата проходит у 30% нажавших «оплатить», на iOS — у 68%. Это сторона платёжки.</li>
+<li><b>Воронки памяти</b> проблемные целиком. 96% людей на пейволле видят цену в песо (испанский браузер), поэтому почти никто не жмёт «оплатить». Плюс большие потери на первых двух экранах.</li>
+</ul>
+
+<h2>1. Сама воронка FoxIQ — на уровне лучшей воронки Azora</h2>
+<p class="note">PostHog, 25.11 00:00 – 05.12 00:00 МСК (24.11 21:00 – 04.12 21:00 UTC), люди. Исключены превью FunnelFox и тестовые метки. Оплата — только основная, без апсейлов.</p>
+<table><tr><th>Воронка</th><th>Старт</th><th>Пейволл</th><th>Оплатили</th><th>Оплата / пейволл</th></tr>
+<tr><td>FoxIQ iq-test-web-v1</td><td>729</td><td>352</td><td>58</td><td class="g">16,5%</td></tr>
+<tr><td>FoxIQ test-iq</td><td>446</td><td>183</td><td>28</td><td class="g">15,3%</td></tr>
+<tr><td>Azora soulmate-month-web</td><td>10 418</td><td>3 295</td><td>348</td><td>10,6%</td></tr>
+<tr><td>Azora palm-reading-week-web</td><td>8 818</td><td>1 691</td><td>265</td><td>15,7%</td></tr>
+<tr><td>Azora palm-reading-month-web</td><td>8 825</td><td>2 801</td><td>186</td><td>6,6%</td></tr>
+</table>
+<p class="note">По экранам IQ-воронки нет ни одного вопроса, где уходило бы аномально много. Больше всего теряем на первом экране (−21%, у Azora −36%), на экране почты (−24%) и на пейволле — это нормальные для ниши места.</p>
+
+<h2>2. Главная потеря FoxIQ — после покупки</h2>
+<p class="note">Когорта: все, кто начал триал 01.11–25.11 МСК (у всех прошло 7 дней триала). FoxIQ — <code>project = foxiq</code>, Azora — <code>web</code> (веб-приложение). Тестовые почты исключены. «Вернулся» — любое действие человека в приложении (события браузера) с 2-го по 7-й день после старта.</p>
+<table><tr><th></th><th>FoxIQ</th><th>Azora</th></tr>
+<tr><td>Начали триал</td><td>235</td><td>1 677</td></tr>
+<tr><td>Вернулись в приложение на 2–7-й день</td><td class="r">27 (11%)</td><td>514 (31%)</td></tr>
+<tr><td>Были в приложении 2+ разных дня</td><td class="r">7 (3%)</td><td>167 (10%)</td></tr>
+<tr><td>Отменили в первый час</td><td class="r">80 (34%)</td><td>417 (25%)</td></tr>
+<tr><td>Первое списание прошло</td><td>50 (21%)</td><td>450 (27%)</td></tr>
+<tr><td>…из них заходили в приложение на 2–7-й день</td><td class="r">4 из 50</td><td>130 из 450 (29%)</td></tr>
+<tr><td>Отказ банка на первом списании (из сегодняшнего разбора)</td><td class="r">17%</td><td>5%</td></tr>
+</table>
+<div class="box">
+<p><span class="tag t-data">Видно в данных</span>Что делают вернувшиеся на 2–7-й день. <b>Azora</b>: гороскоп (314 чел.), открывают отчёты (300), портрет второй половинки (192), гадания (181). <b>FoxIQ</b> (27 чел.): заходят (23), начинают игру (8), а 7–8 человек приходят, чтобы отменить подписку.</p>
+<p><span class="tag t-data">Видно в данных</span>Что Azora шлёт покупателю в первую неделю: письмо с портретом (323 чел.), «ваш портрет готов» (195), «вернитесь в чат» (111). По ссылкам из писем с отчётом вернулись 162 человека (10% когорты). У FoxIQ письма есть (сценарии A, B, C, M, N), но по ссылкам на 2–7-й день вернулись 7 человек (3%).</p>
+<p><span class="tag t-data">Видно в данных</span>У Azora есть письма тем, кто ушёл. За 25.11–04.12 они вернули 22 подписки — 2,5% всех стартов, почти все письмом №3 по хиромантии. У FoxIQ таких писем нет.</p>
+<p><span class="tag t-guess">Предположение</span>FoxIQ продаёт разовый результат (IQ и сертификат), и после него приложению нечего предложить на завтра. Отсюда отмены в первый час. А первое списание проходит у людей, которые просто забыли отменить: в приложение они не заходят. Таких ждут возвраты и споры по оплате (к деньгам — Катя, Primer).</p>
+<p><span class="tag t-unk">Не знаем</span>Сколько из 50 заплативших потом попросили возврат или открыли спор — по PostHog виден один возврат; деньги смотреть в Primer.</p>
+</div>
+
+<h2>3. Android: оплата ломается после Google Pay</h2>
+<table><tr><th>IQ-воронки FoxIQ, 25.11–04.12</th><th>iOS</th><th>Android</th></tr>
+<tr><td>Пейволл → оплатили</td><td>425 → 73 (17%)</td><td>109 → 13 (12%)</td></tr>
+<tr><td>Нажали «оплатить» → оплатили</td><td>107 → 73 (68%)</td><td class="r">43 → 13 (30%)</td></tr>
+<tr><td>Кошелёк: открыли → подтвердили</td><td>Apple Pay: 102 → 92</td><td class="r">Google Pay: 41 → 27</td></tr><tr><td>Отказ оплаты (все способы)</td><td>29 чел.</td><td class="r">17 чел.</td></tr>
+<tr><td>Azora, нажали «оплатить» → оплатили</td><td>52%</td><td>38%</td></tr></table>
+<p class="note"><span class="tag t-data">Видно в данных</span>На Android человек подтверждает Google Pay, а оплата всё равно не проходит. У Azora на Android тоже хуже, но не так сильно. Android — 17% трафика FoxIQ. <span class="tag t-guess">Предположение</span>Отказ банка или настройки Google Pay у платёжки — к Кате и Диме, вместе с отказами на первом списании.</p>
+
+<h2>4. Воронки памяти: Rememblo и memory-plan на FoxIQ</h2>
+<table><tr><th>25.11–04.12</th><th>Rememblo memory-plan</th><th>FoxIQ memory-plan-trial</th><th>FoxIQ memory-plan-split</th><th>IQ-воронки FoxIQ</th></tr>
+<tr><td>Старт → экран возраста</td><td>206 → 149 (72%)</td><td>1007 → 807 (80%)</td><td colspan="1">—</td><td>729 → 578 (79%), до 1-го вопроса</td></tr>
+<tr><td>Возраст → следующий экран</td><td class="r">149 → 95 (64%)</td><td class="r">807 → 580 (72%)</td><td>—</td><td>у Azora на экране возраста 89%</td></tr>
+<tr><td>Дальше квиз до почты</td><td>95 → 52 (55%)</td><td>580 → 263 (45%)</td><td>—</td><td>—</td></tr>
+<tr><td>Пейволл</td><td>41</td><td>137</td><td>31</td><td>535</td></tr>
+<tr><td>Нажали «оплатить»</td><td class="r">3 (7%)</td><td class="r">6 (4%)</td><td class="r">0</td><td class="g">150 (28%)</td></tr>
+<tr><td>Оплатили</td><td>1</td><td>1</td><td>0</td><td>86</td></tr>
+<tr><td>Пейволл в песо (es-CO)</td><td>31 из 41</td><td>133 из 137</td><td>30 из 31</td><td>—</td></tr></table>
+<ul>
+<li><span class="tag t-data">Видно в данных</span><b>Цена.</b> Почти весь трафик с испанским браузером видит цену в колумбийских песо (известно с утра). «Оплатить» жмут в 4–7 раз реже, чем в IQ-воронках. Это уже в работе: задача на триал $1 для Rememblo.</li>
+<li><span class="tag t-data">Видно в данных</span><b>Первые два экрана.</b> Больше всего людей уходит до вопроса о поле: Rememblo теряет 54% стартов, memory-plan-trial — 42%. Вопросы квиза дальше теряют людей ровно.</li>
+<li><span class="tag t-data">Видно в данных</span><b>Англоязычный трафик 02.12</b> (источник int3) почти весь бросил на экране возраста: memory-plan-split 66 → 6, memory-plan-trial 64 → 5. 52 из них — без браузера в данных. <span class="tag t-guess">Предположение</span>Это некачественный трафик (боты или автоклики), а не поломка экрана: испанский трафик на том же экране проходит в 80%. Показать Диме.</li>
+<li><span class="tag t-data">Видно в данных</span>Ошибка <code>toUpperCase</code> на пейволле есть у 35 из 41 человека в Rememblo и у 29 из 31 в memory-plan-split. Доля нажавших «оплатить» с ошибкой и без неё одинаково низкая, так что оплату, судя по всему, она не ломает. Но срабатывает почти на каждом пейволле — Даше стоит посмотреть, когда будет делать триал.</li>
+</ul>
+
+<h2>5. Что можно улучшить</h2>
+<p class="note">Кандидаты в гипотезы. Карточки не заведены — нужно ваше «да». Апсейлы не предлагаю (вы их не заводите).</p>
+<div class="hyp"><h3>1. FoxIQ: подробный отчёт письмом на 2-й день</h3>
+<p><b>Зачем.</b> На 2–7-й день возвращаются 11% покупателей FoxIQ против 31% у Azora. У Azora главный повод вернуться — отчёт, который приходит письмом позже («ваш портрет готов»). По ссылкам из таких писем вернулись 10% когорты.</p>
+<p><b>Суть.</b> Сейчас всё отдаём сразу. Будет: сразу IQ и сертификат, а «подробный когнитивный профиль: сильные стороны и план на 7 дней» — письмом через ~24 часа, со ссылкой в приложение.</p>
+<p><b>Метрика.</b> Доля вернувшихся на 2–7-й день: сейчас 11% (01.11–25.11), цель 20%. <b>Защитные</b>: отмена в первый час, первое списание. Можно в паре с уже заведённым письмом B «одно действие».</p></div>
+<div class="hyp"><h3>2. FoxIQ: ежедневное задание вместо разового результата</h3>
+<p><b>Зачем.</b> На 2–7-й день у Azora больше всего людей приходят за гороскопом (314 из 514 вернувшихся) — это повод зайти каждый день. У FoxIQ стрик (<code>streak_day</code>) за неделю был у 7 человек.</p>
+<p><b>Суть.</b> «Задача дня на 2 минуты» в приложении и короткое письмо утром со ссылкой на неё. <b>Метрика</b>: были в приложении 2+ дня — сейчас 3%, цель 8%. Тяжелее первой гипотезы: нужна разработка.</p></div>
+<div class="hyp"><h3>3. FoxIQ: письма отменившим триал</h3>
+<p><b>Зачем.</b> Триал отменяют 52% (122 из 235). У Azora письма ушедшим вернули 22 подписки за 10 дней — 2,5% всех стартов. У FoxIQ их нет.</p>
+<p><b>Суть.</b> 2–3 письма тем, кто отменил триал, со скидкой (как в воронке отмены: год за $39.99). <b>Метрика</b>: повторные старты от писем, цель 2% стартов. Это экономика — согласовать с Катей.</p></div>
+<div class="box"><b>Уже в работе или не воронка:</b>
+<ul>
+<li>экраны отказа оплаты по причине (спасаем 7% против 16,5% у Azora) — <a href="https://app.clickup.com/t/1249d35w1cb" target="_blank">карточка в бэклоге</a>;</li>
+<li>отказ банка на первом списании (17% против 5%) и отказы Google Pay на Android — Катя и Дима, платёжка;</li>
+<li>Rememblo: триал $1 вместо цены в песо — <a href="https://app.clickup.com/t/1249d35w3hw" target="_blank">задача Даше</a>;</li>
+<li>трафик int3 на англоязычных воронках памяти — показать Диме.</li>
+</ul></div>
+
+<h2>Как считали</h2>
+<p class="note">PostHog (свой сервер), всё время в UTC, в тексте — по Москве. Воронки: <code>foxiq_ff</code>, <code>rememblo_ff</code>, <code>azora_ff</code>, 25.11–04.12 МСК, люди (<code>person_id</code>). Исключены превью <code>app.funnelfox.com</code> и метки <code>88888888</code> / <code>{campaignid}</code>. Шаги считаются как люди на экране, без строгой последовательности. Приложения: когорта стартов триала 01.11–25.11 МСК, тестовые почты исключены фильтром из <code>playbook/posthog.md</code> (к Azora применён тот же). «Вернулся» — событие браузерной библиотеки (<code>$lib = web</code>), кроме служебных (<code>$…</code>), с 24-го часа по 7-й день после старта. У части покупателей FoxIQ две персоны (автовход), поэтому возвраты FoxIQ могут быть немного занижены [?]. Деньги и возвраты в PostHog не видны — сверять в Primer.</p>
+</main></body></html>

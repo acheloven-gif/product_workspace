@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Еженедельный отчёт Наташи по своим задачам</title>
+<style>
+:root{--bg:#fff5ee;--card:#fffdfb;--ink:#3a2a26;--mut:#8b6f65;--line:#f4d9cb;--acc:#e48a6c;--acc2:#fde3d6;--ok:#5f9c7a;--warn:#c9922f;--crit:#c9604f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:30px 18px 60px}
+h1{font-size:23px;margin:0 0 4px;color:#7a3f2c}
+.sub{color:var(--mut);margin:0 0 20px;font-size:13.5px}
+input[name=wk]{position:absolute;opacity:0;pointer-events:none}
+.tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.tabs label{padding:8px 18px;border:1px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer;font-weight:600;font-size:14px;color:var(--mut);box-shadow:0 1px 0 #f4d9cb}
+#w1:checked~.tabs label[for=w1],
+#w2:checked~.tabs label[for=w2],
+#w3:checked~.tabs label[for=w3],
+#w4:checked~.tabs label[for=w4],
+#w5:checked~.tabs label[for=w5],
+#w6:checked~.tabs label[for=w6],
+#w7:checked~.tabs label[for=w7],
+#w8:checked~.tabs label[for=w8]{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 2px 8px #e48a6c55}
+.panel{display:none}
+#w1:checked~.panels .p1,
+#w2:checked~.panels .p2,
+#w3:checked~.panels .p3,
+#w4:checked~.panels .p4,
+#w5:checked~.panels .p5,
+#w6:checked~.panels .p6,
+#w7:checked~.panels .p7,
+#w8:checked~.panels .p8{display:block}
+.app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;box-shadow:0 2px 10px #f4d9cb66}
+.app h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--acc2);color:#b25a3f}
+.chip.ok{background:#e4f3ea;color:var(--ok)}.chip.warn{background:#fcf1d6;color:var(--warn)}.chip.crit{background:#fbe5e2;color:var(--crit)}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:14px 0 4px}
+ul{margin:4px 0 0;padding-left:20px}li{margin:3px 0}
+p{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin:14px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#fdebe1;font-weight:600;color:#7a3f2c}
+a{color:#b25a3f;text-decoration:underline;text-decoration-color:#f4d9cb}a:hover{color:#7a3f2c}
+.top{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:16px;padding:14px 20px;margin:0 0 14px;box-shadow:0 2px 10px #f4d9cb66}
+.chart{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0 10px;background:#fffaf6}
+.ct{font-weight:600;font-size:13.5px;margin:0 0 8px;color:#7a3f2c}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px}
+.bl{flex:0 0 150px;color:var(--ink)}
+.bt{flex:1 1 auto;height:14px;background:#fdebe1;border-radius:999px;overflow:hidden;min-width:60px}
+.bt i{display:block;height:100%;border-radius:999px}
+i.cur{background:var(--acc)}i.prev{background:#f3c3ad}i.crit{background:var(--crit)}
+i.hatch{background-image:repeating-linear-gradient(45deg,transparent 0 3px,#ffffff88 3px 6px)}
+.bv{flex:0 0 150px;color:var(--mut);font-size:12.5px}
+.pair{margin:8px 0}.pl{font-size:13px;margin:0 0 2px}
+.leg{display:flex;gap:14px;font-size:12.5px;color:var(--mut);margin:0 0 6px}.leg i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.cn{font-size:12.5px;color:var(--mut);margin:6px 0 0}
+@media(max-width:560px){.bl{flex-basis:100%}.bar{flex-wrap:wrap}.bv{flex-basis:auto}}
+</style></head><body><div class="wrap">
+<h1>Еженедельный отчёт по моим задачам</h1>
+<p class="sub">Наташа. Только то, что делала я, с 14.10. Новая неделя добавляется отдельной вкладкой справа.</p>
+
+<input type="radio" name="wk" id="w1"><input type="radio" name="wk" id="w2"><input type="radio" name="wk" id="w3"><input type="radio" name="wk" id="w4"><input type="radio" name="wk" id="w5"><input type="radio" name="wk" id="w6"><input type="radio" name="wk" id="w7"><input type="radio" name="wk" id="w8" checked="">
+<div class="tabs"><label for="w1">12–18.10</label><label for="w2">19–25.10</label><label for="w3">26.10–01.11</label><label for="w4">02–08.11</label><label for="w5">09–15.11</label><label for="w6">16–22.11</label><label for="w7">23–29.11</label><label for="w8">30.11–06.12</label></div>
+
+<div class="panels">
+
+<div class="panel p1">
+<div class="app"><h2>Charisly <span class="chip">12–18.10</span></h2><h3>Что сделано</h3><ul><li>14.10: сделала скринкаст приложения конкурента (RiseGuide) и начала <a href="https://app.clickup.com/t/1249d35g3w4" target="_blank">формальное ТЗ на приложение Charisly</a>.</li><li>15.10: исправила ТЗ по замечаниям Кати и завела у себя в списке задачу с полным ТЗ: <a href="https://app.clickup.com/t/1249d35gb2w" target="_blank">Charisly — веб-приложение для прокачки харизмы</a> (таб-бар, онбординг, пейволл, уроки, тренажёры).</li><li>16.10: завела задачу на разработку в «Запуске продукта», приложила ТЗ и скринкаст конкурента: <a href="https://app.clickup.com/t/1249d35gtky" target="_blank">Charisly — веб-приложение (разработка)</a>.</li><li>16.10: дописала в ТЗ блок 2 «Сценарий после воронки» (вход по мэджик линку, первая практика, первый урок, экран завершения), отправила Кате на проверку.</li></ul></div>
+<div class="app"><h2>Инструменты <span class="chip">12–18.10</span></h2><h3>Что сделано</h3><ul><li>14–16.10: настроила ClickUp и Claude под продуктовую работу (рабочий журнал, чаты по направлениям): <a href="https://app.clickup.com/t/1249d35g3yw" target="_blank">Настроить Claude для продуктовой работы</a>.</li></ul></div>
+<div class="app"><h2>Исследования <span class="chip">12–18.10</span></h2><h3>Что сделано</h3><ul><li>15.10: начала анализ идеи контроллера экранного времени, смотрела воронки конкурентов.</li><li>16.10: разобрала выгрузки Facebook, включая выгрузку №9 от 10.10: отобрала кандидатов по тирам гео и вертикалям, отчёт в комментариях к задаче <a href="https://app.clickup.com/t/1249d35gtqp" target="_blank">Анализ выгрузок Facebook: выбрать приложения и ниши для следующих тестов</a>.</li></ul></div>
+<p class="note">Составлено по моим ежедневным отчётам Кате, сообщениям и задачам в ClickUp. Ссылки ведут на задачи. Метрики и тесты в этот отчёт не вошли.</p>
+</div>
+
+<div class="panel p2">
+<div class="app"><h2>Charisly <span class="chip">19–25.10</span></h2><h3>Что сделано</h3><ul><li>19.10: исправила блок 2 «Сценарий после воронки» по замечаниям Кати в <a href="https://app.clickup.com/t/1249d35gb2w" target="_blank">ТЗ Charisly</a> и перенесла его в <a href="https://app.clickup.com/t/1249d35gtky" target="_blank">задачу на разработку</a> Коле. Спросила Колю про пуши.</li><li>21.10: воронка и отмена готовы и протестированы, цены и гайды на апсейлы подготовлены. Связку воронки с приложением и апсейлы переназначила с Дани на Колю.</li></ul></div>
+<div class="app"><h2>memoryOS-клон <span class="chip">19–25.10</span></h2><h3>Что сделано</h3><ul><li>20.10: разобрала конкурента, написала <a href="https://app.clickup.com/t/1249d35hn53" target="_blank">memoryOS: черновик ТЗ</a> под веб.</li><li>21.10: внесла правки Кати в ТЗ, завела карточку проекта с чек-листами <a href="https://app.clickup.com/t/1249d35huw5" target="_blank">memoryOS-клон — тренировка памяти</a> (по задаче <a href="https://app.clickup.com/t/1249d35htqv" target="_blank">Новое приложение: завести карточку в «Проектах»</a>), там же отправила шорт-лист названий. Прошла воронку memoryOS 3 раза через Claude и 2 раза сама: план и пейволл везде одинаковые.</li><li>22.10: завела пространство MemoryOS, поставила Корюну задачи: <a href="https://app.clickup.com/t/1249d35j0c1" target="_blank">веб-приложение для тренировки памяти</a> и <a href="https://app.clickup.com/t/1249d35j1k8" target="_blank">лендинг</a>.</li><li>23.10: завела задачу <a href="https://app.clickup.com/t/1249d35j931" target="_blank">memoryOS-клон: воронка как у memoryOS — выбрать воронку и цены</a>.</li></ul></div>
+<div class="app"><h2>FoxIQ <span class="chip">19–25.10</span></h2><h3>Что сделано</h3><ul><li>21.10: взяла в работу две задачи: <a href="https://app.clickup.com/t/1249d35hux6" target="_blank">что добавить в приложение, чтобы запустить на него воронку как у memoryOS</a> (хватает ли приложению данных и функций под такую воронку) и <a href="https://app.clickup.com/t/1249d35hux8" target="_blank">логика писем для возврата пользователей</a> (сценарии, частота, ограничения).</li><li>22.10: сделала обе, отправила на ревью Кате.</li></ul></div>
+<div class="app"><h2>Zeely и Chillio <span class="chip">19–25.10</span></h2><h3>Что сделано</h3><ul><li>22.10: начала разбор конкурентов: <a href="https://app.clickup.com/t/1249d35j0t1" target="_blank">Zeely: разобрать воронку и приложение конкурента, решить, берём ли нишу</a>, <a href="https://app.clickup.com/t/1249d35j0t2" target="_blank">Chillio: то же</a>.</li><li>23.10: написала <a href="https://app.clickup.com/t/1249d35jcbn" target="_blank">Zeely: ТЗ веб-приложения</a>. 24.10: написала <a href="https://app.clickup.com/t/1249d35jej8" target="_blank">Chillio-клон: черновик ТЗ</a>.</li></ul></div>
+<div class="app"><h2>Исследования <span class="chip">19–25.10</span></h2><h3>Что сделано</h3><ul><li>19.10: доделала <a href="https://app.clickup.com/t/1249d35gtqp" target="_blank">анализ выгрузок FB</a>: пересобрала топ по спенду, гео, CPA и тренду, добавила «Находки» и шорт-лист из 19 приложений. 20.10: отправила шорт-лист Кате.</li></ul></div>
+<p class="note">Составлено по моим ежедневным отчётам Кате, сообщениям и задачам в ClickUp. Ссылки ведут на задачи. Метрики и тесты в этот отчёт не вошли.</p>
+</div>
+
+<div class="panel p3">
+<div class="app"><h2>FoxIQ <span class="chip">26.10–01.11</span></h2><h3>Что сделано</h3><ul><li>26.10: приложила документ с логикой писем к задаче <a href="https://app.clickup.com/t/1249d35hux8" target="_blank">логика писем для возврата пользователей</a>.</li><li>27.10: тексты писем возврата отдала на реализацию: <a href="https://app.clickup.com/t/1249d35jzae" target="_blank">FoxIQ: письма для возврата пользователей — реализация</a>. По решению Димы завела задачу <a href="https://app.clickup.com/t/1249d35k3jc" target="_blank">FoxIQ: функционал «улучшение памяти» под воронку memoryOS</a> (2 версии дизайна, A/B-тест), правки воронки отдала Никите и Даше.</li><li>29.10: описала две гипотезы (личный IQ-результат с прогнозом роста и еженедельный повторный замер IQ), ответила Кате на вопросы про срок теста, опору гипотез и метод «до и после», описала, как считала в PostHog (в личке Кате).</li><li>29–30.10: сделала продуктовый разбор по образцу (путь пользователя, что связано с отменой и продлением), перестроила гипотезы под тест «до и после» с расчётом сроков по потоку и пересобрала их с данными Primer: <a href="https://app.clickup.com/t/1249d35m0q5" target="_blank">FoxIQ: доработать продуктовый анализ по образцу Azora</a>.</li><li>30.10: проверила, что тестовые пользователи исключаются, собрала их список (599 почт): <a href="https://app.clickup.com/t/1249d35ky7q" target="_blank">Получить полный список исключённых тестовых пользователей</a>.</li></ul></div>
+<div class="app"><h2>memoryOS-клон <span class="chip">26.10–01.11</span></h2><h3>Что сделано</h3><ul><li>26.10: отправила Корюну правки по <a href="https://app.clickup.com/t/1249d35j0c1" target="_blank">приложению</a> и ответила на его вопросы.</li><li>27.10: решили копировать <a href="https://app.clickup.com/t/1249d35j931" target="_blank">воронку у конкурента</a> с теми же ценами. 28.10: ответила Диме по <a href="https://app.clickup.com/t/1249d35k963" target="_blank">апсейлам конкурента</a>.</li><li>29.10: завела задачу <a href="https://app.clickup.com/t/1249d35kune" target="_blank">Исследовать аналоги memoryOS и воронки со схожим нарративом</a>.</li></ul></div>
+<div class="app"><h2>Zeely, Chillio, Cloaked <span class="chip">26.10–01.11</span></h2><h3>Что сделано</h3><ul><li>26.10: Chillio: решили делать нативное iOS-приложение с блокировщиком, <a href="https://app.clickup.com/t/1249d35jej8" target="_blank">ТЗ</a> исправлено. Cloaked: разобрала гео и выбрала Tier-1 (Франция, Австралия, Германия, Финляндия, Италия, Испания), таблица с обоснованием в задаче <a href="https://app.clickup.com/t/1249d35jpy8" target="_blank">Cloaked: разобрать воронку, выбрать гео</a>.</li><li>27.10: завела карточки <a href="https://app.clickup.com/t/1249d35k1z2" target="_blank">Zeely-клон</a>, <a href="https://app.clickup.com/t/1249d35k1z3" target="_blank">Chillio-клон</a>, <a href="https://app.clickup.com/t/1249d35k1z4" target="_blank">Cloaked-клон</a> и пространства, передала ТЗ в разработку: <a href="https://app.clickup.com/t/1249d35k3e4" target="_blank">Zeely — Коле</a>, <a href="https://app.clickup.com/t/1249d35k3e6" target="_blank">Chillio — Корюну</a>. Взяла задачу <a href="https://app.clickup.com/t/1249d35k20d" target="_blank">получить номер США/Канады для воронки Cloaked</a>. 28.10: выбрала лендинг Zeely.</li><li>29.10: параллельно сделала продуктовую и маркетинговую аналитику конкурентов (продукт, цены и апсейлы, отзывы, креативы): <a href="https://app.clickup.com/t/1249d35ktdf" target="_blank">Zeely</a>, <a href="https://app.clickup.com/t/1249d35ktdg" target="_blank">Chillio</a>, <a href="https://app.clickup.com/t/1249d35ktdh" target="_blank">Cloaked</a>. 30.10: доделала маркетинговый разбор Zeely, по Chillio добавила креативы из BigSpy и проверила связь с Genesis (не подтвердилась).</li></ul></div>
+<div class="app"><h2>Исследования <span class="chip">26.10–01.11</span></h2><h3>Что сделано</h3><ul><li>27.10: пересчитала таблицу по <a href="https://app.clickup.com/t/1249d35gtqp" target="_blank">выгрузкам FB</a>, веб и стор отдельно.</li><li>28.10: переделала анализ FB-выгрузок по комментариям Кати: сверила цифры, исправила ошибки, пересобрала шорт-лист, «Под вопросом» и вертикали.</li></ul></div>
+<div class="app"><h2>Инструменты <span class="chip">26.10–01.11</span></h2><h3>Что сделано</h3><ul><li>27–29.10: <a href="https://app.clickup.com/t/1249d35k19k" target="_blank">подключила PostHog к Claude Code</a>, <a href="https://app.clickup.com/t/1249d35k205" target="_blank">настроила Wispr Flow</a> (голосовой ввод и запись созвонов), разобралась, <a href="https://app.clickup.com/t/1249d35k19m" target="_blank">как вести продуктовую аналитику через Claude Code</a>.</li></ul></div>
+<p class="note">Составлено по моим ежедневным отчётам Кате, сообщениям и задачам в ClickUp. Ссылки ведут на задачи. Метрики и тесты в этот отчёт не вошли.</p>
+</div>
+
+<div class="panel p4">
+<div class="app"><h2>FoxIQ <span class="chip">02–08.11</span></h2><h3>Что сделано</h3><ul><li>02.11: нашла, где теряются люди на воронке, и добавила гипотезу «сократить квиз с 40 до примерно 20 вопросов» в <a href="https://app.clickup.com/t/1249d35m0q5" target="_blank">продуктовый анализ FoxIQ</a>. Закрыла <a href="https://app.clickup.com/t/1249d35ky7q" target="_blank">задачу со списком тестовых пользователей</a>.</li><li>03.11: прошла воронку, приложение и отмену подписки, пересобрала <a href="https://app.clickup.com/t/1249d35m0q5" target="_blank">продуктовый разбор</a> и отправила в задачу. Передала Корюну <a href="https://app.clickup.com/t/1249d35jzae" target="_blank">задачу на письма возврата</a>.</li><li>05.11: приняла задачу по письмам для FoxIQ. Передала с Дани на Корюна <a href="https://app.clickup.com/t/1249d35k3jc" target="_blank">задачу на функционал «как в memoryOS»</a>.</li><li>06.11: приняла решения по <a href="https://app.clickup.com/t/1249d35k3jc" target="_blank">функционалу «улучшение памяти»</a>: уроки берём из memoryOS-клона и меняем имена и названия, экраны сначала на стенде с заглушками, расход энергии вместо монет, комнаты открываются по порядку с Premium. Дворцы, которые добавил Корюн, посмотрела и согласовала. Попросила Корюна оценить отрисовку одного нового дворца.</li><li>06.11: с Корюном доделали функционал под воронку memoryOS. Завела Дане задачу <a href="https://app.clickup.com/t/1249d35nfwy" target="_blank">события воронки отмены подписки не приходят в PostHog</a>.</li></ul></div>
+<div class="app"><h2>Исследования <span class="chip">02–08.11</span></h2><h3>Что сделано</h3><ul><li>02.11: доделала <a href="https://app.clickup.com/t/1249d35ktdg" target="_blank">разбор Chillio</a> по замечаниям Кати: разобрала негативные отзывы, проверила отмену подписки, отправила в задаче.</li><li>02.11: собрала <a href="https://app.clickup.com/t/1249d35kune" target="_blank">исследование аналогов memoryOS</a>, прошла воронки конкурентов и предложила второй вариант воронки «сначала тест памяти». Ответила Никите по <a href="https://app.clickup.com/t/1249d35j931" target="_blank">воронке клона memoryOS</a>, он поставил задачу Даше.</li><li>03.11: дополнила исследование аналогов memoryOS (прошла почти все воронки конкурентов).</li><li>05.11: посмотрела на спай-сервисах рекламу для <a href="https://app.clickup.com/t/1249d35ktdh" target="_blank">Cloaked</a>.</li><li>06.11: начала <a href="https://app.clickup.com/t/1249d35na12" target="_blank">пересчёт выборки FB</a> по уточнениям Димы и добавление конкурентов и их воронок.</li></ul></div>
+<div class="app"><h2>Клоны <span class="chip">02–08.11</span></h2><h3>Что сделано</h3><ul><li>Zeely-клон. 03.11: проверила <a href="https://app.clickup.com/t/1249d35k3e4" target="_blank">тестовую версию от Коли</a> и отправила замечания. 05.11: отписала Коле последние правки. 06.11: доработали с Колей функционал приложения, завела <a href="https://app.clickup.com/t/1249d35nfga" target="_blank">проверку доработок и цен на генерации</a>, цены обсуждаю в понедельник с Димой и Никитой.</li><li>Chillio-клон. 03.11: выбрала варианты лендинга. 05.11: <a href="https://app.clickup.com/t/1249d35k3e6" target="_blank">задача на разработку Chillio</a> поставлена на паузу.</li></ul></div>
+<p class="note">Составлено по моим ежедневным отчётам Кате, сообщениям и задачам в ClickUp. Ссылки ведут на задачи. Метрики и тесты в этот отчёт не вошли.</p>
+</div>
+
+<div class="panel p5">
+<div class="app"><h2>FoxIQ <span class="chip">тесты</span></h2>
+<h3>Что сделано</h3>
+<ul>
+<li>Расписала тесты <b>T1, T2, T3</b>: гипотезы, варианты по шагам, главная и защитная метрики, объём и срок. Задачи: <a href="https://app.clickup.com/t/1249d35ptk6" target="_blank"><b>T1</b> (первая тренировка прямо с экрана результата)</a>, <a href="https://app.clickup.com/t/1249d35ptk7" target="_blank"><b>T2</b> (предложение под причину отмены вместо одной скидки)</a>, <a href="https://app.clickup.com/t/1249d35ptk8" target="_blank"><b>T3</b> (уровни балла 137 / 120 / 104)</a>.</li>
+<li>Для T2 сама определила варианты и цены: $9,99 в месяц, пауза на 30 дней, +3 дня триала.</li>
+<li>Расписала правила писем: серия M (<a href="https://app.clickup.com/t/1249d35p2th" target="_blank">рассылка о новых играх для неактивных</a>) и <a href="https://app.clickup.com/t/1249d35nu7q" target="_blank">письма возврата: убрать неоплативших и контрольную группу</a>.</li>
+</ul>
+<h3>Тесты</h3>
+<table><tbody><tr><th>Тест</th><th>Статус</th><th>Срок набора</th></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptkt" target="_blank">T1</a></td><td>выложен на прод выключенным (12.11), проверен Максимом 13.11; запуск ждал моего решения</td><td>около 19 дней при 15 покупках в день</td></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptkr" target="_blank">T2</a></td><td>в разработке у Дани</td><td>около 30 дней</td></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptku" target="_blank">T3</a></td><td>стартует после итогов T1</td><td>около 18 дней</td></tr></tbody></table>
+<p class="note">Запущенных тестов нет.</p>
+<h3>Блокеры</h3>
+<p>Нет.</p>
+<h3>План на неделю</h3>
+<ul>
+<li>Проверить функционал T1 и пройти тестовую покупку картой 4242.</li>
+<li>После проверки запустить T1.</li>
+<li>Срез по серии M через неделю (пул 18.11).</li>
+</ul>
+<h3>Нужно решение Кати</h3>
+<p>Нет.</p>
+</div>
+</div>
+
+<div class="panel p6">
+<div class="app"><h2>FoxIQ <span class="chip">16–22.11</span></h2><h3>Что сделано</h3><ul>
+<li>16.11: проверила и подтвердила Диме, что <a href="https://app.clickup.com/t/1249d35k3jc" target="_blank">функционал под воронки memoryOS</a> готов, можно запускать. 18.11: подтвердила, что он переведён на японский и испанский.</li>
+<li>17.11: отправила итоговую версию <a href="https://app.clickup.com/t/1249d35m0q5" target="_blank">продуктового разбора FoxIQ</a> (v4.23).</li>
+<li>17.11: нашла баг: на онбординге после оплаты кончались сердечки, и онбординг запускался заново. Отдала Дане, он исправил, проверила на двух аккаунтах.</li>
+<li>18.11: <a href="https://app.clickup.com/t/1249d35r0u7" target="_blank">сравнила когорты</a> 09–15.11 и 02–08.11: отмены в первый час выросли с 17,2% до 40,6%.</li>
+<li>19.11: по твоему замечанию попросила Даню убрать кнопку отмены в один клик, проверила обе воронки отмены на всех языках. 20.11: попросила Даню поставить на экран ошибки оплаты скидки две кнопки, паузу и отмену, проверила все языки (<a href="https://app.clickup.com/t/1249d35ptkr" target="_blank">задача T2</a>).</li>
+<li><a href="https://app.clickup.com/t/1249d35p2th" target="_blank">Серия писем M</a>: собрала данные за 13–23.11 (Brevo — у Корюна, возвраты — PostHog). Доставлено 80 писем, открыто 8, кликов 0, отписка 1. Вернулись в приложение за 48 часов 5 из 65.</li>
+</ul>
+<h3>Тесты</h3>
+<table><tbody><tr><th>Тест</th><th>Статус</th><th>Срок</th></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptk6" target="_blank">T1</a></td><td>включила 18.11 в 12:30</td><td>итог около 17.12</td></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptk7" target="_blank">T2</a></td><td>включила 19.11 в 19:15, A/B. По твоему замечанию пересчитала базу: с 09.11 предложение не принял никто (0 из 95), прежние 20% были ошибкой. Предложила вариант «только B, до и после»: 120 входов. Для защитных метрик собрала базу возвратов (Primer, 5 из 61) и обращений в поддержку (у Никиты, по 2 за две недели на каждую тему)</td><td>около 15 дней после ок</td></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptk8" target="_blank">T3</a></td><td>поставила Корюну запуск параллельно с T1 (40/60), без Brain Score (<a href="https://app.clickup.com/t/1249d35ptku" target="_blank">разработка</a>)</td><td>срок готовности от Корюна жду</td></tr></tbody></table>
+<h3>Блокеры</h3><ul><li>T2 идёт как A/B. Жду твой ответ по варианту «только B, до и после»: с запуска 19.11 в воронку отмены вошли 6 человек, при таком потоке A/B не наберёт нужную выборку до конца января.</li></ul>
+<h3>План на неделю</h3><ul><li>Запустить T3, когда Корюн будет готов.</li><li>По серии M решить, продолжать ли её.</li></ul>
+</div>
+<div class="app"><h2>Rememblo <span class="chip">16–22.11</span></h2><h3>Что сделано</h3><ul>
+<li>18.11: одобрила <a href="https://app.clickup.com/t/1249d35j931" target="_blank">воронку</a>.</li>
+<li>19.11: вручную проверила воронку, переход в приложение, приложение и воронку отмены, отправила тебе ссылки.</li>
+<li>Нашла, что отмена в приложении проходила без воронки отмены, — разобрали.</li>
+<li>18.11: спросила в общем чате про креативы для Rememblo и Charisly. Дима ответил: когда всё готово, ставить задачу на него.</li>
+</ul></div>
+<div class="app"><h2>Charisly <span class="chip">16–22.11</span></h2><h3>Что сделано</h3><ul>
+<li>18.11: обновила чек-лист запуска: раздел «Приложение» закрыт, осталось 27 из 47.</li>
+<li>Поставила Максиму проверить апсейлы, Коле — разобраться, откуда уходят письма входа и апсейлов.</li>
+</ul></div>
+<div class="app"><h2>Zeely-клон <span class="chip">16–22.11</span></h2><h3>Что сделано</h3><ul>
+<li>Перепроверила <a href="https://app.clickup.com/t/1249d35p218" target="_blank">названия</a>, отметила тебе Adrelo, Proclamo, Gleevo, Reclune и Genada.</li>
+<li>Добавила варианты с «ad»: лучшие свободные — Reeladly, Reeladia, Publad.</li>
+</ul><h3>Нужно решение Кати</h3><p>Какое название берём.</p></div>
+<div class="app"><h2>Robella (разбор) <span class="chip">16–22.11</span></h2><h3>Что сделано</h3><ul>
+<li>17.11: сделала <a href="https://app.clickup.com/t/1249d35r0u6" target="_blank">аудит PostHog</a>, 18.11 — продуктовый разбор.</li>
+<li>По твоим замечаниям объединила период (30.09–18.11) и исключила тестовые проходы.</li>
+<li>Поставила Дане задачу на расхождение screen_id во всех воронках (<a href="https://app.clickup.com/t/1249d35rkjp" target="_blank">Robella</a>) — исправлено, проверила.</li>
+</ul></div>
+<div class="app"><h2>Исследования <span class="chip">16–22.11</span></h2><h3>Что сделано</h3><ul>
+<li>16.11: отправила вариант <a href="https://app.clickup.com/t/1249d35na12" target="_blank">FB-выборки</a> с калькуляторами окупаемости.</li>
+</ul></div>
+<p class="note">Составлено по моим сообщениям, комментариям и задачам в ClickUp. Ссылки ведут на задачи.</p>
+</div>
+
+<div class="panel p7">
+<div class="app"><h2>Charisly <span class="chip warn">23–29.11 · к трафику</span></h2><h3>Что сделано</h3><ul>
+<li>25–26.11: прошла путь воронка → оплата → приложение → отмена несколько раз (превью и прод). Нашла и отдала: нет событий воронки в PostHog — <a href="https://app.clickup.com/t/1249d35c9mq" target="_blank">Даша поставила charisly_ff</a>, Даня поправил отправку экранов по одному; нет subscription_started / subscription_cancelled и нестабильный is_test — Коля поправил первые два.</li>
+<li>25–27.11: в <a href="https://app.clickup.com/t/1249d35gtky" target="_blank">приложении</a> нашла и отдала Коле: выход с анализа речи, лишняя кнопка на результате, автовход под старым аккаунтом браузера, экран «План готов» с кодами вместо целей и пустыми шкалами, гайды апсейлов не скачиваются из профиля, «Analyze with OpenAI», системный выбор файла. 27.11 проверила правки Коли: автовход и «План готов» работают; стрелка на анализе речи и скачивание гайдов не исправлены — вернула Коле вместе с «Analyze» и выбором файла. Коля вечером написал, что поправил, — проверяю на этой неделе.</li>
+<li>27.11: реальная оплата через Stripe на боевой воронке — $19.99, Settled, дескриптор charisly.app. Отметила в чек-листе платёжку и тестовую оплату, обновила <a href="https://app.clickup.com/t/1249d35c986" target="_blank">карточку</a>.</li>
+</ul>
+<h3>Блокеры</h3><ul><li>Нет. BYOT в Stripe — у тебя, оплату не держит.</li></ul>
+<h3>План на неделю</h3><ul><li>Проверить вторую партию правок Коли (стрелка, скачивание гайдов, «Analyze», выбор файла).</li><li>Прогон Максима перед трафиком: автологин, подписка, отмена, аналитика, телефон.</li><li>Задача Диме на креативы и запуск.</li></ul>
+<h3>Нужно решение Кати</h3><p>Нет.</p>
+</div>
+
+<div class="app"><h2>Rememblo <span class="chip ok">23–29.11 · передан на запуск</span></h2><h3>Что сделано</h3><ul>
+<li>24.11: прошла продукт и боевую оплату картой — платёж есть, цепочка событий в PostHog полная; проверила, что Даша исправила метку событий воронки (rememblo_ff). 25.11: сверила дескриптор rememblo.com в биллинге.</li>
+<li>25.11: по ответу Димы поставила переводы на испанский (Колумбия) и японский (Япония): <a href="https://app.clickup.com/t/1249d35tq6c" target="_blank">воронки — Даше</a>, <a href="https://app.clickup.com/t/1249d35tq6d" target="_blank">приложение и письма — Корюну</a>; решила вопросы Корюна (английские слова вместо испанских, японский справочник позже, синтез озвучки). По твоему ответу — юр. страницы тоже переводим.</li>
+<li>26–27.11: Даша завела цены в COP и JPY для воронок и магазина приложения, Максим проверил воронки ✅. Корюн выложил перевод приложения, писем, лендинга и юр. страниц на прод — проверила, работает.</li>
+<li>25.11: переписала <a href="https://app.clickup.com/t/1249d35huw5" target="_blank">карточку</a> по каркасу.</li>
+</ul>
+<h3>Блокеры</h3><ul><li>Трафика нет: на 27.11 в PostHog только тестовые проходы. Запуск у Димы.</li></ul>
+<h3>План на неделю</h3><ul><li>Проверка приложения на es/ja Максимом.</li><li>Узнать у Димы дату старта трафика, внести в карточку.</li></ul>
+<h3>Нужно решение Кати</h3><p>Нет.</p>
+</div>
+
+<div class="app"><h2>Advela (Zeely-клон) <span class="chip crit">23–29.11 · цель 04.12</span></h2><h3>Что сделано</h3><ul>
+<li>24.11: зафиксировала название Advela и домен advela.app, поставила <a href="https://app.clickup.com/t/1249d35ttkw" target="_blank">Игорю домен и почту</a> (сделано 25.11), <a href="https://app.clickup.com/t/1249d35tm39" target="_blank">Никите воронку</a> (срок 01.12), переписала <a href="https://app.clickup.com/t/1249d35k1z2" target="_blank">карточку</a> с целью «готов к трафику 04.12».</li>
+<li>24–26.11: в <a href="https://app.clickup.com/t/1249d35k3e4" target="_blank">разработке</a> поставила Коле приоритет — безопасность входа (баги 1–3), остальное к 28.11; Максиму — перепроверка багов 1–10 и 19–43, он проверил.</li>
+<li>Даня 25.11 развернул прод: лендинг, приложение, API, Brevo, саппорт, проект FunnelFox.</li>
+<li>30.11: Никита прислал ресёрч воронок Zeely — предлагает ai-admaker-2 и один тариф $27.95 → $74.95, ждёт «да» Димы.</li>
+</ul>
+<h3>Блокеры</h3><ul><li>FunnelFox Billing не включён (нет org) — без него нет оплат и пейволла; после него Даня настраивает вебхуки биллинга.</li></ul>
+<h3>План на неделю</h3><ul><li>Воронка: «да» Димы → ТЗ Даше.</li><li>Остальные баги — Коля, перепроверка — Максим.</li><li>После биллинга: реальная оплата и проверка перед трафиком.</li></ul>
+<h3>Нужно решение Кати</h3><p>FF Billing для Advela — поставила тебе <a href="https://app.clickup.com/t/1249d35uqhz" target="_blank">задачу</a> со сроком 02.12: от него зависит, успеваем ли к 04.12.</p>
+</div>
+
+<div class="app"><h2>FoxIQ <span class="chip">23–29.11 · тесты</span></h2><h3>Что сделано</h3><ul>
+<li>24.11: по твоему решению включила <a href="https://app.clickup.com/t/1249d35ptk8" target="_blank">T3</a> параллельно с T1 (40/60).</li>
+<li>24.11: <a href="https://app.clickup.com/t/1249d35td0x" target="_blank">разобрала рост отмен по utm_source = 4</a>: две кампании Вани с 08.11 — отмена в первый час 56% (50 из 89) против 17% у других баеров; отправила Диме. Задача закрыта 27.11.</li>
+<li>24.11: разобрала серию писем M как воронку (из 7 открывших никто не вернулся из-за письма) и завела гипотезу «письмо B — одно действие» в «Гипотезы и тесты».</li>
+<li>27.11: промежуточный замер T1–T3. Нашла, что в T3 у B и C показывался балл 137 — Корюн нашёл причину (настройку заменили при приёмке iOS 25.11) и исправил 27.11; четверых покупателей B/C после 25.11 из сравнения исключаем. В T1 событие game_started работает по кнопке Start — так и задумано.</li>
+</ul>
+<h3>Тесты</h3>
+<table><tbody><tr><th>Тест</th><th>Статус на 27.11</th><th>Итог</th></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptk6" target="_blank">T1</a></td><td>идёт с 18.11, набрано 3–4% выборки</td><td>около 17.12</td></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptk7" target="_blank">T2</a></td><td>идёт с 19.11 (A/B, по твоему решению не переделываем), набрано около 2%</td><td>около 19.12</td></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptk8" target="_blank">T3</a></td><td>идёт с 24.11; из-за ошибки с баллом выборка B/C фактически набирается с 27.11</td><td>около 15.01</td></tr></tbody></table>
+<p class="note">Набор медленный из-за просадки трафика 19–23.11. Сроки не меняем.</p>
+<h3>План на неделю</h3><ul><li>Разбор воронки FoxIQ против Azora и 2 гипотезы по воронке (до 04.12).</li></ul>
+</div>
+
+<div class="app"><h2>Robella (разбор) <span class="chip">23–29.11</span></h2><h3>Что сделано</h3><ul>
+<li>26.11: переделала <a href="https://app.clickup.com/t/1249d35r0u6" target="_blank">разбор</a> по твоему комментарию (данные по 26.11): главная потеря — экран возраста. Прошла воронку руками в трёх браузерах и на размере телефона: долгая загрузка до первого экрана, подписи возраста не помещаются в окне Facebook. Отправила тебе.</li>
+<li>25–27.11: <a href="https://app.clickup.com/t/1249d35truy" target="_blank">ресёрч воронок конкурентов</a> — пройдены и сняты Dressly, Mosso, K-Styler, Inspoy и др., оценка прибыльности по Meta Ad Library.</li>
+</ul></div>
+
+<div class="app"><h2>Исследования <span class="chip">23–29.11</span></h2><h3>Что сделано</h3><ul>
+<li>26–27.11: <a href="https://app.clickup.com/t/1249d35na12" target="_blank">FB-выборка</a>: сняла цены пейволлов у приложений без цен, проверила ёмкость ниш в Tyver. Лидер ниши «обучение ИИ с сертификатом» — Tixu (30 556 объявлений по «claude certificate» за 27.10–26.11, 12 147 на США). Обновила отчёт и отправила тебе и Диме.</li></ul></div>
+
+<div class="app"><h2>Гипотезы до 04.12</h2><ul>
+<li>Своих приложений: 1 из 3 (<a href="https://app.clickup.com/t/1249d35tehq" target="_blank">задача</a>).</li>
+<li>Из конкурентов: 0 из 2 — в работе формат Tixu «курс под профессию» (<a href="https://app.clickup.com/t/1249d35tehu" target="_blank">задача</a>).</li>
+<li>Разбор воронки FoxIQ против Azora: черновик есть (<a href="https://app.clickup.com/t/1249d35tehr" target="_blank">задача</a>).</li>
+</ul></div>
+<p class="note">Составлено по моим сообщениям, комментариям и задачам в ClickUp. Ссылки ведут на задачи.</p>
+</div>
+
+<div class="panel p8">
+<div class="top"><h3 style="margin-top:0">Главное за неделю</h3><ul>
+<li>Rememblo и Charisly передала Диме 02.12. Charisly 07.12 вернулся в доработку (3 бага), Rememblo ждёт триальных воронок (срок 09.12).</li>
+<li>FoxIQ теряет людей после покупки, а не в воронке: в приложение на 2–7-й день возвращаются 11% покупателей против 31% у Azora.</li>
+<li>Advela не успела к 04.12: биллинг подключён, вебхуки у Коли (срок 05.12 прошёл), воронка в доработке.</li>
+</ul></div>
+
+<div class="app"><h2>FoxIQ <span class="chip">30.11–06.12 · тесты и разбор</span></h2>
+<h3>Что сделано</h3><ul>
+<li>30.11 и 03.12: замерила T1–T3. На 03.12 поправила фильтр тестовых аккаунтов: теперь он смотрит и событие, и профиль.</li>
+<li>30.11: закрыла <a href="https://app.clickup.com/t/1249d35p2th" target="_blank">серию писем M</a>. Серия закончилась 19.11, к занятиям никто не вернулся.</li>
+<li>04.12: <a href="https://app.clickup.com/t/1249d35tehr" target="_blank">разобрала воронку против Azora</a> по экранам и шагам. Сравнила со всеми нашими воронками и разобрала, где теряем людей после покупки. Завела 2 гипотезы, обе на ревью.</li>
+<li>04.12: нашла на экране почты «COMPLETION TIME 330m 31s» и отдала Даше на исправление (<a href="https://app.clickup.com/t/1249d35c9mj" target="_blank">задача</a>).</li>
+<li>04.12: воронки памяти показывают испаноязычным из США цену в песо. Дима согласовал испанскую версию в долларах для США, задачу поставила Даше.</li>
+<li>06.12: разобрала отказы банка на продлении. Главная причина — нехватка средств (76 человек, 01.11–05.12). Платят в основном дебетовыми картами (72%). Предоплаченные карты в Primer уже отклоняются.</li>
+<li>06.12: Даня исправил запись предложения в воронке отмены T2. По замечанию Кати от 04.12 поле offer было пустым в 60 из 75 опросов: вебхук завершения срабатывал на первом экране. Исправление прошло по воронкам отмены всех приложений.</li>
+</ul>
+
+<h3>Метрики</h3>
+<div class="chart"><div class="ct">Оплата с пейволла, 25.11–04.12 МСК, люди</div>
+<div class="bar"><span class="bl">FoxIQ iq-test-web-v1</span><span class="bt"><i class="cur" style="width:66%"></i></span><span class="bv">58 из 352 · 16,5%</span></div>
+<div class="bar"><span class="bl">FoxIQ test-iq</span><span class="bt"><i class="cur" style="width:61%"></i></span><span class="bv">28 из 183 · 15,3%</span></div>
+<div class="bar"><span class="bl">Azora palm-week</span><span class="bt"><i class="prev" style="width:63%"></i></span><span class="bv">265 из 1 691 · 15,7%</span></div>
+<div class="bar"><span class="bl">Azora soulmate-month</span><span class="bt"><i class="prev" style="width:42%"></i></span><span class="bv">348 из 3 295 · 10,6%</span></div>
+<div class="bar"><span class="bl">Azora palm-month</span><span class="bt"><i class="prev" style="width:26%"></i></span><span class="bv">186 из 2 801 · 6,6%</span></div>
+<p class="cn">Воронка FoxIQ на уровне лучшей воронки Azora. Сквозная конверсия 6–8% против 2–3%.</p></div>
+
+<div class="chart"><div class="ct">После покупки: FoxIQ (235 человек) против Azora (1 677). Начали триал 01–25.11 МСК</div>
+<div class="leg"><span><i class="cur"></i>FoxIQ</span><span><i class="prev"></i>Azora</span></div>
+<div class="pair"><div class="pl">Вернулись в приложение на 2–7-й день</div>
+<div class="bar"><span class="bt"><i class="cur" style="width:11%"></i></span><span class="bv">27 из 235 · 11%</span></div>
+<div class="bar"><span class="bt"><i class="prev" style="width:31%"></i></span><span class="bv">514 из 1 677 · 31%</span></div></div>
+<div class="pair"><div class="pl">Отменили в первый час</div>
+<div class="bar"><span class="bt"><i class="crit" style="width:34%"></i></span><span class="bv">80 из 235 · 34%</span></div>
+<div class="bar"><span class="bt"><i class="prev" style="width:25%"></i></span><span class="bv">417 из 1 677 · 25%</span></div></div>
+<div class="pair"><div class="pl">Первое списание прошло</div>
+<div class="bar"><span class="bt"><i class="cur" style="width:21%"></i></span><span class="bv">50 из 235 · 21%</span></div>
+<div class="bar"><span class="bt"><i class="prev" style="width:27%"></i></span><span class="bv">450 из 1 677 · 27%</span></div></div>
+<div class="pair"><div class="pl">Отказ банка на первом списании</div>
+<div class="bar"><span class="bt"><i class="crit" style="width:17%"></i></span><span class="bv">17%</span></div>
+<div class="bar"><span class="bt"><i class="prev" style="width:5%"></i></span><span class="bv">5%</span></div></div>
+<p class="cn">Из 50 человек, у которых прошло первое списание, в приложение на 2–7-й день заходили 4 (у Azora — 130 из 450).</p></div>
+
+<div class="chart"><div class="ct">IQ-воронки FoxIQ, 25.11–04.12: нажали «оплатить» → оплатили</div>
+<div class="bar"><span class="bl">iOS</span><span class="bt"><i class="cur" style="width:68%"></i></span><span class="bv">73 из 107 · 68%</span></div>
+<div class="bar"><span class="bl">Android</span><span class="bt"><i class="crit" style="width:30%"></i></span><span class="bv">13 из 43 · 30%</span></div>
+<p class="cn">На Android Google Pay подтверждают, но оплата не проходит. Это на стороне платёжки. Android — 17% трафика.</p></div>
+<p class="note">Сравнения с прошлой неделей нет: на эти периоды готовых цифр нет. Источник — PostHog, тестовые аккаунты исключены. Как считали: reports/foxiq-rememblo-posthog-poteri-2026-12-04.html, reports/foxiq-vs-azora-voronka-2026-12-04.md.</p>
+
+<h3>Тесты</h3>
+<table><tbody><tr><th>Тест</th><th>Статус</th><th>Итог</th></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptk6" target="_blank">T1</a></td><td>идёт с 18.11; на 03.12 покупателей: A 21, B 13</td><td>около 17.12</td></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptkr" target="_blank">T2</a></td><td>A/B с 19.11. Предложение корректно пишется в аналитику с 06.12, до этого поле offer пустое у 60 из 75</td><td>срок пересчитаю от 06.12</td></tr>
+<tr><td><a href="https://app.clickup.com/t/1249d35ptk8" target="_blank">T3</a></td><td>идёт с 24.11; на 03.12 покупателей: A 12, B 20, C 9. Деление между T1 и T3 — 44/56 вместо плановых 40/60</td><td>около 15.01</td></tr>
+</tbody></table>
+<p class="note">Эффекта пока не видно, выборка мала. В очереди (бэклог «Гипотезы и тесты»): <a href="https://app.clickup.com/t/1249d35w1cb" target="_blank">экраны после отказа оплаты по причине</a>, цена триала как скидка на пейволле es-CO, письмо B «одно действие».</p>
+<h3>Проблемы и блокеры</h3><ul>
+<li>Android: после Google Pay оплата проходит у 30% нажавших (на iOS у 68%). Плюс отказы банка на первом списании: 17% против 5% у Azora. Это зона платёжки — Катя и Дима.</li>
+<li>Испанская версия в USD для США — у Даши, срок не назван.</li>
+</ul>
+<h3>План на неделю</h3><ul><li>Проверить испанскую версию в USD после выкладки.</li><li>Обновить замеры T1–T3, пересчитать срок T2 от 06.12.</li><li>Довести гипотезы по воронке до согласования.</li></ul>
+<h3>Нужно решение Кати</h3><p>Какую гипотезу по воронке берём первой: <a href="https://app.clickup.com/t/1249d35tehr" target="_blank">разбор</a> и <a href="https://app.clickup.com/t/1249d35tehq" target="_blank">гипотезы</a> на ревью.</p>
+</div>
+
+<div class="app"><h2>Rememblo <span class="chip warn">30.11–06.12 · запуск, нет оплат</span></h2>
+<h3>Что сделано</h3><ul>
+<li>01.12: проверила японский справочник 00–99 и 8 уроков на проде — всё на месте.</li>
+<li>02.12: Максим подтвердил приложение и воронки на es/ja. Передала Диме Колумбию и Японию в запуск. Карточку <a href="https://app.clickup.com/t/1249d35huw5" target="_blank">продукта</a> перевела в «запуск».</li>
+<li>04.12: разобрала, почему нет оплат. Сама прошла es-CO на Android: оплата проходит, ошибка на пейволле не мешает. Главная причина — у воронки нет триала, полная цена в песо.</li>
+<li>04.12: Никита подтвердил, что триальной воронки нет. Поставила Даше <a href="https://app.clickup.com/t/1249d35w3hw" target="_blank">две триальные воронки</a> (колесо и выбор триала): $1 на 7 дней, затем $49.99 за 4 недели. Никита 07.12 подтвердил цены.</li>
+<li>04.12: завела гипотезы в бэклог «Гипотезы и тесты»: <a href="https://app.clickup.com/t/1249d35vzhy" target="_blank">триальная версия воронки</a>, <a href="https://app.clickup.com/t/1249d35w1ca" target="_blank">мини-тест памяти перед почтой</a>, «только 1 000 мест» на пейволле, заход через риск деменции.</li>
+</ul>
+<h3>Метрики</h3>
+<div class="chart"><div class="ct">Пейволл → нажали «оплатить», 25.11–04.12 МСК, люди</div>
+<div class="bar"><span class="bl">Rememblo memory-plan</span><span class="bt"><i class="crit hatch" style="width:7%"></i></span><span class="bv">3 из 41 · 7% ⚠️</span></div>
+<div class="bar"><span class="bl">IQ-воронки FoxIQ</span><span class="bt"><i class="prev" style="width:28%"></i></span><span class="bv">150 из 535 · 28%</span></div>
+<p class="cn">Оплатил 1 человек из 206 стартов. Цену в песо видят 31 из 41 на пейволле. ⚠️ Выборка меньше 50.</p></div>
+<h3>Тесты</h3><p>Запущенных нет. Готовится триальная версия воронки: воронки у Даши в «дизайне», срок 09.12. В очереди — мини-тест памяти перед почтой, после возврата трафика.</p>
+<h3>Проблемы и блокеры</h3><ul><li>Рекламного трафика нет с 04.12. Причина и следующий запуск — у Димы.</li><li>Триальные воронки — Даша, срок 09.12.</li></ul>
+<h3>План на неделю</h3><ul><li>Принять триальные воронки 09.12 и передать Диме на запуск.</li><li>Посмотреть первые данные после возврата трафика.</li></ul>
+<h3>Нужно решение Кати</h3><p>Нет.</p>
+</div>
+
+<div class="app"><h2>Charisly <span class="chip warn">30.11–06.12 · снова доработка</span></h2>
+<h3>Что сделано</h3><ul>
+<li>30.11: проверила вторую партию правок Коли — всё работает, продуктовая приёмка пройдена. Отдала Максиму прогон перед трафиком.</li>
+<li>01.12: Максим нашёл пустой экран входа, Коля исправил. Прогон Максим закончил 01.12, замечания неблокирующие.</li>
+<li>02.12: после твоего согласования передала Charisly Диме на креативы и запуск. Карточку <a href="https://app.clickup.com/t/1249d35c986" target="_blank">продукта</a> перевела в «запуск».</li>
+<li>04.12: по твоему замечанию решила, что запись голоса можно пропустить: кнопка «Do it later» на первой записи, пропуск в практиках, роадмап не блокируется. Задача у Коли (<a href="https://app.clickup.com/t/1249d35gtky" target="_blank">приложение</a>).</li>
+<li>04.12: <a href="https://app.clickup.com/t/1249d35w29w" target="_blank">баг пейволла</a>: решила, что оплата идёт прямо на пейволле в приложении, как в FoxIQ.</li>
+<li>Проверила на Android оплату, доступ, отмену и события. <a href="https://app.clickup.com/t/1249d35vanf" target="_blank">Воронки с триалом $1</a> готовы к запуску.</li>
+<li>Гипотезу «письмо тем, кто оставил почту и не купил» отложила до трафика.</li>
+</ul>
+<h3>Метрики</h3><p>Трафика нет. За 25.11–04.12 в воронку зашли 21 человек, 2 оплаты, возможно тестовые [?].</p>
+<h3>Тесты</h3><p>Нет.</p>
+<h3>Проблемы и блокеры</h3><ul><li>07.12 Максим нашёл 3 бага: апсейл заново просит карту, на главной «there» вместо имени, «(Pro)» у коуча на оплаченном аккаунте. Ещё открыта кнопка «Do it later» (с 04.12). Исправляет Коля. Трафик ждёт этих исправлений.</li></ul>
+<h3>План на неделю</h3><ul><li>Коля исправляет, я проверяю, Максим перепроверяет.</li><li>Сверить с Димой дату трафика.</li></ul>
+<h3>Нужно решение Кати</h3><p>Нет.</p>
+</div>
+
+<div class="app"><h2>Advela <span class="chip crit">30.11–06.12 · цель 04.12 сорвана</span></h2>
+<h3>Что сделано</h3><ul>
+<li>03.12: утвердили <a href="https://app.clickup.com/t/1249d35vuz5" target="_blank">воронку</a>, Даша собрала 3 варианта.</li>
+<li>04.12: после твоего биллинг-проекта FunnelFox выдала Даше и Коле доступ (live и sandbox). Даше — завести продукты по ценам Никиты и проверить оплату в sandbox. Коле поставила <a href="https://app.clickup.com/t/1249d35vzx1" target="_blank">вебхуки биллинга</a>, срок 05.12.</li>
+<li>04.12: на проверке воронки нашлось: кнопка «Open Advela» и возврат из отмены ведут на dev, автовход на web.advela.app даёт Network Error.</li>
+<li>Спросила Никиту про отдельную почту саппорта (support@advela.app от Игоря готова).</li>
+</ul>
+<h3>Метрики</h3><p>Нет: продукт в сборке, трафика нет.</p>
+<h3>Тесты</h3><p>Запущенных нет. В бэклоге — гипотеза «креатив и первый экран под профессию» (по Tixu).</p>
+<h3>Проблемы и блокеры</h3><ul>
+<li>Вебхуки биллинга — Коля, задача в «разработке», срок 05.12 прошёл.</li>
+<li>Воронка в «доработке» — Даша. Вопрос Даши Никите про условия триал-пикера и цены по трём вариантам (с 04.12) без ответа.</li>
+</ul>
+<h3>План на неделю</h3><ul><li>Вебхуки → сквозная оплата в sandbox и на проде → проверка Максимом.</li><li>Назвать новую дату готовности к трафику после вебхуков.</li></ul>
+<h3>Нужно решение Кати</h3><p>Нет.</p>
+</div>
+
+<div class="app"><h2>Другое <span class="chip">30.11–06.12</span></h2><ul>
+<li>Robella: 01.12 сверила обещания воронки Beauty Score с приложением и поставила Дане ТЗ. Пункт 7 (примерку причёсок) Даня сделал 01.12.</li>
+<li>Fast Cleaner: собрала макет двух воронок и отправила тебе исправленную версию. Задача на сборку — у Даши.</li>
+<li>Конкуренты: прошла воронки и рекламу конкурентов FoxIQ, Rememblo и Charisly. 06.12 разобрала их приложения на Android и вебе. <a href="https://app.clickup.com/t/1249d35tehu" target="_blank">Задача</a> закрыта.</li>
+</ul></div>
+<p class="note">Составлено по моим сообщениям, комментариям и задачам в ClickUp. Ссылки ведут на задачи.</p>
+</div>
+
+</div>
+</div>
+</body></html>

@@ -47,6 +47,7 @@ MOS = ('<section id="memoryos"><h2>1. memoryOS</h2><p>' + T('наш образе
   '<p><b>Реклама:</b> 2 295 объявлений за 30 дней, 0,14 млн показов в ЕС. Отличие от нас: возраст не на первом экране, а на втором.</p>'
   '<p><b>Сплит внутри воронок:</b> на одной ссылке разные экраны при разных открытиях (new-s и не только).</p>'
   + strip([D + 'memoryos-new-s-split-a.png', D + 'memoryos-new-s-split-b.png'], lambda f, i: 'new-s, открытие ' + str(i))
+  + '<p><b>Решение 21.12:</b> первые экраны нашей memory-plan меняем на два варианта memoryOS — new-h2 и new-s, пробуем оба.</p>'
   + '<h3>Воронки</h3><ul>'
   + '<li>new-h2 — основной бюджет · ' + A('https://start.memoryos.com/new-h2?thm=light') + '</li>'
   + '<li>new-s — «память после 50» · ' + A('https://start.memoryos.com/new-s') + '</li>'
@@ -72,21 +73,14 @@ iqt += '</table></div>'
 pw = [D + 'brainsmate-paywall.jpg', fx(D + 'testora')[-1], fx(D + 'iqbrainup')[-2]]
 IQ = ('<section id="iq"><h2>2. IQ-тесты — MyIQ, Testora, Brainsmate, IQBrainUp, CognitiveGrowth</h2><p>' + T('лидеры по объёму', 'g') + T('одна схема у всех')
   + T('испанский — Testora и MyIQ', 'n') + T('Колумбия — Testora', 'g') + T('триал $0,99–1, кроме Testora', 'n') + '</p>'
-  '<p><b>Схема одна:</b> пол → 20–40 заданий на логику, числа и фигуры с таймером, вперемешку «согласен / не согласен» о себе → возраст, образование → «результат готов» → почта → пейвол с закрытым результатом. '
-  'Про тренировку памяти в воронках почти ничего (у MyIQ есть задания на память). Реклама — «тесты» на IQ, СДВГ, аутизм, Альцгеймер, «тест NASA».</p>'
-  '<p><b>Отличие от нашей воронки:</b> продают не план тренировок, а результат теста. У нас квиз о проблемах с памятью и план.</p>'
-  + iqt + funnel('Пример целиком — Testora на испанском', 'https://quiz.testora-app.com/es/start-1?cohort=testora_fl_iq_lp1', 'на неё идёт основная реклама Testora, 70 из 100 объявлений с Колумбией. Пройдено до пейвола', fx(D + 'testora'))
-  + '<h3>Пейволы остальных</h3>' + strip(pw, lambda f, i: ['Brainsmate', 'Testora', 'IQBrainUp — почта (пейвол не открылся)'][i - 1])
+  '<p>В целом та же воронка, что раньше: тест с таймером → результат → пейвол. Конкуренты продолжают лить на эти воронки.</p>'
+  + iqt
   + '<h3>Креативы</h3><p class="sub">Tyver, самые крупные по показам за 30 дней.</p><div class="strip">'
   + ''.join(f'<figure style="flex:0 0 220px"><img loading="lazy" style="width:220px" src="data:image/jpeg;base64,{b64(f, 432)}" alt="{c}"><figcaption>{c}</figcaption></figure>'
             for f, c in [(D + 'ad-myiq_com_1.jpg', 'MyIQ · ES · 0,45 млн'), (D + 'ad-myiq_com_2.jpg', 'MyIQ · ES · 0,39 млн'),
                          (D + 'ad-quiz_testora-app_com_0.jpg', 'Testora · ES · 0,21 млн'), (D + 'ad-quiz_testora-app_com_1.jpg', 'Testora · ES · 0,16 млн'),
                          (D + 'ad-brainsmate_com_1.jpg', 'Brainsmate · EN · 54 тыс.'), (D + 'ad-test_iqbrainup_com_0.jpg', 'IQBrainUp · EN · 63 тыс.')])
-  + '</div><h3>Остальные воронки</h3>'
-  + funnel('Brainsmate', 'https://brainsmate.com/iq-test-7d-subscription/gender', 'пройдено до пейвола', fx(D + 'brainsmate'))
-  + funnel('IQBrainUp', 'https://test.iqbrainup.com/iqbrainup-iq-quiz', 'пройдено до почты; картинки в заданиях не загрузились', fx(D + 'iqbrainup'))
-  + funnel('CognitiveGrowth', 'https://quiz.cognitivegrowth.net/brain-iq-start/', 'экраны из разбора 02.11', files(OLD + 'cognitivegrowth-*.jpg') + sorted(glob.glob(OLD + 'cognitivegrowth-paywall-*.jpg')))
-  + funnel('MyIQ', 'https://myiq.com/es', 'первый экран испанской версии сегодня и экраны английской из разбора 02.11', [D + 'myiq-es-01.jpg'] + files(OLD + 'myiq-*.jpg'))
+  + '</div>'
   + '</section>')
 
 # ---------- CognitiveGrowth и Selfery ----------
@@ -107,7 +101,7 @@ rank = '<section id="rank"><h2>Конкуренты и объём рекламы
 for i, (k, n, a, s, l, lg, co, pr, tg) in enumerate(RANK, 1):
     rank += f'<tr><td>{i}</td><td><a href="#{k}">{n}</a></td><td>{a}</td><td>{s}</td><td>{l}</td><td>{lg}</td><td>{co}</td><td>{pr}</td><td>{tg}</td></tr>'
 rank += '</table></div>'
-rank += ('<h3>Выводы</h3><p>' + T('memoryOS начинает с боли, возраст — вторым экраном', 'g') + T('больше всего рекламы у IQ-тестов', 'g')
+rank += ('<h3>Выводы</h3><p>' + T('решение: пробуем первые экраны new-h2 и new-s', 'g') + T('memoryOS начинает с боли, возраст — вторым экраном', 'g') + T('больше всего рекламы у IQ-тестов', 'g')
          + T('испанский — memoryOS, Testora, MyIQ', 'n') + T('Колумбию таргетируют Testora и CognitiveGrowth', 'n') + T('у большинства триал $0,99–1', 'n')
          + T('memoryOS продаёт пожизненный доступ', 'g') + T('прибыль конкурентов не видна — оценка по объёму рекламы', 'u') + '</p>')
 rank += ('<h3>Соседние ниши и без рекламы</h3><div style="overflow-x:auto"><table><tr><th>Приложение</th><th>Что это</th><th>Реклама за 30 дней</th></tr>'
@@ -115,7 +109,7 @@ rank += ('<h3>Соседние ниши и без рекламы</h3><div style=
          '<tr><td>Nibble</td><td>микрообучение, тест «где и когда тебе место»</td><td>3 объявления, показов нет</td></tr>'
          '<tr><td>Kwik Brain, Mental Impulse, Inflow</td><td>из разбора 02.11</td><td>на свои домены воронок рекламы нет</td></tr></table></div></section>')
 
-our = ('<section id="our"><h2>Наша воронка — Rememblo</h2><p>' + A('https://f.rememblo.com/memory-plan') +
+our = ('<section id="our"><h2>Наша воронка — Rememblo</h2><p><b>Решение 21.12:</b> первые экраны меняем на варианты memoryOS new-h2 и new-s, пробуем оба.</p><p>' + A('https://f.rememblo.com/memory-plan') +
        ' · копия воронки memoryOS: квиз про память → план → пейвол; возраст — на втором экране, на нём уходит почти половина (разбор 20.12). Триальные версии — $1 за 7 дней, потом $49,99 за 4 недели. Основной трафик — Колумбия (es-CO).</p></section>')
 
 sec = MOS + IQ + SF

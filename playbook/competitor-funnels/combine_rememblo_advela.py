@@ -6,6 +6,7 @@ def part(f):
     t=open(f).read(); st=re.search(r'<style>(.*?)</style>',t,re.S).group(1)
     m=re.search(r'<main[^>]*>(.*)</main>',t,re.S); return st,m.group(1)
 rs,rb=part(R); _,ab=part(A)
+ab=ab+open('references/zeely/zeely-voronki-fragment-2026-12-21.html').read()
 rb=re.sub(r'<a class="top"[^>]*>.*?</a>','',rb,flags=re.S)
 ab=ab.replace('href="#top"','href="#tabs"')
 css=rs+"""

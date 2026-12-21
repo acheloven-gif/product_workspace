@@ -45,15 +45,17 @@ F=[ # key, folder, title, url, ads, imp, since, tags, note
 ]
 rows=''.join(f'<tr><td>{i+1}</td><td><a href="#{f[0]}">{html.escape(f[2])}</a></td><td>{f[5]}</td><td>{nf(f[6])}</td><td>{f[7]}</td><td>{"".join(tag(t) for t in f[8][:3])}</td></tr>' for i,f in enumerate(F))
 secs=''
+KEEP={'it':[],'pt':['500','Tornamos','comunidade'],'fr':["longueur d","cas isolé",'Bonne nouvelle','profil de maîtrise','{{professions}} Vous'],'pl':['przewag']}
 for k,d,title,url,ak,nads,imp,since,tags,note in F:
-    sc=screens(d)
+    sc=screens(d); full=len(sc)
+    if d in KEEP: sc=[x for i,x in enumerate(sc) if i==0 or any(w in x[2] for w in KEEP[d])]
     strip=''.join(f'<figure><img loading="lazy" src="data:image/jpeg;base64,{b64(p)}"><figcaption><b>{html.escape(n)}</b> {html.escape(c)}</figcaption></figure>' for p,n,c in sc if os.path.exists(p))
     ads=''.join(f'<figure class="ad"><img loading="lazy" src="data:image/jpeg;base64,{b64(S+"/tixu/"+m["f"],240)}"><figcaption>{"видео · " if m["video"] else ""}{nf(m["imp"])} показов · с {m["since"][8:10]}.{m["since"][5:7]}<br>{html.escape(m["body"] or "без текста")}</figcaption></figure>' for m in meta if m['k']==ak)
     secs+=f'''<section id="{k}"><h2>{html.escape(title)} <a class="up" href="#top">↑</a></h2>
 <p class="tags">{"".join(tag(t,"hl" if j==0 else "") for j,t in enumerate(tags))}</p>
 <p class="sub">{A(url,url.replace("https://",""))} · {nads} объявл. · {nf(imp)} показов (минимум) · реклама с {since}</p>
 <p class="note">{html.escape(note)}</p>
-<h3>Экраны ({len(sc)})</h3><div class="strip">{strip}</div>
+<h3>{'Экраны ('+str(full)+')' if d not in KEEP else 'Только отличия от ES ('+str(len(sc))+' из '+str(full)+')'}</h3><div class="strip">{strip}</div>
 <h3>Реклама</h3><div class="strip ads">{ads or "<p class=sub>нет данных</p>"}</div></section>'''
 page=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tixu: воронки конкурента Advela</title>
 <style>

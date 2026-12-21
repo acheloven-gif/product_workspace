@@ -32,11 +32,14 @@ body=f'''<h1 style="margin-top:32px">Zeely — новые воронки</h1>
 <div class="box"><h2>Главное</h2><p class="tags">{tag("бюджет ушёл с ai-admaker-2 на avatar-ai и orgrow-1","hl")}{tag("почта и подтверждение почты до пейвола")}{tag("промокод −70% и таймер 10 мин")}{tag("цены одинаковые во всех воронках")}{tag("вебинар и курс «AI Creative Factory» — отдельно, не подписка")}</p>
 <p class="note"><b>Каркас один:</b> вопрос-заход → кто вы → что продаёте → отрасль → размер компании → каналы → <b>тематический блок (15–30 экранов, единственное отличие)</b> → итог профиля → загрузка → почта → имя → прогноз → что в плане → «без Zeely / с Zeely» → приветственное предложение → пейвол. Отличаются заход и середина: avatar-ai — про AI-аватары и съёмку себя, orgrow-1 — про соцсети и стратегию, viral-maker — про тренды и вирусный контент (без экрана-захода), studio — про AI-модели. Studio заканчивается иначе: «все модели в одной подписке», купон «сотри и сэкономь», оплата 1 месяц $79.95 − $50.</p><div class="tbl"><table><tr><th>#</th><th>Воронка</th><th>Объявл.</th><th>Показов</th><th>С</th><th>Теги</th></tr>{rows}</table></div>
 <p class="sub">Ещё: {A("https://zeely.ai/start/avatar-ai-ww/","avatar-ai-ww")} (21 объявл.), {A("https://zeely.ai/start/ads-1/","ads-1")} (18), {A("https://zeely.ai/start/ai-admaker-looking/","ai-admaker-looking")} (9), вебинар {A("https://zeely.ai/start/webinar/aicf-quiz/17.12/","aicf-quiz")} (14) — не проходили.</p></div>'''
+base=set(x[3] for x in screens('avatar'))|{'avatar-ai','orgrow-1','studio','viral-maker'}
 for sid,d,name,url,na,imp,since,tags,note in F:
     sc=screens(d)
+    full=len(sc)
+    if d!='avatar': sc=[x for i,x in enumerate(sc) if i==0 or x[3] not in base]
     strip=''.join(f'<figure><img loading="lazy" src="data:image/jpeg;base64,{b64(p)}"><figcaption><b>{n}</b> {html.escape(c)}</figcaption></figure>' for p,n,c,_ in sc if os.path.exists(p))
     ads=''.join(f'<figure class="ad"><img loading="lazy" src="data:image/jpeg;base64,{b64(S+"/zeely/"+m["f"],240)}"><figcaption>{"видео · " if m["video"] else ""}{nf(m["imp"])} показов · с {m["since"][8:10]}.{m["since"][5:7]}<br>{html.escape(m["body"] or "без текста")}</figcaption></figure>' for m in meta if m['k']==name)
     body+=f'''<section id="{sid}"><h2>Zeely · {name} <a class="up" href="#tabs">↑</a></h2><p class="tags">{"".join(tag(t,"hl" if j==0 else "") for j,t in enumerate(tags))}</p>
 <p class="sub">{A(url,url.replace("https://",""))} · {na} объявл. · {nf(imp)} показов (минимум) · с {since}</p><p class="note">{html.escape(note)}</p>
-<h3>Экраны ({len(sc)})</h3><div class="strip">{strip}</div><h3>Реклама</h3><div class="strip ads">{ads or "<p class=sub>нет данных</p>"}</div></section>'''
+<h3>{'Экраны ('+str(full)+')' if d=='avatar' else 'Только отличия от avatar-ai ('+str(len(sc))+' из '+str(full)+')'}</h3><div class="strip">{strip}</div><h3>Реклама</h3><div class="strip ads">{ads or "<p class=sub>нет данных</p>"}</div></section>'''
 open(OUT,'w').write(body); print(len(body)//1024,'KB')

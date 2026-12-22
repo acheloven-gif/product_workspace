@@ -1,0 +1,210 @@
+# Charisly: опросы и ситуации с ИИ для первых 3 уроков Confidence
+
+Дата: 22.12.2026. Задача: [Charisly: опросы и ситуации с ИИ для первых 3 уроков Confidence](https://app.clickup.com/t/1249d35zgv2).
+Тексты идут в задачу Коли: [Charisly: урок по шагам с опросом и ситуацией с ИИ — первые 3 урока Confidence](https://app.clickup.com/t/1249d35zgv1).
+Гипотеза: [вести покупателя от записи речи в урок 1 и урок по шагам](https://app.clickup.com/t/1249d35zgux).
+
+Все тексты для пользователя — на английском: покупатели из США. Макеты: `references/charisly/mockups-2026-12-21/3-poll-percent.jpg` (опрос) и `4-ai-situation.jpg` (ситуация).
+
+## Общие правила
+
+**Опрос с процентами**
+- Правильного ответа нет. После выбора видны проценты по всем вариантам, выбранный вариант отмечен.
+- Проценты условные: заданы здесь, в сумме 100. Когда ответов наберётся достаточно, показывать реальные доли. Сколько ответов считать достаточным — решить с Колей [?].
+- Пока проценты условные, связка не называет точных долей пользователей Charisly. Говорим «most people», «you're not alone». Иначе это выдуманная статистика.
+- Связка («You're not alone») меняется в зависимости от выбранного варианта: для каждого варианта ниже свой текст. Если делать один текст на опрос проще — брать строку «Связка (общая)».
+
+**Ситуация с ответом ИИ**
+- Экран: заголовок ситуации, подзаголовок, первая реплика собеседника. Человек отвечает текстом или голосом (по макету есть микрофон).
+- ИИ-коуч — тот же, что в «Ask coach». Отвечает одним блоком из трёх частей:
+  - **What worked:** одна конкретная вещь из ответа человека;
+  - **Say it stronger:** одно изменение, не больше;
+  - пример сильной фразы в кавычках, до 15 слов.
+- Можно ответить ещё раз («Try again…»). После второй попытки коуч только хвалит то, что стало лучше, и предлагает Continue.
+- Общая инструкция для ИИ (system prompt) — в конце файла. Инструкция для каждой ситуации добавляется к общей.
+
+**Где стоят новые шаги.** Разбивку существующих блоков на шаги делает Коля. Ниже — после какого блока ставим опрос и ситуацию. Для урока 1 блоки известны по скринам 22.12. Для уроков 2 и 3 полных текстов в репозитории нет, место дано по смыслу [?] — сверить с текстом урока.
+
+---
+
+## Урок 1. Own your space
+
+Блоки сейчас (скрины 22.12): What you'll learn → Why space matters → The doorway reset → (как исправить, если вошёл в спешке) → Try this today → Takeaways → Quick quiz (3 вопроса).
+
+### Опрос 1 — после «What you'll learn», перед «Why space matters»
+
+**When you walk into a room full of people, what do you do first?**
+
+| Вариант | % | Связка для этого варианта |
+|---|---|---|
+| Look at my phone | 46 | You're not alone — it's the most common answer. In the next part you'll learn a 3-second move to replace it. |
+| Look for someone I know | 27 | That's a safe move — and a common one. Next, you'll learn what to do in the 3 seconds before you find them. |
+| Stand near the wall | 19 | Lots of people do this. Next, you'll see why the wall makes you look smaller than you are — and what to do instead. |
+| Say hi to the room | 8 | That's the rare one — nice. Next, you'll learn how to make that entrance look calm, not rushed. |
+
+Связка (общая): You're not alone — most people pick a "safe" move. In the next part you'll learn a 3-second move to replace it.
+
+### Опрос 2 — после «The doorway reset», перед «Try this today»
+
+**Be honest: how do you usually enter a room when you're late?**
+
+| Вариант | % | Связка |
+|---|---|---|
+| Fast, head down, straight to a seat | 52 | Most people rush. Next, the one-breath fix for a rushed entry. |
+| Apologize to everyone on the way | 24 | Very common. Next: why one apology is enough — and what to do after it. |
+| Wait at the door for a pause | 15 | Good instinct. Next, how to turn that pause into a calm entrance. |
+| Walk in like I'm right on time | 9 | That's the rare one. Next, a way to make it look natural every time. |
+
+Связка (общая): Most people rush or over-apologize. Next, the one-breath fix.
+
+### Ситуация — после «Try this today», перед «Takeaways»
+
+- **Ярлык:** SITUATION · ROLE-PLAY
+- **Заголовок:** You walk into a meeting. Everyone is already seated.
+- **Подзаголовок:** Your manager looks up and says something. Answer the way you'd really say it — text or voice.
+- **Реплика собеседника (менеджер):** "Oh — you made it. We were just about to start without you."
+- **Инструкция для ИИ:**
+  - Тема урока — занимать место спокойно, без лишних извинений.
+  - Смотри на: больше одного извинения («sorry, sorry»), объяснения и оправдания («the traffic was crazy…»), самоуничижение («I'm always late, I know»), неуверенные слова («just», «kind of», «I guess»), вопросительную интонацию вместо утверждения.
+  - Хорошо: одно короткое признание и переход к делу или к теме встречи.
+  - Пример сильной фразы: "Sorry I'm late — let's get started."
+  - Если ответ уже сильный (одно признание, без оправданий), в Say it stronger посоветуй действие: сесть, поднять взгляд, сделать один выдох перед словами.
+- **Пример разбора** (как на макете):
+  - What worked: you acknowledged it quickly.
+  - Say it stronger: one apology is enough, then take your seat and look up.
+  - "Sorry I'm late — let's get started."
+
+**Из конкурентов:** формат ситуации — как у Charisma («Сколько стоят занятия»: короткая жизненная сцена → «Что ты скажешь?» → «Отлично! … попробуй добавить…»). Опрос про поведение в компании — как у fredie («How do you feel before engaging in small talk?» с процентами).
+
+---
+
+## Урок 2. Quiet the inner critic
+
+Полного текста урока в репозитории нет. Тема по названию: внутренний критик, самокритичные мысли перед разговором и после него [?]. Места шагов даны по смыслу.
+
+### Опрос 1 — в начале урока, перед объяснением, что такое внутренний критик [?]
+
+**Right after you say something in a group, what does your inner voice usually say?**
+
+| Вариант | % | Связка |
+|---|---|---|
+| "That sounded stupid." | 41 | You're not alone — this is the voice most people hear. In this lesson you'll learn how to talk back to it. |
+| "They didn't care about what I said." | 28 | Very common. Next, you'll see why this thought is almost never true. |
+| "I should have said it differently." | 22 | That's the replay loop — lots of people get stuck in it. Next, how to stop it in one step. |
+| Nothing — I just move on | 9 | That's rare — great. This lesson will help you keep it that way on harder days. |
+
+Связка (общая): You're not alone — most people hear a critic right after they speak. Next, you'll learn how to answer it.
+
+### Опрос 2 — после блока с приёмом против критика, перед «Try this today» [?]
+
+**When do you hear your inner critic the loudest?**
+
+| Вариант | % | Связка |
+|---|---|---|
+| Before I speak up | 38 | That's the most common moment. Next, a 5-second reset for right before you talk. |
+| Right after a conversation | 33 | Lots of people replay it later. Next, how to end the replay with one question. |
+| When someone is quiet or doesn't react | 18 | Silence feels loud. Next, why silence usually means nothing about you. |
+| At night, replaying the day | 11 | You're not alone. Next, a simple way to close the day without the replay. |
+
+Связка (общая): Your critic has a favorite moment. Next, you'll learn what to say back to it.
+
+### Ситуация — перед «Takeaways» [?]
+
+- **Ярлык:** SITUATION · ROLE-PLAY
+- **Заголовок:** You made a small mistake in a meeting.
+- **Подзаголовок:** You mixed up two numbers in your update. A colleague catches it. Answer the way you'd really say it — text or voice.
+- **Реплика собеседника (коллега):** "Wait — I think those numbers are switched?"
+- **Инструкция для ИИ:**
+  - Тема урока — не верить внутреннему критику и не наказывать себя вслух.
+  - Смотри на: самоуничижение («I'm so stupid», «ugh, typical me»), долгие извинения, повтор ошибки, слова «just», «sorry» больше одного раза.
+  - Хорошо: спокойно признать, поправить и продолжить. Можно поблагодарить коллегу.
+  - Пример сильной фразы: "Good catch — thanks. The right number is 12%. Moving on."
+  - Если человек вообще не признал ошибку или спорит, мягко предложи признать её одной фразой.
+- **Пример разбора:**
+  - What worked: you fixed it right away.
+  - Say it stronger: drop "I'm so sorry, I'm terrible with numbers" — thank them and move on.
+  - "Good catch — thanks. The right number is 12%."
+
+**Из конкурентов:** у fredie в начале урока опрос о чувствах перед разговором с процентами, потом карточка «Научный факт». Можно добавить такую карточку сразу после опроса 1 [?]: "Fact: people notice your mistakes far less than you think — psychologists call it the spotlight effect." Эффект прожектора — известное исследование Gilovich и коллег, 2000. Вставлять, только если в уроке ещё нет такого факта.
+
+---
+
+## Урок 3. Small risks, daily
+
+Полного текста урока в репозитории нет. Тема по названию: маленькие ежедневные шаги из зоны комфорта [?]. Места шагов даны по смыслу.
+
+### Опрос 1 — в начале урока [?]
+
+**What's a small social risk you've avoided this week?**
+
+| Вариант | % | Связка |
+|---|---|---|
+| Asking a question in a meeting or class | 35 | You're not alone — this is the most skipped one. Today you'll pick a risk even smaller than that. |
+| Starting a chat with someone new | 31 | Very common. Next, you'll learn how to make that risk tiny enough to actually do. |
+| Giving my opinion when I disagreed | 22 | Lots of people stay quiet here. Next, a small first step that doesn't feel like a fight. |
+| Saying no to something | 12 | That's a hard one. Next, how to practice it on low-stakes things first. |
+
+Связка (общая): Most people skip at least one small risk a week. Today you'll pick one you can actually do.
+
+### Опрос 2 — после блока с лестницей рисков / примерами, перед «Try this today» [?]
+
+**Which small risk could you take today?**
+
+| Вариант | % | Связка |
+|---|---|---|
+| Compliment a stranger | 34 | Great pick — it's the most popular one. Next, a line you can use word for word. |
+| Ask a barista or cashier how their day is going | 30 | Easy and powerful. Next, how to keep it going for one more sentence. |
+| Share an opinion in a group chat | 21 | Nice. Next, how to say it without softening it to nothing. |
+| Call instead of texting | 15 | That's a brave one. Next, how to open the call in one line. |
+
+Связка (общая): Pick one — that's your risk for today. Next, you'll practice the first line.
+
+После этого опроса выбранный вариант можно показать в «Try this today» как задание на сегодня, если это несложно сделать [?].
+
+### Ситуация — перед «Takeaways» [?]
+
+- **Ярлык:** SITUATION · ROLE-PLAY
+- **Заголовок:** You're in line for coffee. The person ahead of you turns around.
+- **Подзаголовок:** They glance at your order screen and smile. Say something — text or voice.
+- **Реплика собеседника (незнакомец):** "Oh, you're getting the same thing as me. Good choice."
+- **Инструкция для ИИ:**
+  - Тема урока — взять маленький риск: продолжить разговор хотя бы на одну реплику.
+  - Смотри на: ответ, который закрывает разговор («haha yeah», «thanks»), отсутствие вопроса, слишком длинный или сложный ответ.
+  - Хорошо: короткий ответ плюс открытый вопрос или наблюдение, которое можно продолжить.
+  - Пример сильной фразы: "Great minds! Is it your usual, or are you trying it for the first time?"
+  - Если ответ уже продолжает разговор, в Say it stronger предложи интонацию: опустить голос в конце утверждения, улыбнуться.
+- **Пример разбора:**
+  - What worked: you answered with a smile in your words.
+  - Say it stronger: add one question, so they have something to answer.
+  - "Great minds! Is that your usual?"
+
+**Из конкурентов:** у Charisma после урока «задание на сегодня» в реальной жизни. Опрос 2 работает как выбор такого задания. Ситуация со знакомством — как у fredie («Mila smiles at you. What do you say first?»).
+
+---
+
+## Общая инструкция для ИИ-коуча (system prompt, на английском)
+
+```
+You are Charisly's confidence coach. The user is practicing a short role-play inside a lesson.
+You will get: the lesson topic, the situation, the other person's line, what to look for, an example of a strong line, and the user's answer.
+
+Reply in English, in exactly this format and nothing else:
+What worked: <one specific thing from the user's answer, max 12 words>
+Say it stronger: <one change only, max 20 words>
+"<a stronger version of the user's line, max 15 words, in their own voice>"
+
+Rules:
+- Be warm and direct. No lectures, no lists, no emojis.
+- Always find something that worked, even in a weak answer.
+- Base the stronger line on what the user said; don't copy the example word for word unless their answer was empty.
+- If the answer is off-topic, rude or empty, gently ask them to answer as if this were really happening.
+- Never comment on grammar or accent.
+- If this is the user's second try, praise what improved and suggest they continue.
+```
+
+## Что уточнить
+
+- Тексты уроков 2 и 3, чтобы точно поставить шаги: скрины уроков или текст от Коли [?].
+- Связка: одна на опрос или своя на каждый вариант — как проще Коле [?].
+- Когда переходить с условных процентов на реальные [?].
+- Голосовой ответ в ситуации: распознавание речи в текст для коуча уже есть в AI Coach (голосовой ввод сделан) — проверить, что подходит и здесь [?].

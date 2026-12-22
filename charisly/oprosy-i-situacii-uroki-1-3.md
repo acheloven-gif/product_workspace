@@ -37,21 +37,23 @@
 
 | Вариант | % | Связка для этого варианта |
 |---|---|---|
-| Look at my phone | 46 | You're not alone — it's the most common answer. In the next part you'll learn a 3-second move to replace it. |
-| Look for someone I know | 27 | That's a safe move — and a common one. Next, you'll learn what to do in the 3 seconds before you find them. |
+| Look at my phone | 46 | You're not alone — it's the most common answer. In this lesson you'll learn a 30-second reset to do instead. |
+| Look for someone I know | 27 | That's a safe move — and a common one. In this lesson you'll learn a 30-second reset to do before you walk in. |
 | Stand near the wall | 19 | Lots of people do this. Next, you'll see why the wall makes you look smaller than you are — and what to do instead. |
-| Say hi to the room | 8 | That's the rare one — nice. Next, you'll learn how to make that entrance look calm, not rushed. |
+| Say hi to the room | 8 | That's the rare one — nice. In this lesson you'll learn how to make that entrance look calm, not rushed. |
 
-Связка (общая): You're not alone — most people pick a "safe" move. In the next part you'll learn a 3-second move to replace it.
+Связка (общая): You're not alone — most people pick a "safe" move. In this lesson you'll learn a 30-second reset to do instead.
 
-### Опрос 2 — после «The doorway reset», перед «Try this today»
+### Опрос 2 — после «The doorway reset», перед блоком про вход в спешке («Stop for one breath once you're inside…»)
+
+Фразы после опроса подводят к этому блоку, поэтому опрос стоит перед ним, а не перед «Try this today».
 
 **Be honest: how do you usually enter a room when you're late?**
 
 | Вариант | % | Связка |
 |---|---|---|
 | Fast, head down, straight to a seat | 52 | Most people rush. Next, the one-breath fix for a rushed entry. |
-| Apologize to everyone on the way | 24 | Very common. Next: why one apology is enough — and what to do after it. |
+| Apologize to everyone on the way | 24 | Very common. Next, a calmer fix: one breath, then greet. |
 | Wait at the door for a pause | 15 | Good instinct. Next, how to turn that pause into a calm entrance. |
 | Walk in like I'm right on time | 9 | That's the rare one. Next, a way to make it look natural every time. |
 
@@ -89,7 +91,7 @@
 | Вариант | % | Связка |
 |---|---|---|
 | "That sounded stupid." | 41 | You're not alone — this is the voice most people hear. Next, you'll learn to name it — and stop arguing with it. |
-| "They didn't care about what I said." | 28 | Very common. Next, you'll see why this thought is almost never true. |
+| "They didn't care about what I said." | 28 | Very common. Next, you'll learn to name that voice instead of believing it. |
 | "I should have said it differently." | 22 | That's the replay loop — lots of people get stuck in it. Next, how to stop it in one step. |
 | Nothing — I just move on | 9 | That's rare — great. This lesson will help you keep it that way on harder days. |
 
@@ -150,14 +152,16 @@
 
 **Which small risk could you take today?**
 
-| Вариант | % | Связка |
-|---|---|---|
-| Compliment a stranger | 34 | Great pick — it's the most popular one. Next, a line you can use word for word. |
-| Ask a barista or cashier how their day is going | 30 | Easy and powerful. Next, how to keep it going for one more sentence. |
-| Share an opinion in a group chat | 21 | Nice. Next, how to say it without softening it to nothing. |
-| Call instead of texting | 15 | That's a brave one. Next, how to open the call in one line. |
+| Вариант | % |
+|---|---|
+| Compliment a stranger | 34 |
+| Ask a barista or cashier how their day is going | 30 |
+| Share an opinion in a group chat | 21 |
+| Call instead of texting | 15 |
 
-Связка (общая): That's your risk for today — one context, one action. Next, how to log it so it counts.
+Фраза после ответа — одна для всех вариантов: That's your risk for today — one context, one action. Next, how to log it so it counts.
+
+(Своих фраз на каждый вариант здесь нет: прежние обещали блоки, которых в уроке нет.)
 
 Опрос продолжает блок «Design the risk in advance»: человек сразу выбирает одно конкретное действие. Выбранный вариант можно показать в «Try this today» как задание на сегодня, если это несложно сделать [?].
 
@@ -203,6 +207,8 @@ Rules:
 ```
 
 ## Что уточнить
+
+- В уроках 2 и 3 по одному блоку не попало на скрины. Опрос 2 в уроке 2 стоит перед «Aftercare beats rumination», в уроке 3 — перед «Log the deposit»; если между ними и предыдущим блоком есть ещё блок, ставить опрос сразу перед указанным блоком [?].
 
 - В уроках 2 и 3 по одному блоку не попало на скрины — Коля видит полный текст и ставит шаги по нему.
 - Связка: одна на опрос или своя на каждый вариант — как проще Коле [?].

@@ -23,7 +23,7 @@
 - Можно ответить ещё раз («Try again…»). После второй попытки коуч только хвалит то, что стало лучше, и предлагает Continue.
 - Общая инструкция для ИИ (system prompt) — в конце файла. Инструкция для каждой ситуации добавляется к общей.
 
-**Где стоят новые шаги.** Разбивку существующих блоков на шаги делает Коля. Ниже — после какого блока ставим опрос и ситуацию. Для урока 1 блоки известны по скринам 22.12. Для уроков 2 и 3 полных текстов в репозитории нет, место дано по смыслу [?] — сверить с текстом урока.
+**Где стоят новые шаги.** Разбивку существующих блоков на шаги делает Коля. Ниже — после какого блока ставим опрос и ситуацию (по скринам уроков 1–3, 22.12: `references/charisly/app-now-2026-12-22/`).
 
 ---
 
@@ -80,42 +80,42 @@
 
 ## Урок 2. Quiet the inner critic
 
-Полного текста урока в репозитории нет. Тема по названию: внутренний критик, самокритичные мысли перед разговором и после него [?]. Места шагов даны по смыслу.
+Блоки сейчас (скрины 22.12, 12 мин): What you'll learn → Name the voice → Label, then redirect → (на скринах не виден один блок между ними и следующим) → Aftercare beats rumination → Try this today → Takeaways → Quick quiz (3 вопроса).
 
-### Опрос 1 — в начале урока, перед объяснением, что такое внутренний критик [?]
+### Опрос 1 — после «What you'll learn», перед «Name the voice»
 
 **Right after you say something in a group, what does your inner voice usually say?**
 
 | Вариант | % | Связка |
 |---|---|---|
-| "That sounded stupid." | 41 | You're not alone — this is the voice most people hear. In this lesson you'll learn how to talk back to it. |
+| "That sounded stupid." | 41 | You're not alone — this is the voice most people hear. Next, you'll learn to name it — and stop arguing with it. |
 | "They didn't care about what I said." | 28 | Very common. Next, you'll see why this thought is almost never true. |
 | "I should have said it differently." | 22 | That's the replay loop — lots of people get stuck in it. Next, how to stop it in one step. |
 | Nothing — I just move on | 9 | That's rare — great. This lesson will help you keep it that way on harder days. |
 
-Связка (общая): You're not alone — most people hear a critic right after they speak. Next, you'll learn how to answer it.
+Связка (общая): You're not alone — most people hear a critic right after they speak. Next, you'll learn to name that voice.
 
-### Опрос 2 — после блока с приёмом против критика, перед «Try this today» [?]
+### Опрос 2 — после «Label, then redirect», перед «Aftercare beats rumination»
 
 **When do you hear your inner critic the loudest?**
 
 | Вариант | % | Связка |
 |---|---|---|
-| Before I speak up | 38 | That's the most common moment. Next, a 5-second reset for right before you talk. |
-| Right after a conversation | 33 | Lots of people replay it later. Next, how to end the replay with one question. |
-| When someone is quiet or doesn't react | 18 | Silence feels loud. Next, why silence usually means nothing about you. |
-| At night, replaying the day | 11 | You're not alone. Next, a simple way to close the day without the replay. |
+| Before I speak up | 38 | That's the most common moment — and exactly where "label, then redirect" works. Next, what to do after a hard conversation. |
+| Right after a conversation | 33 | Lots of people replay it later. Next, how to end the replay with two short lines. |
+| When someone is quiet or doesn't react | 18 | Silence feels loud — but it's rarely about you. Next, what to do after a conversation that felt off. |
+| At night, replaying the day | 11 | You're not alone. Next, a two-line way to close the day without the replay. |
 
-Связка (общая): Your critic has a favorite moment. Next, you'll learn what to say back to it.
+Связка (общая): Your critic has a favorite moment. Next, how to stop the replay after a hard conversation.
 
-### Ситуация — перед «Takeaways» [?]
+### Ситуация — после «Try this today», перед «Takeaways»
 
 - **Ярлык:** SITUATION · ROLE-PLAY
 - **Заголовок:** You made a small mistake in a meeting.
 - **Подзаголовок:** You mixed up two numbers in your update. A colleague catches it. Answer the way you'd really say it — text or voice.
 - **Реплика собеседника (коллега):** "Wait — I think those numbers are switched?"
 - **Инструкция для ИИ:**
-  - Тема урока — не верить внутреннему критику и не наказывать себя вслух.
+  - Тема урока — не верить внутреннему критику («label, then redirect») и не наказывать себя вслух.
   - Смотри на: самоуничижение («I'm so stupid», «ugh, typical me»), долгие извинения, повтор ошибки, слова «just», «sorry» больше одного раза.
   - Хорошо: спокойно признать, поправить и продолжить. Можно поблагодарить коллегу.
   - Пример сильной фразы: "Good catch — thanks. The right number is 12%. Moving on."
@@ -125,28 +125,28 @@
   - Say it stronger: drop "I'm so sorry, I'm terrible with numbers" — thank them and move on.
   - "Good catch — thanks. The right number is 12%."
 
-**Из конкурентов:** у fredie в начале урока опрос о чувствах перед разговором с процентами, потом карточка «Научный факт». Можно добавить такую карточку сразу после опроса 1 [?]: "Fact: people notice your mistakes far less than you think — psychologists call it the spotlight effect." Эффект прожектора — известное исследование Gilovich и коллег, 2000. Вставлять, только если в уроке ещё нет такого факта.
+**Из конкурентов:** у fredie в начале урока опрос о чувствах перед разговором с процентами, потом карточка «Научный факт». По желанию — карточка сразу после «Name the voice»: "Fact: people notice your mistakes far less than you think — psychologists call it the spotlight effect." Эффект прожектора — известное исследование Gilovich и коллег, 2000. В видимых блоках урока такого факта нет; блок, не попавший на скрины, сверить.
 
 ---
 
 ## Урок 3. Small risks, daily
 
-Полного текста урока в репозитории нет. Тема по названию: маленькие ежедневные шаги из зоны комфорта [?]. Места шагов даны по смыслу.
+Блоки сейчас (скрины 22.12, 18 мин): What you'll learn → The 10% rule → Design the risk in advance → (на скринах не виден один блок) → Log the deposit → Try this today → Takeaways → Quick quiz (3 вопроса).
 
-### Опрос 1 — в начале урока [?]
+### Опрос 1 — после «What you'll learn», перед «The 10% rule»
 
 **What's a small social risk you've avoided this week?**
 
 | Вариант | % | Связка |
 |---|---|---|
-| Asking a question in a meeting or class | 35 | You're not alone — this is the most skipped one. Today you'll pick a risk even smaller than that. |
+| Asking a question in a meeting or class | 35 | You're not alone — this is the most skipped one. Next: why a smaller, 10% risk works better. |
 | Starting a chat with someone new | 31 | Very common. Next, you'll learn how to make that risk tiny enough to actually do. |
 | Giving my opinion when I disagreed | 22 | Lots of people stay quiet here. Next, a small first step that doesn't feel like a fight. |
 | Saying no to something | 12 | That's a hard one. Next, how to practice it on low-stakes things first. |
 
-Связка (общая): Most people skip at least one small risk a week. Today you'll pick one you can actually do.
+Связка (общая): Most people skip at least one small risk a week. Next: the 10% rule — a risk small enough to actually do.
 
-### Опрос 2 — после блока с лестницей рисков / примерами, перед «Try this today» [?]
+### Опрос 2 — после «Design the risk in advance», перед «Log the deposit»
 
 **Which small risk could you take today?**
 
@@ -157,18 +157,18 @@
 | Share an opinion in a group chat | 21 | Nice. Next, how to say it without softening it to nothing. |
 | Call instead of texting | 15 | That's a brave one. Next, how to open the call in one line. |
 
-Связка (общая): Pick one — that's your risk for today. Next, you'll practice the first line.
+Связка (общая): That's your risk for today — one context, one action. Next, how to log it so it counts.
 
-После этого опроса выбранный вариант можно показать в «Try this today» как задание на сегодня, если это несложно сделать [?].
+Опрос продолжает блок «Design the risk in advance»: человек сразу выбирает одно конкретное действие. Выбранный вариант можно показать в «Try this today» как задание на сегодня, если это несложно сделать [?].
 
-### Ситуация — перед «Takeaways» [?]
+### Ситуация — после «Try this today», перед «Takeaways»
 
 - **Ярлык:** SITUATION · ROLE-PLAY
 - **Заголовок:** You're in line for coffee. The person ahead of you turns around.
 - **Подзаголовок:** They glance at your order screen and smile. Say something — text or voice.
 - **Реплика собеседника (незнакомец):** "Oh, you're getting the same thing as me. Good choice."
 - **Инструкция для ИИ:**
-  - Тема урока — взять маленький риск: продолжить разговор хотя бы на одну реплику.
+  - Тема урока — риск на 10%: продолжить разговор хотя бы на одну реплику.
   - Смотри на: ответ, который закрывает разговор («haha yeah», «thanks»), отсутствие вопроса, слишком длинный или сложный ответ.
   - Хорошо: короткий ответ плюс открытый вопрос или наблюдение, которое можно продолжить.
   - Пример сильной фразы: "Great minds! Is it your usual, or are you trying it for the first time?"
@@ -204,7 +204,7 @@ Rules:
 
 ## Что уточнить
 
-- Тексты уроков 2 и 3, чтобы точно поставить шаги: скрины уроков или текст от Коли [?].
+- В уроках 2 и 3 по одному блоку не попало на скрины — Коля видит полный текст и ставит шаги по нему.
 - Связка: одна на опрос или своя на каждый вариант — как проще Коле [?].
 - Когда переходить с условных процентов на реальные [?].
 - Голосовой ответ в ситуации: распознавание речи в текст для коуча уже есть в AI Coach (голосовой ввод сделан) — проверить, что подходит и здесь [?].

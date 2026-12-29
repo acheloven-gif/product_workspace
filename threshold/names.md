@@ -40,3 +40,5 @@
 Отпали в этой проверке: PauseGate (🔴 есть «PauseGate: Focus & App Blocker» — прямой конкурент), Quietgate, Mindgate, Respira, Respiro, Gatari, Calmivo (рядом CalmiGo, Calmio). Свободны .app, но слабее по смыслу: Hushdoor, Hushpass, Slowgate, Gentlegate, Stillivo, Lentari, Quietivo, Pausavo (слишком близко к Pausivo).
 
 29.12, отзыв Наташи: Hushport и Sostari не нравятся; Pausaro — красный по похожим. Сводная таблица — `threshold/names-2026-12-29.html`.
+
+29.12, правка Наташи: все имена на Paus- — жёлтые или красные по похожим (Pausaria, PauseGate, Pausely); Pausivo ниже, Stillpass — в запасные. Предложение: Hushgate; запасные Stillpass и Gatekeeply.

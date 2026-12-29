@@ -44,3 +44,5 @@
 29.12, правка Наташи: все имена на Paus- — жёлтые или красные по похожим (Pausaria, PauseGate, Pausely); Pausivo ниже, Stillpass — в запасные. Предложение: Hushgate; запасные Stillpass и Gatekeeply.
 
 29.12, товарные знаки (поиск по точному имени в зеркалах USPTO: uspto.report, Justia, Trademarkia; базы USPTO/EUIPO отсюда не открываются): Hushgate — 🟢 точного нет (HUSH есть в других классах); Stillpass — 🟢 точного нет (рядом STILL PAUSE SPACES, комнаты отдыха); Gatekeeply — 🟡 точного нет, но много GATEKEEPER, в т. ч. в ПО. Перед покупкой домена — ручная проверка на tmsearch.uspto.gov и euipo.europa.eu.
+
+29.12, товарные знаки в самих базах (tmsearch.uspto.gov, EUIPO eSearch plus), поиск по точному имени: Hushgate — USPTO 0 / EUIPO 0; Stillpass — 0 / 0; Gatekeeply — 0 / 0, но GATEKEEPER: EUIPO 26, USPTO много, в т. ч. ПО. Контроль «hush»: USPTO 892, EUIPO 164. Отклонённые Gatekin, Hushport, Sostari убраны из HTML-таблицы, имена на Paus- объединены в одну строку.

@@ -31,10 +31,12 @@
 
 | # | Название | От какого слова | App Store | Похожие имена | Выдача | Домены .com / .app / .ai | Товарный знак | На слух | Комментарий |
 |---|---|---|---|---|---|---|---|---|---|
-| 11 | **Pausaro** | pause + -aro | 🟢 нет | 🟡 рядом Pausaria, Pausari | 🟢 пусто | 🟢 / 🟢 / ⚪ | ⚪ | 🟢 «пау-ЗА-ро» | Свободен .com; близок к Pausari, но без конфликта в одну букву с Pausaria |
+| 11 | Pausaro | pause + -aro | 🟢 нет | 🔴 Pausari / Pausaria: Take a Pause | 🟢 пусто | 🟢 / 🟢 / ⚪ | ⚪ | 🟢 «пау-ЗА-ро» | Красный: слишком близко к Pausaria |
 | 12 | **Hushport** | hush + port (гавань) | 🟢 нет | 🟢 нет | 🟢 пусто | 🔴 / 🟢 / ⚪ | ⚪ | 🟢 «ХАШ-порт» | Тихая гавань; в паре с Hushgate по стилю |
 | 13 | **Stillpass** | still (спокойно) + pass (пропуск) | 🟢 нет | 🟢 нет | 🟢 пусто (в немецком Still- — «кормление грудью») | 🔴 / 🟢 / 🟢 | ⚪ | 🟢 «СТИЛ-пасс» | Пропуск — наша механика; .ai свободен |
 | 14 | **Pausina** | pause + -ina | 🟢 нет | 🟡 Phausina (род пауков) | 🟢 | 🔴 / 🟢 / ⚪ | ⚪ | 🟢 «пау-ЗИ-на» | Мягко, по-итальянски |
 | 15 | **Sostari** | ит. sosta (остановка, привал) + -ari | 🟢 нет | 🟢 нет | 🟢 пусто | 🔴 / 🟢 / ⚪ | ⚪ | 🟡 смысл не считывается носителем английского | Красиво, но смысл нужно объяснять |
 
 Отпали в этой проверке: PauseGate (🔴 есть «PauseGate: Focus & App Blocker» — прямой конкурент), Quietgate, Mindgate, Respira, Respiro, Gatari, Calmivo (рядом CalmiGo, Calmio). Свободны .app, но слабее по смыслу: Hushdoor, Hushpass, Slowgate, Gentlegate, Stillivo, Lentari, Quietivo, Pausavo (слишком близко к Pausivo).
+
+29.12, отзыв Наташи: Hushport и Sostari не нравятся; Pausaro — красный по похожим. Сводная таблица — `threshold/names-2026-12-29.html`.

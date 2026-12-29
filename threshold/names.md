@@ -24,3 +24,17 @@
 Ещё отпали на проверке (заняты домены .com / .app / .ai или есть одноимённые приложения): Limena, Limly, Wardly, Gately, Stillo, Hushly, Portaly, Lullo, Liminal, Gatewise, Calmio, Restly, Stillward, Stillkeep, Pausewell, Wardwise, Keeply, Knockly, Vigilo, Janua.
 
 **Предложение:** рабочее — Hushgate; запасные — Gatekin и Pausivo. По финалистам: проверить товарные знаки USPTO / EUIPO и продиктовать вслух. У Hushgate и Gatekin .com занят — живём на .app (по гайду нормально; если для Stripe нужен .com — уточнить до покупки).
+
+## Добавка 29.12: ещё 5 по отзыву Наташи
+
+Отзыв Наташи: нравятся Hushgate, Pausivo, Gatekeeply, Pausari; Gatekin — слишком по-детски. Pausari остаётся с красным пунктом (Pausaria: Take a Pause).
+
+| # | Название | От какого слова | App Store | Похожие имена | Выдача | Домены .com / .app / .ai | Товарный знак | На слух | Комментарий |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | **Pausaro** | pause + -aro | 🟢 нет | 🟡 рядом Pausaria, Pausari | 🟢 пусто | 🟢 / 🟢 / ⚪ | ⚪ | 🟢 «пау-ЗА-ро» | Свободен .com; близок к Pausari, но без конфликта в одну букву с Pausaria |
+| 12 | **Hushport** | hush + port (гавань) | 🟢 нет | 🟢 нет | 🟢 пусто | 🔴 / 🟢 / ⚪ | ⚪ | 🟢 «ХАШ-порт» | Тихая гавань; в паре с Hushgate по стилю |
+| 13 | **Stillpass** | still (спокойно) + pass (пропуск) | 🟢 нет | 🟢 нет | 🟢 пусто (в немецком Still- — «кормление грудью») | 🔴 / 🟢 / 🟢 | ⚪ | 🟢 «СТИЛ-пасс» | Пропуск — наша механика; .ai свободен |
+| 14 | **Pausina** | pause + -ina | 🟢 нет | 🟡 Phausina (род пауков) | 🟢 | 🔴 / 🟢 / ⚪ | ⚪ | 🟢 «пау-ЗИ-на» | Мягко, по-итальянски |
+| 15 | **Sostari** | ит. sosta (остановка, привал) + -ari | 🟢 нет | 🟢 нет | 🟢 пусто | 🔴 / 🟢 / ⚪ | ⚪ | 🟡 смысл не считывается носителем английского | Красиво, но смысл нужно объяснять |
+
+Отпали в этой проверке: PauseGate (🔴 есть «PauseGate: Focus & App Blocker» — прямой конкурент), Quietgate, Mindgate, Respira, Respiro, Gatari, Calmivo (рядом CalmiGo, Calmio). Свободны .app, но слабее по смыслу: Hushdoor, Hushpass, Slowgate, Gentlegate, Stillivo, Lentari, Quietivo, Pausavo (слишком близко к Pausivo).

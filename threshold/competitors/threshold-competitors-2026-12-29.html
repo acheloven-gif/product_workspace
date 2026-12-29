@@ -1,0 +1,56 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Threshold: как продают конкуренты</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--tx:#1d1d1f;--mut:#6b6b70;--ln:#e4e4e0;--ac:#2563eb;--g:#dff3e4;--y:#fdf0c4;--r:#fbe0e0}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e22;--tx:#ececee;--mut:#9a9aa2;--ln:#2e2e34;--ac:#7aa2ff;--g:#1f3a27;--y:#463a10;--r:#4a2020}}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}h1{font-size:23px;margin:0 0 4px}h2{font-size:18px;margin:0 0 8px}
+.sub{color:var(--mut);font-size:13px}a{color:var(--ac)}section{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px;margin:14px 0}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}td,th{padding:6px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}th{color:var(--mut)}
+.t{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;margin:1px 3px 1px 0}.g{background:var(--g)}.y{background:var(--y)}.r{background:var(--r)}
+.strip{display:flex;gap:12px;overflow-x:auto}figure{margin:0;flex:0 0 260px}figure img{width:260px;border:1px solid var(--ln);border-radius:8px}figcaption{font-size:12px;color:var(--mut)}
+</style></head><body><main>
+<h1>Threshold и конкуренты: как продают</h1>
+<p class="sub">Проверено 29.12.2026: App Store (США) — карточки и встроенные покупки; сайты конкурентов; Google Ads Transparency (США). Метки: <span class="t g">видно</span> <span class="t y">предположение</span> <span class="t r">не знаем</span>.</p>
+
+<section><h2>Вывод</h2>
+<p><span class="t g">видно</span> Ни у одного конкурента не нашли веб-квиза-воронки. Сайты всех приложений ведут в App Store. Веб-оплата есть только у двух крупных: <b>Opal</b> (страница цен с оплатой годового тарифа, неделя бесплатно, потом активация в приложении) и <b>one sec</b> (веб-магазин дешевле, чем в App Store: $3.99/мес против $6.99, год $19.99 с неделей бесплатно).</p>
+<p><span class="t g">видно</span> Threshold продаётся только через App Store: на сайте одна кнопка в App Store, в Google рекламы на домен нет, триал 7 дней, тарифы месяц и квартал.</p>
+<p><span class="t r">не знаем</span> Куда ведёт реклама в Meta и TikTok: Meta Ad Library без входа в аккаунт ничего не показывает, ключ Tyver не работает, TikTok-библиотека открылась только по ЕС и отдала 0.</p>
+<p><b>Рекомендация:</b> запускаемся только через IAP, как решено: так продаёт сам Threshold и все мелкие ИИ-аналоги. Веб-оплату добавлять вторым шагом, когда пойдёт трафик, и по схеме Opal / one sec: страница цен с триалом и активацией в приложении, а не длинный квиз. <span class="t y">предположение</span> Веб-цена дешевле App Store (как у one sec) — способ забрать 15–30% комиссии Apple.</p>
+<p><b>Посылы с сайтов и карточек</b> (рекламу не видели): «1ч 23м экономии в день, 6 лет жизни назад» (Opal), «пауза перед открытием приложения» (one sec), «ИИ решает, пускать ли» (Threshold, Zensi, Alibi, FOMO, Dopastop), «Hard Mode — без выхода» (Opal).</p></section>
+
+<section><h2>Конкуренты: App Store и способ продажи</h2><div class="tbl"><table>
+<tr><th>Приложение</th><th>Оценок</th><th>Вышло</th><th>Цены в App Store (IAP)</th><th>Продажа вне App Store</th></tr>
+<tr><td><b>Threshold: AI App Blocker</b> · <a href="https://apps.apple.com/us/app/id6825605820">App Store</a></td><td>14 (2,6★)</td><td>20.11.2026</td><td>месяц $7.99, квартал $19.99; на пейволе в записи 28.12: $5.00 / $12.49, триал 7 дней</td><td><span class="t g">нет</span> сайт → App Store, рекламы в Google нет</td></tr>
+<tr><td><b>Opal</b> · <a href="https://opalapp.com/pricing">сайт</a></td><td>93 715 (4,7★)</td><td>2020</td><td>неделя $4.99–9.99, месяц $19.99, год $99.99, студенческий</td><td><span class="t g">веб-оплата</span> страница цен: неделя бесплатно → $99.99/год, 30 дней на возврат, скидки 40% студентам и медикам; 1 объявление Google</td></tr>
+<tr><td><b>one sec</b> · <a href="https://web.one-sec.app/store">веб-магазин</a></td><td>24 098 (4,8★)</td><td>2020</td><td>месяц $6.99, год $19.99, навсегда $99.99, семейные</td><td><span class="t g">веб-оплата</span> месяц $3.99, год $19.99 (неделя бесплатно), навсегда $99.99</td></tr>
+<tr><td><b>ScreenZen</b></td><td>57 643 (4,9★)</td><td>2021</td><td>чаевые $5–40, Practice $3.99, Pro $6.99/мес</td><td><span class="t r">сайт закрыт для проверки (403)</span></td></tr>
+<tr><td><b>ClearSpace</b></td><td>9 044 (4,7★)</td><td>2021</td><td>месяц $6.99, год $44.99–59.99, семейный $79.99</td><td><span class="t g">нет</span> сайт → App Store</td></tr>
+<tr><td><b>Brick</b></td><td>64 455 (4,9★)</td><td>2023</td><td>встроенных покупок нет — продают физическое устройство</td><td><span class="t y">продажа устройства на сайте</span></td></tr>
+<tr><td><b>Cape</b></td><td>15 497 (4,6★)</td><td>2022</td><td>год $6.99, навсегда $19.99</td><td><span class="t g">нет</span> сайт → App Store</td></tr>
+<tr><td><b>Freedom</b></td><td>6 301 (4,5★)</td><td>2018</td><td>год $39.99 (7 дней бесплатно), месяц $8.99</td><td><span class="t g">реклама в Google</span> 31 объявление на домен (США)</td></tr>
+<tr><td><b>Jomo</b></td><td>2 684 (4,8★)</td><td>2022</td><td>месяц $5.99, год $29.99, навсегда $99.99</td><td>—</td></tr>
+<tr><td><b>AppBlock</b></td><td>7 262 (4,6★)</td><td>2021</td><td>—</td><td><span class="t g">нет</span> сайт → App Store</td></tr>
+<tr><td><b>Brainrot</b></td><td>23 695 (4,5★)</td><td>2025</td><td>неделя $4.99, месяц $3.99–8.99, год $19.99–29.99, навсегда $49.99</td><td>—</td></tr>
+<tr><td><b>Bible Mode</b></td><td>13 243 (4,9★)</td><td>2025</td><td>«поддержка» $4.99–39.99</td><td><span class="t g">нет</span> сайт → App Store</td></tr>
+<tr><td><b>ScrollGuard</b></td><td>218 (4,3★)</td><td>2026</td><td>$3.99–59.99</td><td><span class="t g">нет</span> сайт → App Store</td></tr>
+<tr><td colspan="5"><b>С ИИ-привратником (все мелкие)</b></td></tr>
+<tr><td>Zensi – AI Screen Time Control</td><td>16</td><td>02.2026</td><td>неделя $4.99, месяц $9.99, год $79.99</td><td>—</td></tr>
+<tr><td>Alibi – AI Screen Time Control</td><td>2</td><td>03.2026</td><td>год $29.99–39.99</td><td>—</td></tr>
+<tr><td>FOMO – AI Screen Time Coach · <a href="https://fomoscreentime.com">сайт</a></td><td>0</td><td>07.2026</td><td>месяц $8.99, год $59.99</td><td><span class="t g">нет</span> на сайте цены, «Pro открывается в приложении»</td></tr>
+<tr><td>Dopastop: AI App Blocker</td><td>0</td><td>11.2026</td><td>месяц $4.99, год $29.99</td><td>—</td></tr>
+<tr><td>Lity AI</td><td>4</td><td>05.2026</td><td>—</td><td><span class="t g">нет</span> сайт → App Store</td></tr>
+<tr><td>Calmgate: Screen Time Blocker</td><td>0</td><td>07.2026</td><td>неделя $0.99, месяц $3.99, год $24.99</td><td>—</td></tr>
+<tr><td>Stop Scrolling: Pausely</td><td>0</td><td>08.2026</td><td>месяц $4.99, год $29.99, навсегда $79.99, семейные</td><td>—</td></tr>
+</table></div><p class="sub">Оценки и даты — iTunes API, США, 29.12. Цены — список встроенных покупок на странице App Store; триалы видны только внутри приложения, кроме Threshold (запись 28.12). «—» — не проверяли.</p></section>
+
+<section><h2>Веб-оплата у крупных</h2><div class="strip">
+<figure><img src="opal-pricing-web.jpg"><figcaption>Opal — opalapp.com/pricing (ссылка /quiz тоже ведёт сюда)</figcaption></figure>
+<figure><img src="onesec-web-store.jpg"><figcaption>one sec — web.one-sec.app/store</figcaption></figure>
+<figure><img src="google-ads-opal.jpg"><figcaption>Google Ads Transparency: Opal, США — 1 объявление</figcaption></figure>
+</div></section>
+
+<section><h2>Что не удалось и чем заменили</h2>
+<p><span class="t r">Meta Ad Library</span> без входа в аккаунт отдаёт «нет объявлений» даже на «screen time» — вход не обходили. <span class="t r">Tyver</span> — ключ не принимается («Wrong JWT Token»), нужен новый постоянный ключ из кабинета. <span class="t r">TikTok</span> — библиотека показывает только ЕС, по Opal 0. <span class="t y">Google Ads Transparency</span> считает объявления, ведущие на сайт; реклама установки приложения ведёт в App Store и сюда не попадает, поэтому «0» не значит «рекламы нет». Скринкасты квизов не сняты: квизов не нашли.</p>
+<p><b>Чтобы закрыть рекламу:</b> рабочий ключ Tyver (Meta) — тогда по каждому конкуренту число объявлений, гео, даты, креативы и куда ведут.</p></section>
+</main></body></html>

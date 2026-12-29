@@ -48,3 +48,5 @@
 29.12, товарные знаки в самих базах (tmsearch.uspto.gov, EUIPO eSearch plus), поиск по точному имени: Hushgate — USPTO 0 / EUIPO 0; Stillpass — 0 / 0; Gatekeeply — 0 / 0, но GATEKEEPER: EUIPO 26, USPTO много, в т. ч. ПО. Контроль «hush»: USPTO 892, EUIPO 164. Отклонённые Gatekin, Hushport, Sostari убраны из HTML-таблицы, имена на Paus- объединены в одну строку.
 
 29.12, решение Наташи: Stillpass нравится больше всех — рабочее; запасные Hushgate и Gatekeeply.
+
+29.12, проверка на слух (Наташа записала на слух): верно — Stillpass, Hushgate, Gatekeeply, Pausivo/Pausari/Pausina/Pausaro, Calmkeep, Hushiva, Pausely; Wardila записано как «Vardila» (🔴); PauseGate — как «Pausgate» (🟡); Calmgate звучит как Colgate (🔴).

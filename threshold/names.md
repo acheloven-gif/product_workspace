@@ -50,3 +50,5 @@
 29.12, решение Наташи: Stillpass нравится больше всех — рабочее; запасные Hushgate и Gatekeeply.
 
 29.12, проверка на слух (Наташа записала на слух): верно — Stillpass, Hushgate, Gatekeeply, Pausivo/Pausari/Pausina/Pausaro, Calmkeep, Hushiva, Pausely; Wardila записано как «Vardila» (🔴); PauseGate — как «Pausgate» (🟡); Calmgate звучит как Colgate (🔴).
+
+29.12, решение Наташи (Катя отдала выбор ей): берём **Stillpass**.

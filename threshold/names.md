@@ -42,3 +42,5 @@
 29.12, отзыв Наташи: Hushport и Sostari не нравятся; Pausaro — красный по похожим. Сводная таблица — `threshold/names-2026-12-29.html`.
 
 29.12, правка Наташи: все имена на Paus- — жёлтые или красные по похожим (Pausaria, PauseGate, Pausely); Pausivo ниже, Stillpass — в запасные. Предложение: Hushgate; запасные Stillpass и Gatekeeply.
+
+29.12, товарные знаки (поиск по точному имени в зеркалах USPTO: uspto.report, Justia, Trademarkia; базы USPTO/EUIPO отсюда не открываются): Hushgate — 🟢 точного нет (HUSH есть в других классах); Stillpass — 🟢 точного нет (рядом STILL PAUSE SPACES, комнаты отдыха); Gatekeeply — 🟡 точного нет, но много GATEKEEPER, в т. ч. в ПО. Перед покупкой домена — ручная проверка на tmsearch.uspto.gov и euipo.europa.eu.
